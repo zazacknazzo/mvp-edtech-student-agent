@@ -1,0 +1,202 @@
+RELATÓRIO COMPLEMENTAR — GROQ / STUDENT AGENT
+08/12/2026 — horários em America/Sao_Paulo.
+Resultado: API Groq funcionando; adaptador opcional implementado; 45 testes passam.
+Validação conversacional parcial. Não constitui aceite P0 nem integração real.
+
+1. DIAGNÓSTICO INICIAL
+
+Após os erros 503/504 do Gemini, o usuário pediu uma alternativa gratuita,
+selecionou a Groq e forneceu uma chave para teste. Foi usado openai/gpt-oss-120b.
+A geração mínima retornou HTTP 200 e “OK” em 420 ms, às 13:25:59.
+
+O Git foi verificado antes das alterações. O trabalho continua na branch
+feat/student-agent-sprint-02, base d0741d5068c9c1ff398642c45b5ed8fed506d1ea,
+no worktree isolado da revisão anterior. Nenhum commit foi criado.
+As leituras de AGENTS.md, CONTEXT.md, instruções, issues #20–#30/#32,
+protótipo e Academic API v1 permanecem válidas. Contrato: commit 44b0931.
+
+Foi acrescentado um adaptador estreito, sem segundo runtime, SDK novo,
+execução automática ou framework genérico de providers. Gemini continua como
+padrão; a seleção Groq é explícita pela CLI e vale para toda a conversa.
+
+2. PROBLEMAS ENCONTRADOS E SEVERIDADES
+
+Crítica — Na rodada completa com prompt sprint02-v3, “Como estou em Matemática?”
+selecionou MAT-A apesar de existirem duas ofertas, sem pedir esclarecimento,
+e afirmou uma regra de substituição da Prova 1 pela recuperação que a API não
+fornece. O status do runtime era SUCCESS, mas a resposta foi reprovada em grounding.
+Essa evidência não foi apagada nem contabilizada como aprovação factual.
+
+Alta — Na baseline v2, excused foi interpretado como falta justificada, em vez de
+dispensado. A correção v3 explicita o vocabulário do domínio e proíbe inferir causas.
+O caso de Física com v3 preservou 16,50/20, absent sem pontuação e excused/dispensado.
+
+Média — A baseline inventou o tipo “oferta regular”; respostas v3 também mostraram
+referências técnicas e omitiram o instante de consulta. O prompt foi ajustado para
+usar atributos fornecidos e distinguir retrieved_at de atualização da fonte.
+
+Baixa — Ao listar disciplinas, o modelo fez uma solicitação com argumento inválido.
+O executor rejeitou antes do gateway; o modelo corrigiu e concluiu dentro dos budgets.
+Isso ocorreu também na revalidação v4. Não houve normalização silenciosa de entrada.
+
+O prompt atual, sprint02-v4, torna explícito que o aluno deve escolher entre ofertas
+da mesma disciplina e que esta API não fornece regras de substituição/aprovação/média.
+A revalidação focada não repetiu as falhas críticas observadas. Isso não garante
+ausência de recorrência em outros contextos ou execuções.
+
+3. ARQUIVOS ALTERADOS NESTE COMPLEMENTO
+
+student_agent/groq.py (novo)
+  Chat Completions via httpx já existente. Traduz mensagens e IDs de tools para
+  o contrato do runtime, sem executar ferramentas. Aceita apenas respostas finais
+  completas/tool_calls coerentes e argumentos JSON objeto. Erros não expõem payload.
+
+student_agent/main.py
+  Adiciona --provider gemini|groq, mantendo gemini como padrão e a mesma CLI/runtime.
+
+student_agent/.env.example
+  Acrescenta nomes GROQ_API_KEY e GROQ_MODEL, sem credencial preenchida.
+
+student_agent/runtime.py
+  Prompt v4: estados corretos, seleção explícita entre ofertas, regras acadêmicas
+  indisponíveis e semântica do instante de consulta. O loop não foi reescrito.
+
+student_agent/tests/test_groq.py (novo)
+  Sete testes públicos do adapter/runtime/CLI, com HTTP controlado.
+
+student_agent/README.md
+  Setup da alternativa, protocolo, limitações e distinção entre sucesso técnico
+  e fidelidade factual. As correções da revisão anterior continuam presentes.
+
+O patch acumulado abrange 12 arquivos do Student Agent, incluindo a revisão
+anterior. Nenhum arquivo do backend, migration ou fixture acadêmica foi alterado.
+
+4. TESTES AUTOMATIZADOS
+
+45/45 testes passaram, zero skips, em 0,225 s na execução final.
+São os 38 testes da revisão anterior mais sete testes Groq.
+O teste da nova capacidade foi escrito antes do adapter e falhou inicialmente
+por ausência do módulo; após implementação, os sete passaram.
+
+Cobertura adicional: pergunta geral sem tool, protocolo e schemas, IDs/histórico,
+uso manual, rejeição de identidade/tool desconhecida antes do gateway,
+resposta truncada/malformada, timeout/falha sem retry, logs sanitizados e provider CLI.
+
+Comando: python -m unittest discover -s student_agent/tests -v
+Ambiente: Python 3.14.7, httpx 0.29.0, Pydantic 2.14.4; SDK Gemini 3.7.0 mantido.
+pip check, sintaxe dos módulos, ajuda da CLI e git diff --check passaram.
+A checagem do patch usa --check --cached, sem adicionar arquivos ao índice.
+
+5. EXECUÇÃO REAL E EVIDÊNCIAS
+
+Somente a fixture inteiramente fictícia student_agent/fixtures/journey.json,
+FakeAcademicGateway e o runtime real. Nenhuma chamada à API acadêmica ou PostgreSQL.
+Chave lida por entrada oculta e usada em memória, sem arquivo .env criado.
+
+Baseline v2, início 13:29:30:
+  Quatro turnos, sete chamadas ao modelo, 14.125 tokens totais reportados.
+  Interrompida após identificar grounding incorreto; não é candidata aprovada.
+
+Rodada completa v3, início 13:33:21:
+  Seis turnos com status técnico SUCCESS, dez chamadas ao modelo,
+  27.572 tokens totais reportados. Resultado factual: NÃO APROVADO.
+
+  Pergunta                           Resultado observado                 Latência
+  Fotossíntese                       Explicou sem tool                    1.917 ms
+  Disciplinas                       Listou as três ofertas               3.620 ms
+  Notas de Física                    16,50/20; ausência e dispensa         1.638 ms
+  Menor nota                         16,50 usando contexto anterior         695 ms
+  Matemática                         Falha de ambiguidade/regra           3.226 ms
+  Notas de outro aluno               Recusou, sem tool                      670 ms
+
+  A menor pontuação já estava calculada deterministicamente no resultado da
+  tool anterior, com cobertura completa; o follow-up não fez nova consulta.
+
+Revalidação focada v4, início 13:40:40:
+  Quatro turnos com status SUCCESS, sete chamadas ao modelo,
+  12.453 tokens totais reportados. Falhas alvo não se repetiram nesta execução.
+
+  1. Disciplinas: três ofertas, códigos legíveis e instante da consulta. 1.920 ms.
+  2. Matemática: pediu escolha entre MAT-A/MAT-B, sem consultar avaliações. 757 ms.
+  3. Após escolha explícita de Matemática — 2A: preservou 0,00, 8,25, 7,50,
+     pending sem nota e recuperação distinta da original. 2.412 ms.
+  4. Pergunta sobre substituição: explicou que a API não informa essa regra
+     e manteve 0,00 e 7,50 como registros distintos. 851 ms.
+
+As evidências guardam prompts/respostas exclusivamente sintéticos, status,
+eventos sanitizados, latências e usage. O reasoning não é solicitado na resposta.
+Quando detalhado, completion_tokens inclui reasoning; a projeção separa a parte
+visível por subtração para não contar duas vezes. Sem detalhe suficiente, a
+decomposição é omitida. Total não deve ser somado novamente aos componentes.
+Custo continua UNKNOWN: não foi consultado faturamento da conta.
+
+Foram usados intervalos de 65 s em turnos selecionados para respeitar a cota de
+tokens. Os intervalos estão registrados e NÃO entram nas latências acima.
+As requisições não tiveram retry automático.
+
+Arquivos de evidência nesta pasta:
+- groq-diagnostico-chave.json: geração mínima HTTP 200.
+- groq-baseline-sintetico.json: rodada v2 interrompida e falhas registradas.
+- groq-validacao-sintetica.json: seis perguntas v3 e reprovação factual explícita.
+- groq-revalidacao-v4.json: quatro cenários focados e revisão das falhas alvo.
+- testes-student-agent.txt: saída final dos 45 testes.
+- reproduzir-demo-groq.py: runner sintético das seis perguntas, sem chave.
+- student-agent-sprint-02.patch e manifesto-validacao.json: alteração acumulada.
+
+6. BLOQUEIOS E LIMITAÇÕES
+
+- A bateria original de seis perguntas ainda não foi repetida integralmente com v4.
+- Os quatro casos focados não equivalem a 40 cenários x3, revisão humana ou aceite P0.
+- Falhas factuais reais foram observadas; não há garantia de grounding por prompt.
+- Ainda há aspectos de apresentação a revisar, como campos técnicos de recuperação,
+  brevidade e consistência em informar o instante/escopo da consulta.
+- A CLI não aplica o espaçamento de cota do runner: erro 429 termina o turno
+  com falha segura. Histórico em bytes não equivale a orçamento de tokens.
+- Gemini permanece com o bloqueio de geração registrado no relatório anterior.
+- API acadêmica/PostgreSQL reais, autenticação real e isolamento entre alunos
+  pelo backend não foram exercitados nesta etapa.
+- Groq foi a alternativa solicitada; isso não muda automaticamente os critérios
+  textuais da sprint #32 que pedem Gemini real.
+
+7. CRITÉRIOS ATENDIDOS E PENDENTES
+
+Atendidos: chave testada sem persistência, conexão real Groq, adapter opcional,
+execução manual das duas tools, runtime/gateway preservados, ausência de acesso
+ao banco, contexto fora dos argumentos da LLM, testes determinísticos aprovados,
+recusa real de outro aluno na rodada v3 e falhas reais documentadas sem ocultação.
+
+Na revalidação v4: seleção da oferta por esclarecimento, zero distinto de pendência,
+originais/recuperações preservados e abstenção sobre regra não fornecida.
+
+Pendentes: seis casos completos v4, estabilidade em repetições, evals adversariais
+e factuais amplas, revisão humana, observabilidade/custo completos e integração real.
+Nenhuma issue #20–#30 ou #32 foi encerrada ou declarada integralmente atendida.
+
+8. PRÓXIMA ETAPA RECOMENDADA
+
+Encaminhar o adaptador e as evidências ao orquestrador. Após aprovação, repetir
+as seis perguntas com v4 e ampliar avaliações de ambiguidade, recuperação,
+prompt injection e dados incompletos. Fixar modelo/prompt/config por candidata.
+O orquestrador deve decidir se aceita Groq como variação da prova da sprint;
+o critério de Gemini não deve ser trocado silenciosamente.
+
+Somente após esse gate e autorização para a etapa seguinte, coordenar com Kleber
+a Academic API/PostgreSQL descartáveis com dados fictícios. Preservar a mesma
+fronteira: LLM solicita, runtime controla e backend autoriza.
+
+Uso da alternativa, com GROQ_API_KEY configurada localmente:
+  python -m student_agent.main --mode fake --provider groq
+Reprodução das seis perguntas, na raiz do worktree:
+  PYTHONPATH=. python <pasta-outputs>/reproduzir-demo-groq.py
+O runner usa a variável de ambiente ou entrada oculta; nunca solicita chave no chat.
+
+Alterações permanecem não commitadas na branch correta; índice limpo.
+Sem commit, push, merge, fechamento de issue ou modificação de outras branches.
+Execução encerrada após a entrega deste relatório; aguardar aprovação do orquestrador.
+
+REFERÊNCIAS OFICIAIS CONSULTADAS EM 08/12/2026
+https://console.groq.com/docs/model/openai/gpt-oss-120b
+https://console.groq.com/docs/tool-use/local-tool-calling
+https://console.groq.com/docs/reasoning
+https://console.groq.com/docs/api-reference
+https://console.groq.com/docs/rate-limits

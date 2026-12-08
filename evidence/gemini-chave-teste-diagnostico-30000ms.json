@@ -1,0 +1,18 @@
+{
+  "capture_scope": "SYNTHETIC_PROBE_ONLY",
+  "credential_source": "user_provided_test_key_in_memory",
+  "recorded_at": "2026-12-08T15:41:40.768613+00:00",
+  "model": "gemini-3.8-flash",
+  "automatic_retries": false,
+  "request_timeout_ms": 30000,
+  "tests": [
+    {
+      "test": "minimal_generation",
+      "status": "UNAVAILABLE",
+      "error_type": "ServerError",
+      "http_status": 503,
+      "category": "HIGH_DEMAND",
+      "duration_ms": 10563
+    }
+  ]
+}

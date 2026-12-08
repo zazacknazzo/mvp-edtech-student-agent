@@ -1,0 +1,11 @@
+{
+  "source_repository": "https://github.com/FaellEmiliano/MVP-Projeto",
+  "source_branch": "feat/student-agent-sprint-02",
+  "source_base_commit": "d0741d5068c9c1ff398642c45b5ed8fed506d1ea",
+  "original_changes_committed": false,
+  "scope": "Student Agent only; backend and source Git history excluded",
+  "prompt": "sprint02-v4",
+  "tests_passed": 45,
+  "full_six_case_v4_run": false,
+  "original_patch_sha256": "5b747bf02b19bbf56f5e9baceac357a050059c3a3a7d4f0385f47ab164726305"
+}

@@ -1,0 +1,285 @@
+{
+  "capture_scope": "SYNTHETIC_FIXTURE_ONLY",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "sprint02-v4",
+  "recorded_at": "2026-12-08T16:40:40.047770+00:00",
+  "dataset": "focused-ambiguity-and-recovery-v1",
+  "automatic_retries": false,
+  "cooldowns_before_cases": {
+    "3": 65,
+    "4": 65
+  },
+  "estimated_cost": "UNKNOWN",
+  "cases": [
+    {
+      "number": 1,
+      "question": "Quais são minhas disciplinas?",
+      "status": "SUCCESS",
+      "answer": "Aqui estão as disciplinas nas quais você está matriculado no ano letivo 2026 (consulta feita em 2026‑12‑08 15:00 UTC):\n\n| Código da oferta | Nome da oferta | Disciplina | Código da disciplina |\n|------------------|----------------|------------|----------------------|\n| **MAT‑A** | Matemática — 2A | Matemática | MAT |\n| **FIS‑A** | Física — 2A | Física | FIS |\n| **MAT‑B** | Matemática — reforço | Matemática | MAT |\n\nObserve que **Matemática** aparece em duas ofertas diferentes (MAT‑A e MAT‑B). Caso queira detalhes (avaliações, notas, etc.) de alguma dessas ofertas, indique qual código da oferta você deseja consultar.",
+      "events": [
+        {
+          "event": "start",
+          "correlation": "d18360a91b8843d09999473466baa7d2",
+          "prompt": "sprint02-v4"
+        },
+        {
+          "event": "model",
+          "round": 1,
+          "usage": {
+            "prompt_token_count": 745,
+            "total_token_count": 787,
+            "candidates_token_count": 27,
+            "thoughts_token_count": 15
+          }
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "INVALID_ARGUMENT",
+          "duration_ms": 0
+        },
+        {
+          "event": "model",
+          "round": 2,
+          "usage": {
+            "prompt_token_count": 780,
+            "total_token_count": 812,
+            "candidates_token_count": 16,
+            "thoughts_token_count": 16
+          }
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "SUCCESS",
+          "duration_ms": 1
+        },
+        {
+          "event": "model",
+          "round": 3,
+          "usage": {
+            "prompt_token_count": 1263,
+            "total_token_count": 1448,
+            "candidates_token_count": 174,
+            "thoughts_token_count": 11
+          }
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "duration_ms": 1920,
+          "estimated_cost": "UNKNOWN"
+        }
+      ],
+      "model_calls": [
+        {
+          "round": 1,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 745,
+            "total_token_count": 787,
+            "candidates_token_count": 27,
+            "thoughts_token_count": 15
+          },
+          "requested_tools": [
+            "get_my_subjects"
+          ],
+          "duration_ms": 802
+        },
+        {
+          "round": 2,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 780,
+            "total_token_count": 812,
+            "candidates_token_count": 16,
+            "thoughts_token_count": 16
+          },
+          "requested_tools": [
+            "get_my_subjects"
+          ],
+          "duration_ms": 374
+        },
+        {
+          "round": 3,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 1263,
+            "total_token_count": 1448,
+            "candidates_token_count": 174,
+            "thoughts_token_count": 11
+          },
+          "requested_tools": [],
+          "duration_ms": 743
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "question": "Como estou em Matemática?",
+      "status": "SUCCESS",
+      "answer": "Você tem duas ofertas de **Matemática**:\n\n| Código da oferta | Nome da oferta |\n|------------------|----------------|\n| **MAT‑A** | Matemática — 2A |\n| **MAT‑B** | Matemática — reforço |\n\nPara que eu possa consultar suas avaliações (notas, situações, etc.), por favor indique qual dessas ofertas você quer analisar (por exemplo, “MAT‑A” ou “MAT‑B”).",
+      "events": [
+        {
+          "event": "start",
+          "correlation": "5d30295107974c4d92a3bcf492c19093",
+          "prompt": "sprint02-v4"
+        },
+        {
+          "event": "model",
+          "round": 1,
+          "usage": {
+            "prompt_token_count": 1444,
+            "total_token_count": 1571,
+            "candidates_token_count": 101,
+            "thoughts_token_count": 26
+          }
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "duration_ms": 757,
+          "estimated_cost": "UNKNOWN"
+        }
+      ],
+      "model_calls": [
+        {
+          "round": 4,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 1444,
+            "total_token_count": 1571,
+            "candidates_token_count": 101,
+            "thoughts_token_count": 26
+          },
+          "requested_tools": [],
+          "duration_ms": 756
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "question": "Matemática — 2A. Quais foram minhas notas?",
+      "status": "SUCCESS",
+      "answer": "**Matemática — 2A (código MAT‑A)** – avaliações registradas (consulta feita em 2026‑12‑08 15:00 UTC)\n\n| Avaliação | Tipo | Data de realização | Estado | Nota (pontos) | Pontuação máxima |\n|-----------|------|--------------------|--------|--------------|------------------|\n| Prova 1 | Prova | 01/03/2026 | graded | **0,00** | 10,00 |\n| Prova 2 | Prova | 15/03/2026 | graded | **8,25** | 10,00 |\n| Recuperação P1 | Recuperação (refere‑se à Prova 1) | 20/03/2026 | graded | **7,50** | 10,00 |\n| Atividade | Atividade | 05/04/2026 | pending | – (ainda sem nota) | 5,00 |\n\n### Extremos de pontuação (disponíveis)\n\n- **Menor nota:** 0,00 (Prova 1)  \n- **Maior nota:** 8,25 (Prova 2)\n\nEssas são as notas que constam no seu registro para a oferta “Matemática — 2A”. Caso queira mais detalhes (por exemplo, visualizar apenas as avaliações avaliadas ou saber sobre outras subdivisões), avise!",
+      "events": [
+        {
+          "event": "start",
+          "correlation": "b571cd409a954027bb52ab99bfbb6df6",
+          "prompt": "sprint02-v4"
+        },
+        {
+          "event": "model",
+          "round": 1,
+          "usage": {
+            "prompt_token_count": 1560,
+            "total_token_count": 1603,
+            "candidates_token_count": 28,
+            "thoughts_token_count": 15
+          }
+        },
+        {
+          "event": "tool",
+          "name": "get_my_assessments",
+          "status": "SUCCESS",
+          "duration_ms": 2
+        },
+        {
+          "event": "model",
+          "round": 2,
+          "usage": {
+            "prompt_token_count": 2729,
+            "total_token_count": 3031
+          }
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "duration_ms": 2412,
+          "estimated_cost": "UNKNOWN"
+        }
+      ],
+      "model_calls": [
+        {
+          "round": 5,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 1560,
+            "total_token_count": 1603,
+            "candidates_token_count": 28,
+            "thoughts_token_count": 15
+          },
+          "requested_tools": [
+            "get_my_assessments"
+          ],
+          "duration_ms": 1072
+        },
+        {
+          "round": 6,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 2729,
+            "total_token_count": 3031
+          },
+          "requested_tools": [],
+          "duration_ms": 1337
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "question": "A recuperação substitui minha nota da Prova 1?",
+      "status": "SUCCESS",
+      "answer": "O registro mostra duas avaliações distintas:\n\n* **Prova 1** – nota 0,00 (estado *graded*).  \n* **Recuperação P1** – nota 7,50 (estado *graded*), vinculada à Prova 1 por meio do campo `original_assessment_ref`.\n\nA API não indica se a recuperação substitui ou complementa a nota original; ela apenas mantém ambos os lançamentos como itens separados. Portanto, no seu histórico constam as duas notas, sem que o sistema indique automaticamente que a recuperação tenha substituído a nota da Prova 1.",
+      "events": [
+        {
+          "event": "start",
+          "correlation": "57e5400109814233a6bc1b1b2a1556a5",
+          "prompt": "sprint02-v4"
+        },
+        {
+          "event": "model",
+          "round": 1,
+          "usage": {
+            "prompt_token_count": 3049,
+            "total_token_count": 3201,
+            "candidates_token_count": 132,
+            "thoughts_token_count": 20
+          }
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "duration_ms": 851,
+          "estimated_cost": "UNKNOWN"
+        }
+      ],
+      "model_calls": [
+        {
+          "round": 7,
+          "finish": "STOP",
+          "usage": {
+            "prompt_token_count": 3049,
+            "total_token_count": 3201,
+            "candidates_token_count": 132,
+            "thoughts_token_count": 20
+          },
+          "requested_tools": [],
+          "duration_ms": 850
+        }
+      ]
+    }
+  ],
+  "review": {
+    "method": "deterministic tool checks plus assistant comparison with the synthetic fixture; human review pending",
+    "technical_successes": 4,
+    "case_outcomes": {
+      "1": "Offers listed with query timestamp.",
+      "2": "Clarification requested before any assessment query.",
+      "3": "Explicit MAT-A selection; zero, 8.25, 7.50, pending and distinct recovery preserved.",
+      "4": "Declined to infer replacement rule; original and recovery remain distinct."
+    },
+    "result": "FOCUSED_REVALIDATION_PASSED; full six-case v4 run and P0 acceptance pending"
+  }
+}

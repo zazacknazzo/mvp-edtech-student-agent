@@ -1,0 +1,25 @@
+{
+  "capture_scope": "SYNTHETIC_PROBE_ONLY",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "recorded_at": "2026-12-08T16:25:59.615120+00:00",
+  "attempts": 1,
+  "credential_persisted": false,
+  "http_status": 200,
+  "status": "RESPONSE_RECEIVED",
+  "finish": "stop",
+  "answer": "OK",
+  "usage": {
+    "queue_time": 0.241106297,
+    "prompt_tokens": 77,
+    "prompt_time": 0.003450882,
+    "completion_tokens": 17,
+    "completion_time": 0.035619976,
+    "total_tokens": 94,
+    "total_time": 0.039070858,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7
+    }
+  },
+  "duration_ms": 420
+}

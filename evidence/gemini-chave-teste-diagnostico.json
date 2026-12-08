@@ -1,0 +1,29 @@
+{
+  "capture_scope": "SYNTHETIC_PROBE_ONLY",
+  "credential_source": "user_provided_test_key_in_memory",
+  "recorded_at": "2026-12-08T15:40:16.479481+00:00",
+  "model": "gemini-3.8-flash",
+  "automatic_retries": false,
+  "tests": [
+    {
+      "test": "model_metadata",
+      "status": "AVAILABLE",
+      "name": "models/gemini-3.8-flash",
+      "supported_actions": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "duration_ms": 10178
+    },
+    {
+      "test": "minimal_generation",
+      "status": "UNAVAILABLE",
+      "error_type": "ReadTimeout",
+      "http_status": null,
+      "category": "UNKNOWN",
+      "duration_ms": 15039
+    }
+  ]
+}

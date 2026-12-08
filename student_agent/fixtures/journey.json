@@ -1,0 +1,258 @@
+{
+  "sections": [
+    {
+      "ref": "section:1",
+      "code": "MAT-A",
+      "name": "Matemática — 2A",
+      "subject": {
+        "ref": "subject:1",
+        "code": "MAT",
+        "name": "Matemática"
+      },
+      "academic_term": {
+        "ref": "term:1",
+        "name": "Ano letivo 2026",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-12-31"
+      }
+    },
+    {
+      "ref": "section:2",
+      "code": "FIS-A",
+      "name": "Física — 2A",
+      "subject": {
+        "ref": "subject:2",
+        "code": "FIS",
+        "name": "Física"
+      },
+      "academic_term": {
+        "ref": "term:1",
+        "name": "Ano letivo 2026",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-12-31"
+      }
+    },
+    {
+      "ref": "section:3",
+      "code": "MAT-B",
+      "name": "Matemática — reforço",
+      "subject": {
+        "ref": "subject:1",
+        "code": "MAT",
+        "name": "Matemática"
+      },
+      "academic_term": {
+        "ref": "term:1",
+        "name": "Ano letivo 2026",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-12-31"
+      }
+    }
+  ],
+  "enrollments": [
+    {
+      "ref": "enrollment:1",
+      "class_section_ref": "section:1",
+      "starts_on": "2026-02-01",
+      "ends_on": null,
+      "effective_ends_on": "2026-12-31",
+      "student": null
+    },
+    {
+      "ref": "enrollment:2",
+      "class_section_ref": "section:2",
+      "starts_on": "2026-02-01",
+      "ends_on": null,
+      "effective_ends_on": "2026-12-31",
+      "student": null
+    },
+    {
+      "ref": "enrollment:3",
+      "class_section_ref": "section:3",
+      "starts_on": "2026-02-01",
+      "ends_on": null,
+      "effective_ends_on": "2026-12-31",
+      "student": null
+    }
+  ],
+  "assessments": [
+    {
+      "ref": "assessment:1",
+      "class_section_ref": "section:1",
+      "name": "Prova 1",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "10.00",
+      "weight": "1.00",
+      "performed_on": "2026-03-01",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:2",
+      "class_section_ref": "section:1",
+      "name": "Prova 2",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "10.00",
+      "weight": "1.00",
+      "performed_on": "2026-03-15",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:3",
+      "class_section_ref": "section:1",
+      "name": "Recuperação P1",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "10.00",
+      "weight": "1.00",
+      "performed_on": "2026-03-20",
+      "original_assessment_ref": "assessment:1"
+    },
+    {
+      "ref": "assessment:4",
+      "class_section_ref": "section:1",
+      "name": "Atividade",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "5.00",
+      "weight": "1.00",
+      "performed_on": "2026-04-05",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:5",
+      "class_section_ref": "section:2",
+      "name": "Prova de cinemática",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "20.00",
+      "weight": "1.00",
+      "performed_on": "2026-03-05",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:6",
+      "class_section_ref": "section:2",
+      "name": "Trabalho",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "5.00",
+      "weight": "1.00",
+      "performed_on": "2026-04-10",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:7",
+      "class_section_ref": "section:2",
+      "name": "Exercício",
+      "subdivision": {
+        "ref": "subdivision:1",
+        "name": "1º bimestre",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-04-30"
+      },
+      "max_points": "5.00",
+      "weight": "1.00",
+      "performed_on": "2026-04-11",
+      "original_assessment_ref": null
+    }
+  ],
+  "results": [
+    {
+      "assessment_ref": "assessment:1",
+      "enrollment_ref": "enrollment:1",
+      "state": "graded",
+      "score": "0.00",
+      "performed_on": "2026-03-01",
+      "individual_performed_on": null,
+      "recorded_at": "2026-03-01T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:2",
+      "enrollment_ref": "enrollment:1",
+      "state": "graded",
+      "score": "8.25",
+      "performed_on": "2026-03-15",
+      "individual_performed_on": null,
+      "recorded_at": "2026-03-15T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:3",
+      "enrollment_ref": "enrollment:1",
+      "state": "graded",
+      "score": "7.50",
+      "performed_on": "2026-03-20",
+      "individual_performed_on": null,
+      "recorded_at": "2026-03-20T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:4",
+      "enrollment_ref": "enrollment:1",
+      "state": "pending",
+      "score": null,
+      "performed_on": "2026-04-05",
+      "individual_performed_on": null,
+      "recorded_at": "2026-04-05T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:5",
+      "enrollment_ref": "enrollment:2",
+      "state": "graded",
+      "score": "16.50",
+      "performed_on": "2026-03-05",
+      "individual_performed_on": null,
+      "recorded_at": "2026-03-05T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:6",
+      "enrollment_ref": "enrollment:2",
+      "state": "absent",
+      "score": null,
+      "performed_on": "2026-04-10",
+      "individual_performed_on": null,
+      "recorded_at": "2026-04-10T20:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:7",
+      "enrollment_ref": "enrollment:2",
+      "state": "excused",
+      "score": null,
+      "performed_on": "2026-04-11",
+      "individual_performed_on": null,
+      "recorded_at": "2026-04-11T20:00:00Z"
+    }
+  ],
+  "next_cursors": {
+    "sections": null,
+    "enrollments": null,
+    "assessments": null,
+    "results": null
+  },
+  "coverage": "complete",
+  "retrieved_at": "2026-12-08T15:00:00Z"
+}

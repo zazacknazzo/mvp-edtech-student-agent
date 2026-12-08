@@ -1,0 +1,50 @@
+test_http_budget_partial (test_agent.HttpTests.test_http_budget_partial) ... ok
+test_http_exact_contract_pagination_and_projection (test_agent.HttpTests.test_http_exact_contract_pagination_and_projection) ... ok
+test_http_revoked_and_changed_context (test_agent.HttpTests.test_http_revoked_and_changed_context) ... ok
+test_general_history_no_tool (test_agent.RuntimeTests.test_general_history_no_tool) ... ok
+test_invalid_calls_no_gateway (test_agent.RuntimeTests.test_invalid_calls_no_gateway) ... ok
+test_invalid_or_truncated_model_response (test_agent.RuntimeTests.test_invalid_or_truncated_model_response) ... ok
+test_owner_rejected_before_history_or_model (test_agent.RuntimeTests.test_owner_rejected_before_history_or_model) ... ok
+test_revoked_context_never_exposes_old_history (test_agent.RuntimeTests.test_revoked_context_never_exposes_old_history) ... ok
+test_timeout (test_agent.RuntimeTests.test_timeout) ... ok
+test_tool_budget (test_agent.RuntimeTests.test_tool_budget) ... ok
+test_two_tools_and_followup_preserves_signed_content (test_agent.RuntimeTests.test_two_tools_and_followup_preserves_signed_content) ... ok
+test_absent_excused_scales (test_agent.ToolsTests.test_absent_excused_scales) ... ok
+test_inconsistent_data (test_agent.ToolsTests.test_inconsistent_data) ... ok
+test_missing_reference_is_masked (test_agent.ToolsTests.test_missing_reference_is_masked) ... ok
+test_other_owner (test_agent.ToolsTests.test_other_owner) ... ok
+test_partial_does_not_assert_missing (test_agent.ToolsTests.test_partial_does_not_assert_missing) ... ok
+test_reject_unknown_and_extra_arguments_before_gateway (test_agent.ToolsTests.test_reject_unknown_and_extra_arguments_before_gateway) ... ok
+test_subjects_and_ambiguity (test_agent.ToolsTests.test_subjects_and_ambiguity) ... ok
+test_valid_section_without_assessments (test_agent.ToolsTests.test_valid_section_without_assessments) ... ok
+test_zero_candidate (test_agent.ToolsTests.test_zero_candidate) ... ok
+test_zero_pending_recovery (test_agent.ToolsTests.test_zero_pending_recovery) ... ok
+test_batch_extra_arguments_and_unknown_tool_are_validated_by_runtime (test_gemini.GeminiProtocolTests.test_batch_extra_arguments_and_unknown_tool_are_validated_by_runtime) ... ok
+test_incomplete_response_never_continues_automatically_or_commits_history (test_gemini.GeminiProtocolTests.test_incomplete_response_never_continues_automatically_or_commits_history) ... ok
+test_manual_tools_signature_ids_history_and_usage_with_real_sdk (test_gemini.GeminiProtocolTests.test_manual_tools_signature_ids_history_and_usage_with_real_sdk) ... ok
+test_provider_503_has_one_attempt_and_does_not_log_payload_or_credentials (test_gemini.GeminiProtocolTests.test_provider_503_has_one_attempt_and_does_not_log_payload_or_credentials) ... ok
+test_explicit_groq_provider_uses_the_same_fake_runtime (test_groq.GroqCliTests.test_explicit_groq_provider_uses_the_same_fake_runtime) ... ok
+test_extra_identity_and_unknown_tool_never_reach_gateway (test_groq.GroqProtocolTests.test_extra_identity_and_unknown_tool_never_reach_gateway) ... ok
+test_general_turn_has_no_tool_execution_and_separate_usage (test_groq.GroqProtocolTests.test_general_turn_has_no_tool_execution_and_separate_usage) ... ok
+test_http_timeout_is_safe_and_has_no_retry (test_groq.GroqProtocolTests.test_http_timeout_is_safe_and_has_no_retry) ... ok
+test_malformed_or_truncated_response_never_executes_or_commits (test_groq.GroqProtocolTests.test_malformed_or_truncated_response_never_executes_or_commits) ... ok
+test_manual_tools_ids_and_followup_history (test_groq.GroqProtocolTests.test_manual_tools_ids_and_followup_history) ... ok
+test_provider_failure_does_not_retry_or_log_private_payload (test_groq.GroqProtocolTests.test_provider_failure_does_not_retry_or_log_private_payload) ... ok
+test_gateway_overrides_long_client_timeout_for_each_backend_request (test_regressions.DeadlineRegressions.test_gateway_overrides_long_client_timeout_for_each_backend_request) ... ok
+test_late_final_verification_cannot_commit_history (test_regressions.DeadlineRegressions.test_late_final_verification_cannot_commit_history) ... ok
+test_late_model_response_cannot_commit_history_or_execute_tools (test_regressions.DeadlineRegressions.test_late_model_response_cannot_commit_history_or_execute_tools) ... ok
+test_complete_coverage_cannot_have_open_cursors (test_regressions.ProjectionRegressions.test_complete_coverage_cannot_have_open_cursors) ... ok
+test_enrollment_effective_end_must_match_explicit_end_and_term (test_regressions.ProjectionRegressions.test_enrollment_effective_end_must_match_explicit_end_and_term) ... ok
+test_extrema_exclude_absent_and_excused_without_turning_them_into_zero (test_regressions.ProjectionRegressions.test_extrema_exclude_absent_and_excused_without_turning_them_into_zero) ... ok
+test_extrema_preserve_zero_ties_and_recovery_as_distinct_records (test_regressions.ProjectionRegressions.test_extrema_preserve_zero_ties_and_recovery_as_distinct_records) ... ok
+test_extrema_refuse_incomparable_scales (test_regressions.ProjectionRegressions.test_extrema_refuse_incomparable_scales) ... ok
+test_extrema_refuse_partial_coverage_and_no_graded_results (test_regressions.ProjectionRegressions.test_extrema_refuse_partial_coverage_and_no_graded_results) ... ok
+test_partial_result_with_missing_enrollment_is_not_reported_as_empty (test_regressions.ProjectionRegressions.test_partial_result_with_missing_enrollment_is_not_reported_as_empty) ... ok
+test_recovery_cannot_reference_another_recovery (test_regressions.ProjectionRegressions.test_recovery_cannot_reference_another_recovery) ... ok
+test_result_dates_must_match_effective_date_and_enrollment_interval (test_regressions.ProjectionRegressions.test_result_dates_must_match_effective_date_and_enrollment_interval) ... ok
+test_transfer_return_and_individual_dates_remain_distinct (test_regressions.ProjectionRegressions.test_transfer_return_and_individual_dates_remain_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.225s
+
+OK

@@ -1,0 +1,21 @@
+{
+  "capture_scope": "SYNTHETIC_PROBE_ONLY",
+  "recorded_at": "2026-12-08T15:32:24.939560+00:00",
+  "model": "gemini-3.8-flash",
+  "probe": "generateContent sem tools nem system_instruction",
+  "question": "Responda apenas OK.",
+  "attempts": 1,
+  "previous_metadata_check": {
+    "name": "models/gemini-3.8-flash",
+    "supported_actions": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ]
+  },
+  "status": "UNAVAILABLE",
+  "error_type": "ServerError",
+  "http_status": 503,
+  "duration_ms": 1014
+}
