@@ -23,7 +23,8 @@
     "result": "PASS",
     "files_scanned_before_final_artifacts": 53,
     "findings": 0,
-    "scope": "tracked and nonignored untracked text files; provider key/PAT/private-key patterns and personal paths; not a proof against every secret format"
+    "scope": "tracked and nonignored untracked text files; provider key/PAT/private-key patterns and personal paths; not a proof against every secret format",
+    "final_files_scanned": 55
   },
   "preservation": [
     {
@@ -71,5 +72,14 @@
   ],
   "live_llm_calls": 0,
   "live_acceptance": "PENDING_NOT_EXECUTED",
-  "p0_acceptance": "PENDING_ORCHESTRATOR"
+  "p0_acceptance": "PENDING_ORCHESTRATOR",
+  "offline_evaluation": {
+    "cases": 25,
+    "passed": 25,
+    "provider": "NONE",
+    "source_commit": "99cba11a1b78dd0efa7ffe3e477df6bba7f79373",
+    "implementation_sha256": "9fba5f738815b665682b31ede680ec16662ad493159c219860298d0855db44f0",
+    "source_dirty": false,
+    "file": "offline-eval.json"
+  }
 }
