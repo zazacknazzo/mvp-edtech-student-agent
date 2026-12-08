@@ -1,0 +1,75 @@
+{
+  "scope": "Gate 02, synthetic-only, no live LLM calls",
+  "branch": "fix/student-agent-grounding-gate",
+  "baseline_commit": "843cfc44d1b86ee3bb884847fa2ba309d47f6e7a",
+  "python": "3.14.7",
+  "packages": {
+    "google-genai": "3.7.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "python-dotenv": "1.2.4"
+  },
+  "unittest": {
+    "baseline_count": 45,
+    "current_count": 83,
+    "removed": [],
+    "added_count": 38,
+    "result": "PASS",
+    "log": "unittest.txt"
+  },
+  "pip_check": "No broken requirements found.",
+  "diff_check": "PASS",
+  "secret_and_personal_path_scan": {
+    "result": "PASS",
+    "files_scanned_before_final_artifacts": 53,
+    "findings": 0,
+    "scope": "tracked and nonignored untracked text files; provider key/PAT/private-key patterns and personal paths; not a proof against every secret format"
+  },
+  "preservation": [
+    {
+      "file": "evidence/groq-validacao-sintetica.json",
+      "baseline_sha256": "76943c630ef7a1e1c6023b1f7f9a72558150b2e1e1a094aee525d8e562afd14b",
+      "current_sha256": "76943c630ef7a1e1c6023b1f7f9a72558150b2e1e1a094aee525d8e562afd14b",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-revalidacao-v4.json",
+      "baseline_sha256": "8b792da3a96619322f177917dacae5d1fe4858c9add8f66f1316ff9b480ec657",
+      "current_sha256": "8b792da3a96619322f177917dacae5d1fe4858c9add8f66f1316ff9b480ec657",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-baseline-sintetico.json",
+      "baseline_sha256": "26715f4dd2c0c43fa6f685afad3e00c64bd02d73d92226a9621db9c31cea339f",
+      "current_sha256": "26715f4dd2c0c43fa6f685afad3e00c64bd02d73d92226a9621db9c31cea339f",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gemini-validacao-sintetica.json",
+      "baseline_sha256": "858cf20275bb6eaa5ac8e561fa7e72bb43fb816fcd6c7de03c8e813c7e86c0fd",
+      "current_sha256": "858cf20275bb6eaa5ac8e561fa7e72bb43fb816fcd6c7de03c8e813c7e86c0fd",
+      "unchanged": true
+    },
+    {
+      "file": "student_agent/fixtures/journey.json",
+      "baseline_sha256": "5b3d7df54e3d8f57f4295a7ae807434cb4d7f6db0fa7c7bc839b968baed98f99",
+      "current_sha256": "5b3d7df54e3d8f57f4295a7ae807434cb4d7f6db0fa7c7bc839b968baed98f99",
+      "unchanged": true
+    },
+    {
+      "file": "docs/academic-api-v1.md",
+      "baseline_sha256": "62427d4d5818ad0478b1f7ec0b2dac742b8c8c144494f97f43d1660c3df93064",
+      "current_sha256": "62427d4d5818ad0478b1f7ec0b2dac742b8c8c144494f97f43d1660c3df93064",
+      "unchanged": true
+    },
+    {
+      "file": "student_agent/gateway.py",
+      "baseline_sha256": "65176af6582b023d74abb0638201e41b7436604038650c01242ef0ed672dba66",
+      "current_sha256": "65176af6582b023d74abb0638201e41b7436604038650c01242ef0ed672dba66",
+      "unchanged": true
+    }
+  ],
+  "live_llm_calls": 0,
+  "live_acceptance": "PENDING_NOT_EXECUTED",
+  "p0_acceptance": "PENDING_ORCHESTRATOR"
+}

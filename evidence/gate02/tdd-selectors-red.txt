@@ -1,0 +1,21 @@
+test_followup_receives_selectors_and_purpose_without_historical_facts (student_agent.tests.test_grounding_gate.GroundingGateTests.test_followup_receives_selectors_and_purpose_without_historical_facts) ... FAIL
+
+======================================================================
+FAIL: test_followup_receives_selectors_and_purpose_without_historical_facts (student_agent.tests.test_grounding_gate.GroundingGateTests.test_followup_receives_selectors_and_purpose_without_historical_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 114, in test_followup_receives_selectors_and_purpose_without_historical_facts
+    self.assertIn("minimum", followup_input)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'minimum' not found in '[{"role": "user", "parts": [{"text": "E a menor?"}]}]'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

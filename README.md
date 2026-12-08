@@ -1,90 +1,66 @@
 # MVP_EDTECH — Student Agent
 
-Recorte independente da frente de IA do Isaac: agente do aluno, tools acadêmicas
-de leitura, gateway fake/HTTP e adaptadores Gemini/Groq. Origem:
-[FaellEmiliano/MVP-Projeto](https://github.com/FaellEmiliano/MVP-Projeto),
-branch `feat/student-agent-sprint-02`, base `d0741d5` e revisão não commitada
-publicada aqui a pedido do proprietário. Veja [proveniência](docs/provenance.json).
+Recorte da frente de IA do Isaac, originado de
+[FaellEmiliano/MVP-Projeto](https://github.com/FaellEmiliano/MVP-Projeto).
+A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
+Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
-## Estado para o orquestrador
+## Candidata Gate 02
 
-**45 testes determinísticos aprovados. Validação real parcial; P0 pendente.**
+Implementação para revisão da [issue #2](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/2).
+**Aceite live e P0 pendentes do orquestrador.** Nesta ordem foram usados apenas
+modelos controlados e dados fictícios, sem chamadas reais de LLM ou novos créditos.
 
-- Groq / `openai/gpt-oss-120b`: conexão e tool calling reais verificados com dados
-  fictícios. O adaptador é opcional; Gemini continua sendo o padrão da CLI.
-- A rodada completa de seis perguntas com prompt v3 terminou tecnicamente, mas
-  foi **reprovada em grounding** por ambiguidade de oferta e regra de recuperação
-  inventada. As falhas foram preservadas nas evidências.
-- Prompt atual `sprint02-v4`: quatro cenários focados revalidados. Falta repetir
-  integralmente as seis perguntas com v4 e executar avaliações mais amplas.
-- Gemini apresentou 503/504; API acadêmica/PostgreSQL reais não foram exercitados
-  nesta etapa. O backend e o parser SUAP permanecem no repositório de origem.
+O consumidor declara intenção e recorte. O runtime exige consultas do turno,
+resolve ambiguidades e renderiza fatos acadêmicos deterministicamente. O modelo
+propõe operações; o runtime executa; o backend autoriza. Gemini continua padrão,
+Groq permanece alternativa experimental, sem fallback automático.
 
-Comece pela [passagem ao orquestrador](docs/HANDOFF.md), pelo
-[relatório Groq](reports/relatorio-groq.txt) e pelas
-[evidências v4](evidence/groq-revalidacao-v4.json).
+- [Relatório, achados e critérios do Gate 02](reports/gate02.md)
+- [Contrato do consumidor, frescor e orçamento](student_agent/README.md)
+- [Passagem ao orquestrador](docs/HANDOFF.md)
+- [Evidência offline](evidence/gate02/offline-eval.json)
 
-## Executar os testes
+## Verificação sem credenciais
 
-Python >= 3.11; ambiente local verificado com Python 3.14.7. A CI também verifica
-Python 3.12. Os testes não precisam de credenciais, rede, banco ou serviços LLM.
+Python >= 3.11; CI em Python 3.12 e 3.14. Na raiz:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r student_agent/requirements.txt
+python -m pip check
 python -m unittest discover -s student_agent/tests -v
+python -m scripts.eval_offline
 ```
 
-No Windows, ative o ambiente com `.venv\Scripts\activate`.
+No Windows, ative com `.venv\Scripts\activate`. O harness grava por padrão em
+`artifacts/gate02-offline.json`, ignorado pelo Git. Não lê chaves nem instancia
+provedores. Seus 25 casos incluem as seis perguntas originais e regressões, com
+critérios por caso, hashes, configuração, tools, latência e usage estipulado.
+`PASS_OFFLINE` não comprova comportamento de um modelo real.
 
-## Demonstração fictícia
+## Execução futura com provedor
 
-Crie `student_agent/.env` a partir de `student_agent/.env.example` e configure
-localmente a chave do provider escolhido. O arquivo é ignorado pelo Git.
+Chamadas reais dependem de elegibilidade contratual e autorização posterior na
+issue #2. A CLI e demos live não foram executadas nesta ordem. Configuração local
+é descrita em [student_agent/README.md](student_agent/README.md); nenhuma chave
+precisa ser enviada em chats, issues ou PRs. Use somente dados fictícios.
 
-```bash
-python -m student_agent.main --mode fake --provider groq
-```
+## Histórico preservado
 
-Para Gemini, use `--provider gemini`. Para a rodada sintética de seis perguntas,
-com `GROQ_API_KEY` no ambiente ou entrada oculta:
-
-```bash
-python -m scripts.demo_groq
-```
-
-Esse runner grava em `artifacts/`, diretório ignorado, e espaça os turnos para
-respeitar a cota gratuita. Custo permanece UNKNOWN sem informação de faturamento.
-Nunca coloque chaves, tokens, dados de alunos reais ou senhas do SUAP em commits,
-issues, comentários, prompts, arquivos de evidência ou logs.
-
-## Arquitetura e contratos
-
-```text
-CLI → Runtime → Gemini ou Groq: proposta de function call
-        ↓
-   ToolExecutor: allowlist, validação e limites
-        ↓
-   AcademicGateway → Fake ou Academic API autenticada
-```
-
-A LLM solicita; o runtime controla; o backend autoriza. Identidade e unidade
-não são argumentos da LLM. Não há SQL/ORM no agente. Zero, ausência, dispensa,
-pendência e ausência de resultado são distintos. Nenhuma regra de média,
-aprovação ou substituição por recuperação é inferida.
-
-- [Domínio](CONTEXT.md)
-- [Contrato Academic API v1 fixado](docs/academic-api-v1.md)
-- [Detalhes do Student Agent](student_agent/README.md)
-- [Pesquisa Gemini](student_agent/GEMINI_RESEARCH.md)
-- [Histórico da validação](reports/relatorio-student-agent.txt)
-- [Resumo da validação automatizada](reports/testes-student-agent.txt)
+As evidências originais [v3](evidence/groq-validacao-sintetica.json) e
+[v4](evidence/groq-revalidacao-v4.json) foram preservadas integralmente. V3 teve
+seis turnos tecnicamente concluídos, mas foi reprovada por escolha ambígua e regra
+inventada. V4 corrigiu casos focados por prompt; não constituiu aceite completo.
+O [relatório histórico](reports/relatorio-groq.txt) permanece disponível.
+Gemini teve indisponibilidade nas tentativas históricas; a integração real com
+Academic API/PostgreSQL ainda não ocorreu.
 
 ## Coordenação
 
-O proprietário/orquestrador é `@zazacknazzo`. Use Issues para decisões e tarefas,
-branches para implementação e Pull Requests para revisão. A issue de passagem
-terá os próximos gates. [AGENTS.md](AGENTS.md) delimita a atuação dos agentes.
-Este repositório não altera automaticamente as issues ou critérios da
-[sprint original #32](https://github.com/FaellEmiliano/MVP-Projeto/issues/32).
+Orquestrador: **@zazacknazzo**. Checkpoints na
+[issue #1](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/1),
+contrato da execução na issue #2 e revisão em PR. Não fazer merge sem aprovação.
+[AGENTS.md](AGENTS.md) delimita escopo e invariantes. Nenhuma issue ou branch do
+repositório original é modificada automaticamente por este recorte.

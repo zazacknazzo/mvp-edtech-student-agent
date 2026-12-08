@@ -9,12 +9,25 @@ from uuid import uuid4
 import httpx
 from dotenv import load_dotenv
 
-from .contracts import AccessContext
+from .contracts import AccessContext, TurnIntent
 from .gateway import FakeAcademicGateway, HttpAcademicGateway, GatewayError
 from .gemini import GeminiModel
 from .groq import GroqModel
 from .runtime import Runtime, Thread
 from .tools import ToolExecutor
+
+COMMANDS = {"/geral":"general", "/disciplinas":"subjects", "/notas":"assessments",
+            "/menor":"minimum", "/maior":"maximum", "/recuperacao":"recovery"}
+
+def parse_intent(question, thread):
+    """Explicit CLI protocol, not a keyword classifier of natural language."""
+    command, _, argument = question.partition(" ")
+    if command == "/escolher" and thread.selection and thread.selection.operation not in {"general", "subjects"}:
+        return TurnIntent(operation=thread.selection.operation, selection=argument.strip())
+    operation = COMMANDS.get(command)
+    if operation is None:
+        return None
+    return TurnIntent(operation=operation, **({"query":argument.strip()} if argument.strip() and operation != "general" else {}))
 
 async def run(mode: str, provider: str = "gemini"):
     load_dotenv(Path(__file__).with_name(".env"))
@@ -45,16 +58,22 @@ async def run(mode: str, provider: str = "gemini"):
                 gateway = HttpAcademicGateway(client, token, context,
                     identity=(identity["school_id"], identity["student_id"]))
                 await gateway.verify(context)
-            runtime = Runtime(model, ToolExecutor(gateway))
+            runtime = Runtime(model, ToolExecutor(gateway), max_total_tokens=int(os.getenv("TURN_TOKEN_LIMIT", "8000")))
             thread = Thread(context)
             print("Student Agent —", "DADOS FICTÍCIOS" if mode == "fake" else "API DE DESENVOLVIMENTO")
+            print("Comandos: /geral pergunta; /disciplinas [busca]; /notas oferta; /menor [oferta]; /maior [oferta]; /recuperacao [oferta]; /escolher código.")
             while True:
                 question = input("Você: ").strip()
                 if question.lower() in {"sair", "quit", "exit"}:
                     break
                 if not question:
                     continue
-                result = await runtime.respond(thread, context, question)
+                try:
+                    intent = parse_intent(question, thread)
+                except ValueError:
+                    print("Escopo inválido. Informe uma oferta ou escolha um código apresentado.")
+                    continue
+                result = await runtime.respond(thread, context, question, intent=intent)
                 print(f"Agente: {result.text}")
                 summary = result.events[-1]
                 print(f"[{result.status} | {summary['duration_ms']} ms]")

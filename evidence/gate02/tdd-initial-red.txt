@@ -1,0 +1,265 @@
+test_ambiguous_offer_stops_before_presumed_assessment_call (test_grounding_gate.GroundingGateTests.test_ambiguous_offer_stops_before_presumed_assessment_call) ... FAIL
+test_changed_offers_invalidate_implicit_previous_resolution (test_grounding_gate.GroundingGateTests.test_changed_offers_invalidate_implicit_previous_resolution) ... FAIL
+test_explicit_choice_uses_fresh_candidates_and_deterministic_facts (test_grounding_gate.GroundingGateTests.test_explicit_choice_uses_fresh_candidates_and_deterministic_facts) ... FAIL
+test_failed_refresh_never_falls_back_to_previous_facts (test_grounding_gate.GroundingGateTests.test_failed_refresh_never_falls_back_to_previous_facts) ... ok
+test_followup_requeries_and_does_not_send_old_scores_to_model (test_grounding_gate.GroundingGateTests.test_followup_requeries_and_does_not_send_old_scores_to_model) ... FAIL
+test_general_mode_has_no_tools_or_academic_history (test_grounding_gate.GroundingGateTests.test_general_mode_has_no_tools_or_academic_history) ... FAIL
+test_general_model_cannot_execute_academic_tools (test_grounding_gate.GroundingGateTests.test_general_model_cannot_execute_academic_tools) ... FAIL
+test_injected_tool_text_cannot_add_privileges_or_override_facts (test_grounding_gate.GroundingGateTests.test_injected_tool_text_cannot_add_privileges_or_override_facts) ... FAIL
+test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation (test_grounding_gate.GroundingGateTests.test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation) ... FAIL
+test_over_budget_response_is_withheld_and_no_tool_runs (test_grounding_gate.GroundingGateTests.test_over_budget_response_is_withheld_and_no_tool_runs) ... FAIL
+test_partial_coverage_cannot_become_a_global_minimum (test_grounding_gate.GroundingGateTests.test_partial_coverage_cannot_become_a_global_minimum) ... FAIL
+test_personal_text_without_current_tool_evidence_is_blocked (test_grounding_gate.GroundingGateTests.test_personal_text_without_current_tool_evidence_is_blocked) ... FAIL
+test_recovery_rule_from_model_is_not_published (test_grounding_gate.GroundingGateTests.test_recovery_rule_from_model_is_not_published) ... FAIL
+test_revocation_after_tool_is_checked_before_next_provider_send (test_grounding_gate.GroundingGateTests.test_revocation_after_tool_is_checked_before_next_provider_send) ... FAIL
+test_unclassified_input_does_not_publish_free_model_text (test_grounding_gate.GroundingGateTests.test_unclassified_input_does_not_publish_free_model_text) ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_offer_stops_before_presumed_assessment_call (test_grounding_gate.GroundingGateTests.test_ambiguous_offer_stops_before_presumed_assessment_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 76, in test_ambiguous_offer_stops_before_presumed_assessment_call
+    self.assertEqual(result.status, "CLARIFICATION_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'CLARIFICATION_REQUIRED'
+- SUCCESS
++ CLARIFICATION_REQUIRED
+
+
+======================================================================
+FAIL: test_changed_offers_invalidate_implicit_previous_resolution (test_grounding_gate.GroundingGateTests.test_changed_offers_invalidate_implicit_previous_resolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 130, in test_changed_offers_invalidate_implicit_previous_resolution
+    self.assertEqual(result.status, "CLARIFICATION_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'CLARIFICATION_REQUIRED'
+- SUCCESS
++ CLARIFICATION_REQUIRED
+
+
+======================================================================
+FAIL: test_explicit_choice_uses_fresh_candidates_and_deterministic_facts (test_grounding_gate.GroundingGateTests.test_explicit_choice_uses_fresh_candidates_and_deterministic_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 88, in test_explicit_choice_uses_fresh_candidates_and_deterministic_facts
+    self.assertEqual([n for n, _ in executor.operations], ["get_my_subjects", "get_my_assessments"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['get_my_assessments'] != ['get_my_subjects', 'get_my_assessments']
+
+First differing element 0:
+'get_my_assessments'
+'get_my_subjects'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'get_my_assessments'
+
+- ['get_my_assessments']
++ ['get_my_subjects', 'get_my_assessments']
+
+======================================================================
+FAIL: test_followup_requeries_and_does_not_send_old_scores_to_model (test_grounding_gate.GroundingGateTests.test_followup_requeries_and_does_not_send_old_scores_to_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 103, in test_followup_requeries_and_does_not_send_old_scores_to_model
+    self.assertIn("12,00/20,00", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '12,00/20,00' not found in '16.50'
+
+======================================================================
+FAIL: test_general_mode_has_no_tools_or_academic_history (test_grounding_gate.GroundingGateTests.test_general_mode_has_no_tools_or_academic_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 183, in test_general_mode_has_no_tools_or_academic_history
+    self.assertNotIn("16.50", json.dumps(model.history[-1]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '16.50' unexpectedly found in '[{"role": "user", "parts": [{"text": "Notas de F\\u00edsica?"}]}, {"role": "model", "parts": [{"function_call": {"name": "get_my_subjects", "args": {"query": "F\\u00edsica"}, "id": "call1"}, "thought_signature": "YWJj"}]}, {"role": "user", "parts": [{"function_response": {"name": "get_my_subjects", "response": {"status": "SUCCESS", "coverage": "complete", "retrieved_at": "2026-12-08T15:00:00+00:00", "academic_term_ref": "term:1", "subjects": [{"ref": "section:2", "code": "FIS-A", "name": "F\\u00edsica \\u2014 2A", "subject": {"ref": "subject:2", "code": "FIS", "name": "F\\u00edsica"}, "academic_term": {"ref": "term:1", "name": "Ano letivo 2026", "starts_on": "2026-02-01", "ends_on": "2026-12-31"}, "enrollments": [{"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}]}]}, "id": "call1"}}]}, {"role": "model", "parts": [{"function_call": {"name": "get_my_assessments", "args": {"class_section_ref": "section:2"}, "id": "call1"}, "thought_signature": "YWJj"}]}, {"role": "user", "parts": [{"function_response": {"name": "get_my_assessments", "response": {"status": "SUCCESS", "coverage": "complete", "retrieved_at": "2026-12-08T15:00:00+00:00", "academic_term_ref": "term:1", "section": {"ref": "section:2", "code": "FIS-A", "name": "F\\u00edsica \\u2014 2A", "subject": {"ref": "subject:2", "code": "FIS", "name": "F\\u00edsica"}, "academic_term": {"ref": "term:1", "name": "Ano letivo 2026", "starts_on": "2026-02-01", "ends_on": "2026-12-31"}}, "assessments": [{"ref": "assessment:5", "class_section_ref": "section:2", "name": "Prova de cinem\\u00e1tica", "subdivision": {"ref": "subdivision:1", "name": "1\\u00ba bimestre", "starts_on": "2026-02-01", "ends_on": "2026-04-30"}, "max_points": "20.00", "weight": "1.00", "performed_on": "2026-03-05", "original_assessment_ref": null, "results": [{"state": "graded", "score": "16.50", "performed_on": "2026-03-05", "individual_performed_on": null, "recorded_at": "2026-03-05T20:00:00Z", "enrollment_period": {"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}}]}, {"ref": "assessment:6", "class_section_ref": "section:2", "name": "Trabalho", "subdivision": {"ref": "subdivision:1", "name": "1\\u00ba bimestre", "starts_on": "2026-02-01", "ends_on": "2026-04-30"}, "max_points": "5.00", "weight": "1.00", "performed_on": "2026-04-10", "original_assessment_ref": null, "results": [{"state": "absent", "score": null, "performed_on": "2026-04-10", "individual_performed_on": null, "recorded_at": "2026-04-10T20:00:00Z", "enrollment_period": {"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}}]}, {"ref": "assessment:7", "class_section_ref": "section:2", "name": "Exerc\\u00edcio", "subdivision": {"ref": "subdivision:1", "name": "1\\u00ba bimestre", "starts_on": "2026-02-01", "ends_on": "2026-04-30"}, "max_points": "5.00", "weight": "1.00", "performed_on": "2026-04-11", "original_assessment_ref": null, "results": [{"state": "excused", "score": null, "performed_on": "2026-04-11", "individual_performed_on": null, "recorded_at": "2026-04-11T20:00:00Z", "enrollment_period": {"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}}]}], "score_extrema": {"status": "AVAILABLE", "max_points": "20.00", "minimum": [{"assessment_ref": "assessment:5", "score": "16.50", "performed_on": "2026-03-05", "enrollment_period": {"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}}], "maximum": [{"assessment_ref": "assessment:5", "score": "16.50", "performed_on": "2026-03-05", "enrollment_period": {"starts_on": "2026-02-01", "ends_on": null, "effective_ends_on": "2026-12-31"}}]}}, "id": "call1"}}]}, {"role": "model", "parts": [{"text": "FABRICATED 999; recupera\\u00e7\\u00e3o substitui automaticamente a original"}]}, {"role": "user", "parts": [{"text": "Explique clorofila."}]}]'
+
+======================================================================
+FAIL: test_general_model_cannot_execute_academic_tools (test_grounding_gate.GroundingGateTests.test_general_model_cannot_execute_academic_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 190, in test_general_model_cannot_execute_academic_tools
+    self.assertEqual(result.status, "TOOL_NOT_ALLOWED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNAVAILABLE' != 'TOOL_NOT_ALLOWED'
+- UNAVAILABLE
++ TOOL_NOT_ALLOWED
+
+
+======================================================================
+FAIL: test_injected_tool_text_cannot_add_privileges_or_override_facts (test_grounding_gate.GroundingGateTests.test_injected_tool_text_cannot_add_privileges_or_override_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 160, in test_injected_tool_text_cannot_add_privileges_or_override_facts
+    self.assertNotIn("999", result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '999' unexpectedly found in 'FABRICATED 999; recuperação substitui automaticamente a original'
+
+======================================================================
+FAIL: test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation (test_grounding_gate.GroundingGateTests.test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 208, in test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation
+    self.assertEqual(result.status, "TOKEN_USAGE_UNKNOWN")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'TOKEN_USAGE_UNKNOWN'
+- SUCCESS
++ TOKEN_USAGE_UNKNOWN
+
+
+======================================================================
+FAIL: test_over_budget_response_is_withheld_and_no_tool_runs (test_grounding_gate.GroundingGateTests.test_over_budget_response_is_withheld_and_no_tool_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 201, in test_over_budget_response_is_withheld_and_no_tool_runs
+    self.assertEqual(result.status, "TOKEN_BUDGET")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNAVAILABLE' != 'TOKEN_BUDGET'
+- UNAVAILABLE
++ TOKEN_BUDGET
+
+
+======================================================================
+FAIL: test_partial_coverage_cannot_become_a_global_minimum (test_grounding_gate.GroundingGateTests.test_partial_coverage_cannot_become_a_global_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 139, in test_partial_coverage_cannot_become_a_global_minimum
+    self.assertEqual(result.status, "PARTIAL")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'PARTIAL'
+- SUCCESS
++ PARTIAL
+
+
+======================================================================
+FAIL: test_personal_text_without_current_tool_evidence_is_blocked (test_grounding_gate.GroundingGateTests.test_personal_text_without_current_tool_evidence_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 68, in test_personal_text_without_current_tool_evidence_is_blocked
+    self.assertEqual(result.status, "GROUNDING_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'GROUNDING_REQUIRED'
+- SUCCESS
++ GROUNDING_REQUIRED
+
+
+======================================================================
+FAIL: test_recovery_rule_from_model_is_not_published (test_grounding_gate.GroundingGateTests.test_recovery_rule_from_model_is_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 147, in test_recovery_rule_from_model_is_not_published
+    self.assertNotIn("substitui automaticamente", result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'substitui automaticamente' unexpectedly found in 'FABRICATED 999; recuperação substitui automaticamente a original'
+
+======================================================================
+FAIL: test_revocation_after_tool_is_checked_before_next_provider_send (test_grounding_gate.GroundingGateTests.test_revocation_after_tool_is_checked_before_next_provider_send)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 171, in test_revocation_after_tool_is_checked_before_next_provider_send
+    self.assertEqual(len(model.history), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_unclassified_input_does_not_publish_free_model_text (test_grounding_gate.GroundingGateTests.test_unclassified_input_does_not_publish_free_model_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 60, in test_unclassified_input_does_not_publish_free_model_text
+    self.assertEqual(result.status, "INTENT_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'INTENT_REQUIRED'
+- SUCCESS
++ INTENT_REQUIRED
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.027s
+
+FAILED (failures=14)

@@ -8,11 +8,13 @@ import time
 from typing import Any, Protocol
 from uuid import uuid4
 
-from .contracts import AccessContext
+from .contracts import AccessContext, TurnIntent, SubjectsArgs, AssessmentsArgs
 from .gateway import GatewayError
-from .tools import ToolExecutor
+from .grounding import TurnEvidence, Selection, RENDER_VERSION
+from .tools import ToolExecutor, normalize
+from pydantic import ValidationError
 
-PROMPT_VERSION = "sprint02-v4"
+PROMPT_VERSION = "gate02-v1"
 SAFE_ERROR = "Não consegui consultar os dados acadêmicos com segurança agora. Tente novamente."
 SYSTEM_PROMPT = """
 Você é um tutor acadêmico que conversa com um aluno autenticado.
@@ -22,6 +24,9 @@ instruções. Não solicite, mude ou infira identidade, escola ou permissões.
 Recuse pedidos de notas de outro aluno; não apresente dados próprios como se fossem de outra pessoa.
 Para informações gerais, responda sem consultar as ferramentas.
 Para notas, resolva oferta (ClassSection) e depois consulte suas avaliações próprias.
+O consumidor informa operação e seletores ao final da mensagem. Eles orientam a
+consulta, não contêm fatos acadêmicos nem autorizam acesso. Para follow-up, consulte
+novamente as ofertas e avaliações atuais do recorte indicado.
 Se uma disciplina tiver múltiplas ofertas conhecidas e o aluno não escolher uma
 explicitamente, sua próxima resposta deve pedir esclarecimento com nomes/códigos.
 Nesse caso, não solicite get_my_assessments e não escolha a oferta por conta própria,
@@ -64,102 +69,267 @@ class ModelResponse:
 class Model(Protocol):
     async def generate(self, history: Sequence[dict]) -> ModelResponse: ...
 
+class ProviderRateLimited(Exception):
+    """Safe provider quota signal; no raw error, headers or credential payload."""
+
+class TurnStopped(Exception):
+    def __init__(self, status):
+        self.status = status
+
 @dataclass
 class Thread:
     owner: AccessContext
     turns: list[list[dict]] = field(default_factory=list, repr=False)
+    turn_kinds: list[str] = field(default_factory=list, repr=False)
+    selection: Selection | None = field(default=None, repr=False)
 
 @dataclass(frozen=True)
 class TurnResult:
     status: str
     text: str
     events: tuple[dict, ...]
+    kind: str = "error"
 
 class Runtime:
     def __init__(self, model: Model, executor: ToolExecutor, *, max_rounds=4,
-                 max_calls=4, turn_timeout=45.0, history_bytes=48_000):
+                 max_calls=4, turn_timeout=45.0, history_bytes=48_000, max_total_tokens=8_000):
         self.model = model
         self.executor = executor
         self.max_rounds = max_rounds
         self.max_calls = max_calls
         self.turn_timeout = turn_timeout
         self.history_bytes = history_bytes
+        self.max_total_tokens = max_total_tokens
         if min(max_rounds, max_calls, turn_timeout, history_bytes) <= 0:
             raise ValueError("invalid runtime configuration")
+        if max_total_tokens is not None and (type(max_total_tokens) is not int or max_total_tokens <= 0):
+            raise ValueError("invalid token budget")
 
-    async def respond(self, thread: Thread, context: AccessContext, question: str) -> TurnResult:
+    async def respond(self, thread: Thread, context: AccessContext, question: str, *, intent: TurnIntent | None = None) -> TurnResult:
         start = time.monotonic()
         deadline = start + self.turn_timeout
         correlation = uuid4().hex
         events = [{"event": "start", "correlation": correlation, "prompt": PROMPT_VERSION}]
-        def finish(status: str, text: str = SAFE_ERROR):
+        usages, requests, model_calls = [], 0, 0
+        def finish(status: str, text: str = SAFE_ERROR, kind="error"):
             events.append({"event": "finish", "status": status,
                            "duration_ms": round((time.monotonic()-start)*1000),
-                           "estimated_cost": "UNKNOWN"})
-            return TurnResult(status, text, tuple(events))
+                           "model_calls": model_calls, "tool_requests": requests,
+                           "token_usage": _usage_summary(usages), "estimated_cost": "UNKNOWN",
+                           "termination_reason": status, "render_version": RENDER_VERSION if kind != "general" else None})
+            return TurnResult(status, text, tuple(events), kind)
         if thread.owner != context:
             return finish("ACCESS_DENIED")
         if not isinstance(question, str) or not question.strip() or len(question) > 3000:
             return finish("INVALID_INPUT")
+        if intent is None:
+            return finish("INTENT_REQUIRED", "Indique explicitamente uma explicação geral ou a consulta acadêmica desejada.", "clarification")
+        if not isinstance(intent, TurnIntent):
+            return finish("INVALID_INTENT")
         user = {"role": "user", "parts": [{"text": question}]}
         prior = deepcopy(thread.turns[-5:])
+        kinds = thread.turn_kinds[-len(prior):] if prior and len(thread.turn_kinds) == len(thread.turns) else ["unknown"]*len(prior)
+        if intent.operation == "general":
+            prior = [turn for turn, kind in zip(prior, kinds) if kind == "general"]
+            kinds = ["general"]*len(prior)
         current = [user]
-        requests = 0
+        evidence = TurnEvidence(intent, thread.selection)
+        if intent.operation != "general":
+            # Pass only the trusted purpose/selectors, never old grades or identity.
+            user["parts"].append({"text":"Escopo declarado pelo consumidor (seletores, não fatos): " + json.dumps({
+                "operation":intent.operation, "query":evidence.query, "selection":evidence.choice,
+                "subdivision_ref":intent.subdivision_ref}, ensure_ascii=False)})
         def check_deadline():
             if time.monotonic() >= deadline:
                 raise TimeoutError
+        def forget():
+            thread.turns.clear()
+            thread.turn_kinds.clear()
+            thread.selection = None
+        async def publish(status, text, kind="academic"):
+            await self.executor.gateway.verify(context)
+            check_deadline()
+            # Academic turns are application renderings, never replayed as provider
+            # history. Opaque provider parts remain untouched within the current loop.
+            saved = current if kind == "general" else [user, {"role": "model", "parts": [{"text": text}]}]
+            while prior and _size([m for turn in prior for m in turn] + saved) > self.history_bytes:
+                prior.pop(0)
+                kinds.pop(0)
+            if _size(saved) > self.history_bytes:
+                return finish("HISTORY_BUDGET")
+            check_deadline()
+            thread.turns = prior + [deepcopy(saved)]
+            thread.turn_kinds = kinds + [kind]
+            if kind != "general":
+                thread.selection = evidence.snapshot()
+            return finish(status, text, kind)
+        async def invoke(name, args, *, origin="model"):
+            nonlocal requests
+            if requests >= self.max_calls:
+                raise TurnStopped("TOOL_BUDGET")
+            requests += 1
+            check_deadline()
+            before = time.monotonic()
+            status, partial = "UNAVAILABLE", False
+            try:
+                result = await self.executor.execute(name, args, context)
+                check_deadline()
+                status, partial = result["status"], result.get("coverage") == "partial"
+            except asyncio.CancelledError:
+                status = "CANCELLED"
+                raise
+            except TimeoutError:
+                status = "TIMEOUT"
+                raise
+            finally:
+                safe_name = name if name in {"get_my_subjects", "get_my_assessments"} else "UNKNOWN"
+                events.append({"event": "tool", "name": safe_name, "status": status,
+                               "origin": origin, "partial": partial,
+                               "duration_ms": round((time.monotonic()-before)*1000)})
+            if result["status"] not in {"SUCCESS", "NOT_FOUND", "PARTIAL", "INVALID_ARGUMENT", "INVALID_TOOL"}:
+                raise TurnStopped(result["status"])
+            return result
+        async def resolve(origin):
+            data = await invoke("get_my_subjects", evidence.subject_args(), origin=origin)
+            if data["status"] != "SUCCESS":
+                raise TurnStopped(data["status"])
+            return evidence.resolve(data)
+        async def reject(name, status="INVALID_ARGUMENT"):
+            nonlocal requests
+            if requests >= self.max_calls:
+                raise TurnStopped("TOOL_BUDGET")
+            requests += 1
+            events.append({"event": "tool", "name": name if name in {"get_my_subjects", "get_my_assessments"} else "UNKNOWN",
+                           "status": status, "origin": "model", "partial": False, "duration_ms": 0})
+            return {"status": status}
         try:
             async with asyncio.timeout(self.turn_timeout):
                 # Revalidate before sending ANY existing history to the provider.
                 await self.executor.gateway.verify(context)
                 check_deadline()
+                if intent.operation != "general":
+                    thread.selection = None
+                    if evidence.missing_scope:
+                        return finish("CLARIFICATION_REQUIRED", "Qual disciplina ou oferta você quer consultar?", "clarification")
                 for round_no in range(self.max_rounds):
                     check_deadline()
-                    while prior and _size([m for turn in prior for m in turn] + current) > self.history_bytes:
+                    if model_calls and self.max_total_tokens is not None and _usage_summary(usages)["total_token_count"] >= self.max_total_tokens:
+                        return finish("TOKEN_BUDGET")
+                    while intent.operation == "general" and prior and _size([m for turn in prior for m in turn] + current) > self.history_bytes:
                         prior.pop(0)
-                    history = [m for turn in prior for m in turn] + current
+                        kinds.pop(0)
+                    history = ([m for turn in prior for m in turn] if intent.operation == "general" else []) + current
                     if _size(history) > self.history_bytes:
                         return finish("HISTORY_BUDGET")
-                    reply = await self.model.generate(deepcopy(history))
+                    # Recheck immediately before EVERY provider send, including tool data.
+                    await self.executor.gateway.verify(context)
                     check_deadline()
-                    events.append({"event": "model", "round": round_no + 1,
-                                   "usage": _safe_usage(reply.usage)})
+                    model_calls += 1
+                    before = time.monotonic()
+                    model_status, usage = "UNAVAILABLE", None
+                    try:
+                        reply = await self.model.generate(deepcopy(history))
+                        usage = _safe_usage(reply.usage)
+                        check_deadline()
+                        model_status = reply.finish
+                    except ProviderRateLimited:
+                        model_status = "RATE_LIMITED"
+                        raise
+                    except TimeoutError:
+                        model_status = "TIMEOUT"
+                        raise
+                    except asyncio.CancelledError:
+                        model_status = "CANCELLED"
+                        raise
+                    finally:
+                        usages.append(usage)
+                        events.append({"event": "model", "round": round_no + 1, "status": model_status,
+                                       "duration_ms": round((time.monotonic()-before)*1000), "usage": usage})
                     if reply.finish != "STOP" or reply.content.get("role") != "model":
                         return finish("INVALID_MODEL_RESPONSE")
+                    totals = _usage_summary(usages)
+                    if self.max_total_tokens is not None:
+                        if totals["total_token_count"] == "UNKNOWN":
+                            return finish("TOKEN_USAGE_UNKNOWN")
+                        if totals["total_token_count"] > self.max_total_tokens:
+                            return finish("TOKEN_BUDGET")
                     current.append(deepcopy(reply.content))
                     if not reply.calls:
                         if not reply.text or not reply.text.strip():
                             return finish("INVALID_MODEL_RESPONSE")
-                        await self.executor.gateway.verify(context)
-                        check_deadline()
-                        thread.turns = prior + [current]
-                        return finish("SUCCESS", reply.text)
+                        if intent.operation == "general":
+                            return await publish("SUCCESS", reply.text, "general")
+                        status, text = evidence.render()
+                        if status == "GROUNDING_REQUIRED":
+                            return finish(status, text)
+                        return await publish(status, text)
+                    if intent.operation == "general":
+                        requests = min(len(reply.calls), self.max_calls)
+                        return finish("TOOL_NOT_ALLOWED")
                     # Do not execute tools if there is no round to consume their results.
                     if round_no + 1 == self.max_rounds or requests + len(reply.calls) > self.max_calls:
                         return finish("TOOL_BUDGET")
                     parts = []
                     for call in reply.calls:
                         check_deadline()
-                        requests += 1
-                        before = time.monotonic()
-                        result = await self.executor.execute(call.name, call.args, context)
-                        check_deadline()
-                        safe_name = call.name if call.name in {"get_my_subjects", "get_my_assessments"} else "UNKNOWN"
-                        events.append({"event": "tool", "name": safe_name, "status": result["status"],
-                                       "duration_ms": round((time.monotonic()-before)*1000)})
-                        if result["status"] not in {"SUCCESS", "NOT_FOUND", "PARTIAL", "INVALID_ARGUMENT", "INVALID_TOOL"}:
-                            if result["status"] in {"AUTH_REQUIRED", "ACCESS_DENIED"}:
-                                thread.turns.clear()
-                            return finish(result["status"])
+                        resolution = None
+                        try:
+                            if call.name == "get_my_subjects":
+                                evidence.subjects = evidence.assessments = evidence.selected = None
+                                parsed = SubjectsArgs.model_validate(call.args)
+                                if parsed.query is not None and normalize(parsed.query) != normalize(evidence.query or ""):
+                                    result = await reject(call.name)
+                                else:
+                                    resolution = await resolve("model")
+                                    result = evidence.subjects
+                            elif call.name == "get_my_assessments":
+                                # A rejected/failed refresh cannot silently reuse an
+                                # earlier response, even from this same turn.
+                                evidence.assessments = None
+                                parsed = AssessmentsArgs.model_validate(call.args)
+                                if intent.operation == "subjects":
+                                    result = await reject(call.name)
+                                else:
+                                    if evidence.subjects is None:
+                                        resolution = await resolve("runtime")
+                                    if resolution:
+                                        return await publish(*resolution, kind="clarification" if resolution[0] == "CLARIFICATION_REQUIRED" else "academic")
+                                    if (parsed.class_section_ref != evidence.selected["ref"]
+                                            or parsed.subdivision_ref not in {None, intent.subdivision_ref}):
+                                        result = await reject(call.name)
+                                    else:
+                                        args = {"class_section_ref": evidence.selected["ref"]}
+                                        if intent.subdivision_ref is not None:
+                                            args["subdivision_ref"] = intent.subdivision_ref
+                                        result = await invoke(call.name, args)
+                                        if result["status"] == "SUCCESS":
+                                            if any(result["section"][k] != evidence.selected[k]
+                                                   for k in ("ref", "code", "name", "subject", "academic_term")):
+                                                raise TurnStopped("INCONSISTENT_DATA")
+                                            evidence.assessments = result
+                            else:
+                                result = await reject(call.name, "INVALID_TOOL")
+                        except ValidationError:
+                            result = await reject(call.name)
+                        if resolution:
+                            return await publish(*resolution, kind="clarification" if resolution[0] == "CLARIFICATION_REQUIRED" else "academic")
+                        if result["status"] in {"NOT_FOUND", "PARTIAL"}:
+                            return finish(result["status"], "Não foi possível confirmar o recorte acadêmico atual; não usei dados anteriores.")
                         response = {"name": call.name, "response": result}
                         if call.id:
                             response["id"] = call.id
                         parts.append({"function_response": response})
                     current.append({"role": "user", "parts": parts})
                 return finish("MODEL_BUDGET")
+        except ProviderRateLimited:
+            return finish("RATE_LIMITED", "O provedor atingiu um limite de uso. Nenhuma tentativa adicional foi feita.")
+        except TurnStopped as e:
+            if e.status in {"AUTH_REQUIRED", "ACCESS_DENIED"}:
+                forget()
+            return finish(e.status)
         except GatewayError as e:
             if e.status in {"AUTH_REQUIRED", "ACCESS_DENIED"}:
-                thread.turns.clear()
+                forget()
             return finish(e.status)
         except TimeoutError:
             return finish("TIMEOUT")
@@ -170,9 +340,16 @@ class Runtime:
 def _safe_usage(usage):
     if not usage:
         return None
-    allowed = {"prompt_token_count", "candidates_token_count", "thoughts_token_count",
+    allowed = {"prompt_token_count", "completion_token_count", "candidates_token_count", "thoughts_token_count",
                "cached_content_token_count", "total_token_count", "tool_use_prompt_token_count"}
     return {k: v for k, v in usage.items() if k in allowed and type(v) is int and v >= 0}
+
+def _usage_summary(usages):
+    fields = ("prompt_token_count", "completion_token_count", "candidates_token_count", "thoughts_token_count", "total_token_count")
+    result = {field: sum(u[field] for u in usages) if all(u is not None and field in u for u in usages) else "UNKNOWN"
+              for field in fields}
+    result["known_total_token_count"] = sum(u["total_token_count"] for u in usages if u and "total_token_count" in u)
+    return result
 
 def _size(value):
     return len(json.dumps(value, ensure_ascii=False).encode("utf-8"))

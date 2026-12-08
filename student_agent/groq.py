@@ -3,23 +3,14 @@ import json
 
 import httpx
 
-from .runtime import ModelResponse, SYSTEM_PROMPT, ToolCall
-from .tools import TOOL_SCHEMAS
+from .runtime import ModelResponse, SYSTEM_PROMPT, ToolCall, ProviderRateLimited
+from .tools import TOOL_SCHEMAS, json_schema
 
 
 class GroqError(Exception):
     def __init__(self, http_status: int):
         self.http_status = http_status
         super().__init__("Groq request unavailable")
-
-
-def _schema(value):
-    if isinstance(value, list):
-        return [_schema(v) for v in value]
-    if isinstance(value, dict):
-        return {k: v.lower() if k == "type" and isinstance(v, str) else _schema(v)
-                for k, v in value.items()}
-    return value
 
 
 def _messages(history):
@@ -57,6 +48,8 @@ def _usage(value):
         if type(value.get(source)) is int and value[source] >= 0:
             usage[target] = value[source]
     completion = value.get("completion_tokens")
+    if type(completion) is int and completion >= 0:
+        usage["completion_token_count"] = completion
     details = value.get("completion_tokens_details")
     reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
     # Groq's completion_tokens includes reasoning; never count it twice.
@@ -81,7 +74,7 @@ class GroqModel:
                 headers={"Authorization": f"Bearer {self._api_key}"},
                 timeout=15.0, follow_redirects=False,
                 json={"model": self.model, "messages": _messages(history),
-                      "tools": [{"type": "function", "function": _schema(s)} for s in TOOL_SCHEMAS],
+                      "tools": [{"type": "function", "function": json_schema(s)} for s in TOOL_SCHEMAS],
                       "tool_choice": "auto", "parallel_tool_calls": False,
                       "max_completion_tokens": 1536, "temperature": 0.2,
                       "reasoning_effort": "low", "include_reasoning": False, "stream": False, "n": 1})
@@ -89,6 +82,8 @@ class GroqModel:
             raise TimeoutError from None
         except httpx.HTTPError:
             raise GroqError(0) from None
+        if response.status_code == 429:
+            raise ProviderRateLimited from None
         if response.status_code != 200:
             raise GroqError(response.status_code)
         try:
