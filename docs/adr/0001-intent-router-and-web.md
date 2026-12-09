@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Intenção separada de inferência e autorização
@@ -21,5 +21,5 @@ de provedor e permissão do backend. Híbrido e roteamento por hardware ficam fo
 
 Contrato web proposto em [sprint03/web-contract.md](../sprint03/web-contract.md);
 decisões operacionais e alternativas em [router.md](../sprint03/router.md).
-Esta ADR aguarda revisão do orquestrador na
-[issue #7](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7).
+Arquitetura aceita na [revisão do PR #8](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/8#issuecomment-7557992031).
+Implementação web e aceite de produto/live dependem dos gates posteriores.

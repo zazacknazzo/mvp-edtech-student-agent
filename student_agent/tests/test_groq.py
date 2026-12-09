@@ -166,17 +166,17 @@ class GroqProtocolTests(unittest.IsolatedAsyncioTestCase):
 
 
 class GroqCliTests(unittest.IsolatedAsyncioTestCase):
-    async def test_explicit_groq_provider_uses_the_same_fake_runtime(self):
+    async def test_explicit_local_model_uses_the_same_fake_runtime_without_provider_factory(self):
         from student_agent.main import run
         class CliModel(ScriptedModel):
             closed = False
             async def close(self):
                 self.closed = True
         model = CliModel([answer("Olá")])
-        with patch("student_agent.main.GroqModel", return_value=model), patch(
-                "student_agent.main.GeminiModel", side_effect=AssertionError("wrong provider")), patch(
-                "builtins.input", side_effect=["/geral Olá", "sair"]), patch(
+        with patch("builtins.input", side_effect=["/geral Explique evaporação", "sair"]), patch(
                 "student_agent.main.load_dotenv"), patch.dict("os.environ", {}, clear=True), redirect_stdout(io.StringIO()):
-            await run("fake", provider="groq")
+            await run("fake", local_model=model)
+        # Injected local adapter belongs to the caller, not an implicit SDK factory.
+        await model.close()
         self.assertTrue(model.closed)
         self.assertEqual(len(model.history), 1)

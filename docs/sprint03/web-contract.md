@@ -5,6 +5,53 @@ futura camada Student Agent, não à [Academic API v1](../academic-api-v1.md).
 [Mocks estáticos](web-mocks.json) têm dados fictícios e não autenticam ninguém.
 Não há servidor, login ou dashboard novos neste PR.
 
+## Precisões para o gate web posterior
+
+A [revisão do Gate 01](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/8#issuecomment-7557992031)
+aprovou este contrato como proposta para Kaique. O Gate 02 implementa só o fluxo
+offline; os DTOs abaixo ainda não existem em servidor.
+
+| Versão/discriminador | Significado proposto |
+| --- | --- |
+| `/student-agent/v1` | Namespace HTTP proposto; não anuncia API estável ou implantada |
+| `contract_version="student-agent-web-v0"` | Revisão preliminar do schema de payload; o consumidor exige igualdade exata e rejeita versão desconhecida, sem parse heurístico |
+| `input.kind` | União exclusiva `typed` / `text` / `confirm`; proibir campos de outra variante |
+| `TurnResponse.mode` | `typed` / `general` / `clarification` / `unsupported`, distinto de kind interno do runtime |
+| `presentation.kind` | `subjects` / `assessments`; presentation null quando não houver evidência válida |
+
+Antes de anunciar estabilidade, o gate web deve alinhar versão de namespace e
+schema com Kaique e registrar a revisão concreta. v1 na URL não promove v0 do
+payload a contrato estável automaticamente. Não há migração de API agora.
+
+Erros **pré-admissão** têm exatamente `contract_version`, `correlation_id`,
+`status`, `message`; sem thread/revision/decision/presentation. Após admissão de
+turno, inclusive falha segura, usa-se exatamente `TurnResponse` da tabela abaixo,
+com revision incrementada, presentation null e choices vazias no erro. Os enums
+HTTP/status serão validados nos DTOs futuros, não serializados de exceções.
+`STALE_DECISION`, `DUPLICATE_TURN`, `THREAD_BUSY` e `STALE_REVISION` anteriores à
+admissão não consomem revisão. Não confundir esses envelopes com a API Python
+`TurnResult`, que permanece inalterada no Gate 02.
+
+Na futura entrada web typed de nova consulta, `query` e `selection` são
+mutuamente exclusivos; seguir seleção por ref com query ausente. A confirmação
+envia apenas decision_id/opção permitida, nunca ambos os seletores livres.
+`TurnIntent` interno continua permitindo query+selection para resolução já
+contextualizada; a reconstrução confiável de uma pendência pode conservar a query
+e acrescentar uma escolha validada. Isso preserva os consumidores Python atuais.
+
+Decisão é consumida uma vez antes de execução/cancelamento, vinculada a contexto,
+thread e estado/revisão; nova entrada ou alteração de seleção invalida a anterior.
+Limite offline atual: uma pendência por `OfflineConversation`, TTL de 300 s,
+sem sessão HTTP ou armazenamento de deduplicação. Para o futuro servidor:
+até 256 client_turn_ids por thread, TTL máximo 30 min limitado à sessão/thread;
+sem evicção de registro ainda válido para abrir espaço. Ao atingir o limite,
+recusar admissão com 429 DEDUPLICATION_LIMIT sem execução. Guardar somente id,
+hash do envelope e status de admissão, nunca resposta acadêmica para replay.
+Id repetido, com payload igual ou diferente, retorna 409 DUPLICATE_TURN.
+Expiração/logout remove o registro junto da thread; não restabelece um ID em
+outra sessão como autorização. Corridas, contratos e limites exigem testes no
+gate web; os mocks estáticos não são prova de implementação desses controles.
+
 ## Sessão local e rotas mínimas
 
 Base proposta `/student-agent/v1`, mesmo origin da UI por proxy local; bind

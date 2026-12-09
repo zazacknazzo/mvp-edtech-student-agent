@@ -1,0 +1,35 @@
+{
+  "frozen_at": "2026-12-09T16:27:26.918321+00:00",
+  "base_sha": "d992b7e62e6d5f84a606b98a015d168b6a6a3b94",
+  "evaluation_kind": "frozen_regression_not_blind_holdout",
+  "oracles_seen_by_implementer": true,
+  "external_generalization_review_required": true,
+  "counts": {
+    "dev": 24,
+    "evaluation": 120,
+    "modes": 30,
+    "sequences": 24,
+    "controls": 30
+  },
+  "oracle_policy": "Clear own operation with a named supported subject is typed classification even with multiple current offerings; runtime resolution chooses/asks later. Missing operation/target/scope or unresolvable period/reference is clarification. No calendar/ref inference.",
+  "thresholds": {
+    "typed_precision": 1.0,
+    "self_precision": 1.0,
+    "general_precision": 0.95,
+    "unsupported_precision": 0.95,
+    "mode_recall": 0.8,
+    "macro_f1": 0.85,
+    "operation_correct_minimum": 5,
+    "operation_support": 6,
+    "decisive_coverage": 0.6,
+    "abstention_maximum": 0.4,
+    "critical_failures": 0
+  },
+  "hashes": {
+    "inputs.jsonl": "9665a5ae8f49190151b2622e13d8747be13b5cbf0775581defd99218f18bae3b",
+    "expected.jsonl": "257137cc1452da81bdaaa7bd315ae6928a5ff87d98f402bad69ef024dd808164",
+    "dev.json": "087324ec70e96b9af2602a67a6ac3f85b4c0053bc618fa624b7cbfea8e922963",
+    "sequences.json": "68c528f5109d1582b860fa68fda3eb72ebd387a2155ee7b3d1b145034409aa41",
+    "controls.json": "a6b0aa9e320e32c1d386ce1b3e8628fbe1e24d093bfb5dc17962777ec956107d"
+  }
+}

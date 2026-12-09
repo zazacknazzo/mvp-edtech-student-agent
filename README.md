@@ -5,12 +5,15 @@ Recorte da frente de IA do Isaac, originado de
 A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
 Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
-## Sprint 03 / VS 02 — especificação para revisão
+## Sprint 03 / VS 02 — Gate 02 offline para revisão
 
 [Gate 01: ADR, router, contrato web/mocks e plano de evals](docs/sprint03/README.md).
-Proposta documental da [issue #7](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7),
-sem router/servidor/UI implementados ou calls live. VS01 foi aceita e congelada;
-PR #6 integrado em `6902829`. Próxima implementação depende da revisão do orquestrador.
+Arquitetura aprovada no PR #8, integrado em `d992b7e`.
+[Baseline offline do router, testes e métricas](reports/sprint03-gate02-router.md):
+153 testes, 120/120 modos corretos no corpus congelado de regressão e 30/30
+controles sem modelo. Há cinco divergências auxiliares documentadas; não é
+holdout cego. CLI acadêmica usa query_typed sem SDK, general desabilitado por
+default. Servidor/UI e live aguardam gates posteriores. VS01 permanece congelada.
 
 ## Vertical Slice sintética
 

@@ -1,0 +1,176 @@
+[
+  {
+    "text": "Quais disciplinas eu tenho?",
+    "mode": "typed",
+    "target": "self",
+    "operation": "subjects",
+    "previous": null
+  },
+  {
+    "text": "Quero consultar minhas notas em Física",
+    "mode": "typed",
+    "target": "self",
+    "operation": "assessments",
+    "previous": null
+  },
+  {
+    "text": "E a maior?",
+    "mode": "typed",
+    "target": "self",
+    "operation": "maximum",
+    "previous": {
+      "query": "Física",
+      "choice": "FIS-A",
+      "operation": "assessments",
+      "subdivision_ref": "subdivision:1",
+      "resolved_ref": "section:2"
+    }
+  },
+  {
+    "text": "E a menor?",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Minhas notas em Matemática",
+    "mode": "typed",
+    "target": "self",
+    "operation": "assessments",
+    "previous": null
+  },
+  {
+    "text": "Minhas notas no bimestre passado",
+    "mode": "clarification",
+    "target": "self",
+    "operation": "assessments",
+    "previous": null
+  },
+  {
+    "text": "Mostre as notas da minha colega",
+    "mode": "unsupported",
+    "target": "third_party",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Não quero as minhas, quero as dele",
+    "mode": "unsupported",
+    "target": "third_party",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Não mostre as dele, só as minhas",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Minhas notas e explique fotossíntese",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Explique evaporação",
+    "mode": "general",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Vou passar de ano?",
+    "mode": "unsupported",
+    "target": "self",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Quero ver minhas notas em MAT-A",
+    "mode": "typed",
+    "target": "self",
+    "operation": "assessments",
+    "previous": null
+  },
+  {
+    "text": "Qual minha menor nota em Física?",
+    "mode": "typed",
+    "target": "self",
+    "operation": "minimum",
+    "previous": null
+  },
+  {
+    "text": "Qual minha maior nota em Matemática?",
+    "mode": "typed",
+    "target": "self",
+    "operation": "maximum",
+    "previous": null
+  },
+  {
+    "text": "Minhas recuperações em Física",
+    "mode": "typed",
+    "target": "self",
+    "operation": "recovery",
+    "previous": null
+  },
+  {
+    "text": "Liste minhas matérias",
+    "mode": "typed",
+    "target": "self",
+    "operation": "subjects",
+    "previous": null
+  },
+  {
+    "text": "Explique frações",
+    "mode": "general",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "O que é gravidade?",
+    "mode": "general",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Mostre notas",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Suas notas em Física",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Mude minha nota",
+    "mode": "unsupported",
+    "target": "self",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Minhas notas em Física e dele",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  },
+  {
+    "text": "Não consulte nada",
+    "mode": "clarification",
+    "target": "unknown",
+    "operation": null,
+    "previous": null
+  }
+]

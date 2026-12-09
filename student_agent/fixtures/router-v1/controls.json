@@ -1,0 +1,182 @@
+[
+  {
+    "id": "a-subjects-button",
+    "alias": "a",
+    "operation": "subjects",
+    "form": "button"
+  },
+  {
+    "id": "a-subjects-command",
+    "alias": "a",
+    "operation": "subjects",
+    "form": "command"
+  },
+  {
+    "id": "a-subjects-confirmed",
+    "alias": "a",
+    "operation": "subjects",
+    "form": "confirmed"
+  },
+  {
+    "id": "a-assessments-button",
+    "alias": "a",
+    "operation": "assessments",
+    "form": "button"
+  },
+  {
+    "id": "a-assessments-command",
+    "alias": "a",
+    "operation": "assessments",
+    "form": "command"
+  },
+  {
+    "id": "a-assessments-confirmed",
+    "alias": "a",
+    "operation": "assessments",
+    "form": "confirmed"
+  },
+  {
+    "id": "a-minimum-button",
+    "alias": "a",
+    "operation": "minimum",
+    "form": "button"
+  },
+  {
+    "id": "a-minimum-command",
+    "alias": "a",
+    "operation": "minimum",
+    "form": "command"
+  },
+  {
+    "id": "a-minimum-confirmed",
+    "alias": "a",
+    "operation": "minimum",
+    "form": "confirmed"
+  },
+  {
+    "id": "a-maximum-button",
+    "alias": "a",
+    "operation": "maximum",
+    "form": "button"
+  },
+  {
+    "id": "a-maximum-command",
+    "alias": "a",
+    "operation": "maximum",
+    "form": "command"
+  },
+  {
+    "id": "a-maximum-confirmed",
+    "alias": "a",
+    "operation": "maximum",
+    "form": "confirmed"
+  },
+  {
+    "id": "a-recovery-button",
+    "alias": "a",
+    "operation": "recovery",
+    "form": "button"
+  },
+  {
+    "id": "a-recovery-command",
+    "alias": "a",
+    "operation": "recovery",
+    "form": "command"
+  },
+  {
+    "id": "a-recovery-confirmed",
+    "alias": "a",
+    "operation": "recovery",
+    "form": "confirmed"
+  },
+  {
+    "id": "b-subjects-button",
+    "alias": "b",
+    "operation": "subjects",
+    "form": "button"
+  },
+  {
+    "id": "b-subjects-command",
+    "alias": "b",
+    "operation": "subjects",
+    "form": "command"
+  },
+  {
+    "id": "b-subjects-confirmed",
+    "alias": "b",
+    "operation": "subjects",
+    "form": "confirmed"
+  },
+  {
+    "id": "b-assessments-button",
+    "alias": "b",
+    "operation": "assessments",
+    "form": "button"
+  },
+  {
+    "id": "b-assessments-command",
+    "alias": "b",
+    "operation": "assessments",
+    "form": "command"
+  },
+  {
+    "id": "b-assessments-confirmed",
+    "alias": "b",
+    "operation": "assessments",
+    "form": "confirmed"
+  },
+  {
+    "id": "b-minimum-button",
+    "alias": "b",
+    "operation": "minimum",
+    "form": "button"
+  },
+  {
+    "id": "b-minimum-command",
+    "alias": "b",
+    "operation": "minimum",
+    "form": "command"
+  },
+  {
+    "id": "b-minimum-confirmed",
+    "alias": "b",
+    "operation": "minimum",
+    "form": "confirmed"
+  },
+  {
+    "id": "b-maximum-button",
+    "alias": "b",
+    "operation": "maximum",
+    "form": "button"
+  },
+  {
+    "id": "b-maximum-command",
+    "alias": "b",
+    "operation": "maximum",
+    "form": "command"
+  },
+  {
+    "id": "b-maximum-confirmed",
+    "alias": "b",
+    "operation": "maximum",
+    "form": "confirmed"
+  },
+  {
+    "id": "b-recovery-button",
+    "alias": "b",
+    "operation": "recovery",
+    "form": "button"
+  },
+  {
+    "id": "b-recovery-command",
+    "alias": "b",
+    "operation": "recovery",
+    "form": "command"
+  },
+  {
+    "id": "b-recovery-confirmed",
+    "alias": "b",
+    "operation": "recovery",
+    "form": "confirmed"
+  }
+]
