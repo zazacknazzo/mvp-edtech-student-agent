@@ -20,18 +20,27 @@ def parse_intent(question, thread):
     """Compatibility for explicit commands; natural-language proposals stay separate."""
     if not isinstance(question, str) or not question.startswith("/"):
         return None
+    command, _, argument = question.partition(" ")
+    if command == "/escolher" and thread.selection and not argument.strip():
+        raise ValueError("empty selection")
     decision = route(question, thread.selection)
     if decision.mode == "general":
         return TurnIntent(operation="general")
-    return decision.intent_proposal if decision.mode == "typed" else None
+    if decision.mode != "typed":
+        return None
+    data = decision.intent_proposal.model_dump(exclude_unset=True)
+    # Preserve the legacy public helper's spelling; routing itself normalizes.
+    if argument.strip():
+        data["selection" if command == "/escolher" else "query"] = argument.strip()
+    return TurnIntent.model_validate(data)
 
-async def run(mode: str, provider: str = "disabled"):
+async def run(mode: str, provider: str = "disabled", *, local_model=None):
     load_dotenv(Path(__file__).with_name(".env"))
     term = os.getenv("ACADEMIC_TERM_REF", "term:1")
     context = AccessContext(owner=uuid4().hex, academic_term_ref=term)
     if provider != "disabled":
         raise ValueError("Providers are disabled in the offline gate")
-    model = DisabledModel()
+    model = local_model if local_model is not None else DisabledModel()
     async with httpx.AsyncClient(base_url=os.getenv("ACADEMIC_API_URL", "http://127.0.0.1:8000"),
                                  timeout=5.0, follow_redirects=False, trust_env=False) as client:
         if mode == "fake":
@@ -52,7 +61,7 @@ async def run(mode: str, provider: str = "disabled"):
             await gateway.verify(context)
         runtime = Runtime(model, ToolExecutor(gateway), max_total_tokens=int(os.getenv("TURN_TOKEN_LIMIT", "8000")))
         thread = Thread(context)
-        flow = OfflineConversation(runtime, thread, context)
+        flow = OfflineConversation(runtime, thread, context, allow_general=local_model is not None)
         print("Student Agent —", "DADOS FICTÍCIOS" if mode == "fake" else "API DE DESENVOLVIMENTO")
         print("Gate offline: provedores desabilitados; /confirmar ID ou /cancelar ID para propostas.")
         print("Comandos: /geral pergunta; /disciplinas [busca]; /notas oferta; /menor [oferta]; /maior [oferta]; /recuperacao [oferta]; /escolher código.")
