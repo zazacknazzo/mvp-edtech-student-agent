@@ -1,5 +1,11 @@
 # Preparação da Vertical Slice — 09/12/2026
 
+**Snapshot histórico da preparação.** A execução posterior, autorizada pela
+ordem final, está no [relatório independente](vertical-slice-independent-2026-12-09.md):
+PR #5 integrado, PostgreSQL 17/HTTP real, `1 passed in 10.90s`, zero modelo e
+teardown concluído. Os bloqueios de ambiente descritos abaixo pertencem à etapa
+anterior; confirmação formal dos responsáveis permanece separada.
+
 Entrega para revisão da [ordem aprovada](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562).
 Coordenação: [issue #4](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4).
 

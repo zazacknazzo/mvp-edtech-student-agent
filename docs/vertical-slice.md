@@ -1,4 +1,21 @@
-# Vertical Slice sintética — preparação
+# Vertical Slice sintética
+
+## Estado em 09/12/2026
+
+PR #5 integrado em `4f2d35a`; reprodução independente bem-sucedida do roteiro
+publicado por Rafael, nos candidatos fixados em `pins.json`: PostgreSQL 17 e
+HTTP real em loopback, `1 passed in 10.90s`, `model_calls=0`, teardown concluído.
+[Relatório, comandos, SHAs, contadores e limites](../reports/vertical-slice-independent-2026-12-09.md).
+A [ordem final](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7554341711)
+autorizou o novo ambiente sintético local; confirmação formal dos responsáveis
+continua separada e `confirmed_with_owners=false` foi preservado.
+Recomendado aceite técnico determinístico/congelamento, sujeito à revisão final.
+
+O roteiro de preparação abaixo é histórico. O procedimento efetivamente
+reproduzido é o [publicado no SHA 2982e2e](https://github.com/FaellEmiliano/MVP-Projeto/blob/2982e2efd5c7a0b2f49760e45fd60e116aa21e53/docs/database/vertical-slice.md),
+com as equivalências macOS descritas no novo relatório. Ele não depende do
+Compose principal nem usa banco existente. Fonte parcial e paginação completa
+continuam conceitos separados; os mínimos são apenas dos registros importados.
 
 Ordem: [aprovação offline e novo objetivo](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562).
 PR #3 integrado no merge `eacb73a47542cbad2c9a0541f03e6592466c0939`, com
@@ -85,7 +102,7 @@ continua parcial; isso não prova histórico SUAP completo. A API v1 não entreg
 a proveniência/cobertura de importação ao consumidor; manter essa limitação no
 relatório integrado, sem inventar campos no contrato ou concluir ausência na fonte.
 
-## Roteiro da integração efetiva — ainda não executado
+## Roteiro histórico de preparação da integração
 
 Pré-condições: confirmação de Kleber/Rafael sobre o contrato/revisão, autorização
 explícita da base descartável, checkout separado do backend candidato e Docker
@@ -159,7 +176,7 @@ Nenhum dado real, sessão preexistente ou provedor live será necessário.
     avaliação do consumidor, prova de autorização do backend e aceite humano.
     Falha crítica bloqueia a demonstração; não fechar issues da origem.
 
-## Reprodução disponível agora
+## Reprodução offline da preparação
 
 ```text
 python -m unittest discover -s student_agent/tests -v

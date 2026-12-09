@@ -1,0 +1,30 @@
+{
+  "agent_merge_sha": "4f2d35a1b1e12da9e50023a73c9b7c13b4961fab",
+  "agent_candidate_sha": "1a578d87863e1ceec56125efd7c0c9422d538cca",
+  "tree_shas": {
+    "4f2d35a1b1e12da9e50023a73c9b7c13b4961fab": "5ae9e304aab79fcf5d7efadf151be8ad19b5bf47",
+    "1a578d87863e1ceec56125efd7c0c9422d538cca": "5ae9e304aab79fcf5d7efadf151be8ad19b5bf47"
+  },
+  "entire_merge_tree_equals_candidate": true,
+  "three_checkouts_clean_after_run": true,
+  "source_partial_explicitly_checked_for": [
+    "a",
+    "b"
+  ],
+  "source_partial_despite_complete_pagination": true,
+  "observation_calls": 12,
+  "teardown": "pytest session success after database/container fixture finalizers; Docker destroy observed; no new containers remaining",
+  "hashes": {
+    "container-events.txt": "d95867794ecf996939d65d10047708e22d0278647a8e32061d333513da6ad22c",
+    "database-observations.json": "7147788e3f4162f69dbaec43156161e1d9e28c00f3a677a5f646834bb9ab554e",
+    "execution.json": "0f0e66e1186dc4f79419a62015abc10a87c81231796af712a1afe83c3c4eb360",
+    "integration.json": "e8f67d9f6ddf45a355845fed082b2c1cb2bb324651de7aae2ee1506f0f215bc1",
+    "merge-and-checks.json": "1642a7d666fd736b361fecb40371acbea6fd5fef83e6a77a7a4fcf573d488424",
+    "pip-check.txt": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "pytest.txt": "3e7f7c40683fd735abec5e76bc3c462b4890b887156ac4399547d1d90eb7f4e6",
+    "requirements-resolved.txt": "f64684328867b8fb85bc0db2f60692348c7c495462d6837cf5d691c641efc2f0",
+    "run_reproduction.py": "01d092e4228f5f655f26267f69ce68798084184008c19114be77a6b035cf8963",
+    "vs_observer.py": "8c6b57d53997a97ea1022f6f00558e0fbccfebc9a1f3f0d5ff636c9d871e3f85"
+  },
+  "colima_restored_to_stopped_state": true
+}

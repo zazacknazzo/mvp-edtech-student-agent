@@ -1,9 +1,33 @@
 # Passagem ao orquestrador
 
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
-Data do snapshot: 08/12/2026. Escopo: frente do Isaac, Student Agent.
+Data do snapshot: 09/12/2026. Escopo: frente do Isaac, Student Agent.
 
-## Ordem vigente — preparação da Vertical Slice
+## Ordem final — VS determinística reproduzida
+
+A [ordem final](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7554341711)
+foi executada: PR #5 integrado no merge `4f2d35a1b1e12da9e50023a73c9b7c13b4961fab`,
+com head/base exatos e CI verde. A árvore inteira do merge equivale à candidata
+`1a578d87863e1ceec56125efd7c0c9422d538cca` usada no teste.
+
+Reprodução independente do roteiro publicado em `FaellEmiliano/MVP-Projeto@2982e2e`,
+com backend candidato `991ad5a`, venv própria, PostgreSQL 17 descartável e API HTTP
+em loopback: **1 passed in 10.90s**, zero chamadas de modelo. Dry-run, rollback,
+idempotência, isolamento A/B, paginação e revogação passaram; teardown concluído.
+[Relatório e comandos](../reports/vertical-slice-independent-2026-12-09.md),
+[evidência nova](../evidence/vertical-slice/2026-12-09-independent/integration.json).
+A prova anterior de Rafael está referenciada separadamente no relatório.
+
+Recomendação: aceite da VS técnica determinística e congelamento desta fase,
+aguardando revisão final da evidência pelo orquestrador. `confirmed_with_owners`
+continua false; confirmação formal dos contratos/futuras mudanças segue separada.
+Fonte parcial mesmo com paginação completa. Sem aceite P0/live, conversa livre,
+SUAP real, produção, interface web ou LGPD operacional. Não mergear o PR #33 nem
+fechar issues de origem. Nenhuma próxima feature foi iniciada.
+
+As seções abaixo são snapshots históricos anteriores à ordem final.
+
+## Histórico — preparação da Vertical Slice
 
 A [ordem aprovada](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562)
 autorizou o merge exclusivo de `586f5d3` sobre `843cfc4`, efetivado em

@@ -1,0 +1,211 @@
+{
+  "mode": "SYNTHETIC_LIVE_HTTP_POSTGRES",
+  "passed": true,
+  "executed_at": "2026-12-09T14:34:53.012456+00:00",
+  "pins": {
+    "backend": {
+      "repository": "https://github.com/FaellEmiliano/MVP-Projeto.git",
+      "sha": "991ad5ab7a8ea93264a16c66764017b433d0ad1b"
+    },
+    "agent": {
+      "repository": "https://github.com/zazacknazzo/mvp-edtech-student-agent.git",
+      "sha": "1a578d87863e1ceec56125efd7c0c9422d538cca"
+    }
+  },
+  "extractor_sha": "2982e2efd5c7a0b2f49760e45fd60e116aa21e53",
+  "source_coverage": "partial",
+  "api_coverage": "complete means pagination only",
+  "real_capture_provenance": "pending",
+  "confirmed_with_owners": false,
+  "migrations": [
+    "i32c2026120801"
+  ],
+  "postgres": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "python": "3.14.7",
+  "packages": {
+    "fastapi": "0.166.0",
+    "sqlalchemy": "2.1.10",
+    "psycopg": "3.3.10",
+    "pydantic": "2.14.4",
+    "httpx": "0.28.1",
+    "pytest": "9.2.0",
+    "uvicorn": "0.56.0"
+  },
+  "fixtures_sha256": {
+    "boletim.html": "a52ae668f98df48077600cc458f224ce582344dfe972f542a9d3284a0afc9c38",
+    "detalhe-a.html": "50b8fa90b14bd2593efcbf5f214e47e48b7c0fdc5a282c3c0248c7a775504118",
+    "detalhe-b.html": "5f2ac8dcc542c3f6607ee34eba64e58dc50d0bf56c59cdef91769f9cfbea4106",
+    "export-a.json": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203",
+    "export-b.json": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559",
+    "manifest.json": "634c870cf189abc580f14282372ddcd84a670b213f3dda4a8c109dc1e5e16621"
+  },
+  "imports": {
+    "a": {
+      "dry_run": {
+        "dry_run": true,
+        "created_assessments": 2,
+        "created_results": 2,
+        "unchanged_results": 0,
+        "receipt_id": null,
+        "coverage": "partial"
+      },
+      "applied": {
+        "dry_run": false,
+        "created_assessments": 2,
+        "created_results": 2,
+        "unchanged_results": 0,
+        "receipt_id": 2,
+        "coverage": "partial"
+      },
+      "repeated": {
+        "dry_run": false,
+        "created_assessments": 0,
+        "created_results": 0,
+        "unchanged_results": 2,
+        "receipt_id": 2,
+        "coverage": "partial"
+      }
+    },
+    "b": {
+      "dry_run": {
+        "dry_run": true,
+        "created_assessments": 0,
+        "created_results": 2,
+        "unchanged_results": 0,
+        "receipt_id": null,
+        "coverage": "partial"
+      },
+      "applied": {
+        "dry_run": false,
+        "created_assessments": 0,
+        "created_results": 2,
+        "unchanged_results": 0,
+        "receipt_id": 4,
+        "coverage": "partial"
+      },
+      "repeated": {
+        "dry_run": false,
+        "created_assessments": 0,
+        "created_results": 0,
+        "unchanged_results": 2,
+        "receipt_id": 4,
+        "coverage": "partial"
+      }
+    }
+  },
+  "bindings": {
+    "a": {
+      "registration": "VS-A",
+      "scope": {
+        "school_id": 1,
+        "student_id": 3,
+        "school_ref": "vs-school",
+        "source": "vs-synthetic",
+        "academic_year": 2026,
+        "academic_term_id": 1,
+        "offerings": [
+          {
+            "diary_ref": "VS-900001",
+            "subject": "Matemática sintética",
+            "class_section_id": 1,
+            "subdivisions": {
+              "Etapa sintética 4": 1
+            }
+          }
+        ]
+      },
+      "boletim_sha256": "a52ae668f98df48077600cc458f224ce582344dfe972f542a9d3284a0afc9c38",
+      "detail_sha256": "50b8fa90b14bd2593efcbf5f214e47e48b7c0fdc5a282c3c0248c7a775504118",
+      "export_sha256": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203",
+      "mapping_sha256": "ab25b065e83d2a7a043b8ef71d290df7c615b3c2f3d0318cef6954007fac5454"
+    },
+    "b": {
+      "registration": "VS-B",
+      "scope": {
+        "school_id": 1,
+        "student_id": 4,
+        "school_ref": "vs-school",
+        "source": "vs-synthetic",
+        "academic_year": 2026,
+        "academic_term_id": 1,
+        "offerings": [
+          {
+            "diary_ref": "VS-900001",
+            "subject": "Matemática sintética",
+            "class_section_id": 1,
+            "subdivisions": {
+              "Etapa sintética 4": 1
+            }
+          }
+        ]
+      },
+      "boletim_sha256": "a52ae668f98df48077600cc458f224ce582344dfe972f542a9d3284a0afc9c38",
+      "detail_sha256": "5f2ac8dcc542c3f6607ee34eba64e58dc50d0bf56c59cdef91769f9cfbea4106",
+      "export_sha256": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559",
+      "mapping_sha256": "eb917ed6e6dac47683db9aaedaa902e702df51b40051ffb971ed5a4f43e60d40"
+    }
+  },
+  "consumer": {
+    "students": {
+      "a": {
+        "scores": [
+          "0",
+          "8.50"
+        ],
+        "assessments": "Oferta: \"VS-MAT-A\" — \"Matemática sintética\".\nConsulta em 2026-12-09T14:34:51.580023+00:00. Período \"2026\": de 2026-01-01 a 2027-01-01. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\n- \"Prova sintética A1\"; subdivisão \"Bimestre sintético 4\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 0/10; realização efetiva 2026-12-01; lançamento 2026-12-09T14:34:48.160110Z; vínculo [2026-01-01, 2027-01-01).\n- \"Projeto sintético A2\"; subdivisão \"Bimestre sintético 4\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 8,50/10; realização efetiva 2026-12-07; lançamento 2026-12-09T14:34:48.160110Z; vínculo [2026-01-01, 2027-01-01).",
+        "minimum": "Oferta: \"VS-MAT-A\" — \"Matemática sintética\".\nConsulta em 2026-12-09T14:34:51.649882+00:00. Período \"2026\": de 2026-01-01 a 2027-01-01. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- \"Prova sintética A1\": 0/10; realização 2026-12-01; vínculo [2026-01-01, 2027-01-01).",
+        "assessment_refs": [
+          "assessment:4",
+          "assessment:5"
+        ],
+        "result_keys": [
+          [
+            "enrollment:1",
+            "assessment:4"
+          ],
+          [
+            "enrollment:1",
+            "assessment:5"
+          ]
+        ]
+      },
+      "b": {
+        "scores": [
+          "9.50",
+          "2.25"
+        ],
+        "assessments": "Oferta: \"VS-MAT-A\" — \"Matemática sintética\".\nConsulta em 2026-12-09T14:34:52.287415+00:00. Período \"2026\": de 2026-01-01 a 2027-01-01. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\n- \"Prova sintética A1\"; subdivisão \"Bimestre sintético 4\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 9,50/10; realização efetiva 2026-12-01; lançamento 2026-12-09T14:34:49.538296Z; vínculo [2026-01-01, 2027-01-01).\n- \"Projeto sintético A2\"; subdivisão \"Bimestre sintético 4\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 2,25/10; realização efetiva 2026-12-07; lançamento 2026-12-09T14:34:49.538296Z; vínculo [2026-01-01, 2027-01-01).",
+        "minimum": "Oferta: \"VS-MAT-A\" — \"Matemática sintética\".\nConsulta em 2026-12-09T14:34:52.452958+00:00. Período \"2026\": de 2026-01-01 a 2027-01-01. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- \"Projeto sintético A2\": 2,25/10; realização 2026-12-07; vínculo [2026-01-01, 2027-01-01).",
+        "assessment_refs": [
+          "assessment:4",
+          "assessment:5"
+        ],
+        "result_keys": [
+          [
+            "enrollment:2",
+            "assessment:4"
+          ],
+          [
+            "enrollment:2",
+            "assessment:5"
+          ]
+        ]
+      }
+    },
+    "model_calls": 0,
+    "pagination_page_size": 1,
+    "unauthorized_http": 401,
+    "identity_parameters_http": 422,
+    "cross_grant_http": 404,
+    "revoked_status": "AUTH_REQUIRED",
+    "independent_student_status": "SUCCESS"
+  },
+  "rejections": [
+    "incomplete_second_record_rollback",
+    "foreign_school_same_registration",
+    "no_enrollment",
+    "unmapped_stage",
+    "wrong_subject",
+    "changed_score"
+  ]
+}
