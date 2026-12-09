@@ -1,0 +1,317 @@
+=== tdd-01-red.txt ===
+test_router (unittest.loader._FailedTest.test_router) ... ERROR
+
+======================================================================
+ERROR: test_router (unittest.loader._FailedTest.test_router)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_router
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 4, in <module>
+    from student_agent.router import RouteDecision, route
+ModuleNotFoundError: No module named 'student_agent.router'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+=== tdd-02-red.txt ===
+test_period_unknown_does_not_become_a_reference (student_agent.tests.test_router.RouterTests.test_period_unknown_does_not_become_a_reference) ... ok
+test_personal_proposal_is_not_execution_and_preserves_omission (student_agent.tests.test_router.RouterTests.test_personal_proposal_is_not_execution_and_preserves_omission) ... FAIL
+test_safe_selector_never_absorbs_free_suffix (student_agent.tests.test_router.RouterTests.test_safe_selector_never_absorbs_free_suffix) ... ok
+test_unknown_text_abstains_instead_of_general (student_agent.tests.test_router.RouterTests.test_unknown_text_abstains_instead_of_general) ... ok
+
+======================================================================
+FAIL: test_personal_proposal_is_not_execution_and_preserves_omission (student_agent.tests.test_router.RouterTests.test_personal_proposal_is_not_execution_and_preserves_omission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 17, in test_personal_proposal_is_not_execution_and_preserves_omission
+    self.assertEqual((decision.mode, decision.target), ("typed", "self"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('clarification', 'unknown') != ('typed', 'self')
+
+First differing element 0:
+'clarification'
+'typed'
+
+- ('clarification', 'unknown')
++ ('typed', 'self')
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1)
+
+=== tdd-03-red.txt ===
+test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) ...
+  test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Quais disciplinas eu tenho?') ... ERROR
+  test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Qual minha menor nota em Física?') ... ERROR
+  test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Qual minha maior nota em Matemática?') ... ERROR
+  test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Minhas recuperações em Física') ... ERROR
+test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) ... ERROR
+test_period_unknown_does_not_become_a_reference (student_agent.tests.test_router.RouterTests.test_period_unknown_does_not_become_a_reference) ... ok
+test_personal_proposal_is_not_execution_and_preserves_omission (student_agent.tests.test_router.RouterTests.test_personal_proposal_is_not_execution_and_preserves_omission) ... ok
+test_safe_selector_never_absorbs_free_suffix (student_agent.tests.test_router.RouterTests.test_safe_selector_never_absorbs_free_suffix) ... ok
+test_unknown_text_abstains_instead_of_general (student_agent.tests.test_router.RouterTests.test_unknown_text_abstains_instead_of_general) ... ok
+
+======================================================================
+ERROR: test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Quais disciplinas eu tenho?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 43, in test_operations_and_continuation_use_existing_intent
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Qual minha menor nota em Física?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 43, in test_operations_and_continuation_use_existing_intent
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Qual minha maior nota em Matemática?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 43, in test_operations_and_continuation_use_existing_intent
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) (text='Minhas recuperações em Física')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 43, in test_operations_and_continuation_use_existing_intent
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 46, in test_operations_and_continuation_use_existing_intent
+    self.assertEqual(follow.model_dump(exclude_unset=True), {"operation":"minimum", "target":"self"})
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'model_dump'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (errors=5)
+
+=== tdd-04-red.txt ===
+test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) ...
+  test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/disciplinas') ... ERROR
+  test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/notas Física') ... ERROR
+  test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/menor') ... ERROR
+  test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/maior MAT-A') ... ERROR
+  test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/recuperacao MAT-A') ... ERROR
+test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) ... ERROR
+test_general_requires_positive_pattern_and_cannot_escape_target (student_agent.tests.test_router.RouterTests.test_general_requires_positive_pattern_and_cannot_escape_target) ... FAIL
+test_operations_and_continuation_use_existing_intent (student_agent.tests.test_router.RouterTests.test_operations_and_continuation_use_existing_intent) ... ok
+test_period_unknown_does_not_become_a_reference (student_agent.tests.test_router.RouterTests.test_period_unknown_does_not_become_a_reference) ... ok
+test_personal_proposal_is_not_execution_and_preserves_omission (student_agent.tests.test_router.RouterTests.test_personal_proposal_is_not_execution_and_preserves_omission) ... ok
+test_safe_selector_never_absorbs_free_suffix (student_agent.tests.test_router.RouterTests.test_safe_selector_never_absorbs_free_suffix) ... ok
+test_unknown_text_abstains_instead_of_general (student_agent.tests.test_router.RouterTests.test_unknown_text_abstains_instead_of_general) ... ok
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/disciplinas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 69, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/notas Física')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 69, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/menor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 69, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/maior MAT-A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 69, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation) (text='/recuperacao MAT-A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 69, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(decision.intent_proposal.operation, operation)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_explicit_commands_need_no_proposal_confirmation (student_agent.tests.test_router.RouterTests.test_explicit_commands_need_no_proposal_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 73, in test_explicit_commands_need_no_proposal_confirmation
+    self.assertEqual(route("/escolher MAT-A", previous).intent_proposal.selection, "mat-a")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'selection'
+
+======================================================================
+FAIL: test_general_requires_positive_pattern_and_cannot_escape_target (student_agent.tests.test_router.RouterTests.test_general_requires_positive_pattern_and_cannot_escape_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_router.py", line 53, in test_general_requires_positive_pattern_and_cannot_escape_target
+    self.assertEqual(route("Explique evaporação").mode, "general")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification' != 'general'
+- clarification
++ general
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=1, errors=6)
+
+=== tdd-05-red.txt ===
+test_routing_flow (unittest.loader._FailedTest.test_routing_flow) ... ERROR
+
+======================================================================
+ERROR: test_routing_flow (unittest.loader._FailedTest.test_routing_flow)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_routing_flow
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "<CHECKOUT>/student_agent/tests/test_routing_flow.py", line 5, in <module>
+    from student_agent.dispatch import OfflineConversation
+ModuleNotFoundError: No module named 'student_agent.dispatch'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+=== tdd-06-red.txt ===
+test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) ...
+  test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) (mutation='bad_accept') ... FAIL
+test_proposal_has_no_reads_until_explicit_acceptance (student_agent.tests.test_routing_flow.ConfirmationTests.test_proposal_has_no_reads_until_explicit_acceptance) ... ok
+test_structured_control_is_immediate_and_invalid_dto_is_safe (student_agent.tests.test_routing_flow.ConfirmationTests.test_structured_control_is_immediate_and_invalid_dto_is_safe) ... ERROR
+
+======================================================================
+ERROR: test_structured_control_is_immediate_and_invalid_dto_is_safe (student_agent.tests.test_routing_flow.ConfirmationTests.test_structured_control_is_immediate_and_invalid_dto_is_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_routing_flow.py", line 56, in test_structured_control_is_immediate_and_invalid_dto_is_safe
+    self.assertEqual((await self.flow.execute({"operation":"subjects"})).result.status, "INVALID_INTENT")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CHECKOUT>/student_agent/dispatch.py", line 71, in execute
+    decision = RouteDecision(mode="typed", target=intent.target,
+                                                  ^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'target'
+
+======================================================================
+FAIL: test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) (mutation='bad_accept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_routing_flow.py", line 45, in test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision
+    self.assertEqual(result.result.status,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        "CANCELLED" if mutation == "cancel" else "INVALID_INPUT" if mutation == "bad_accept" else "STALE_DECISION")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'INVALID_INPUT'
+- SUCCESS
++ INVALID_INPUT
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+FAILED (failures=1, errors=1)
+
+=== tdd-07-red.txt ===
+test_explicit_academic_cli_works_without_provider_or_network (student_agent.tests.test_offline_cli.OfflineCliTests.test_explicit_academic_cli_works_without_provider_or_network) ... FAIL
+test_provider_flag_cannot_enable_live_in_gate_mode (student_agent.tests.test_offline_cli.OfflineCliTests.test_provider_flag_cannot_enable_live_in_gate_mode) ... FAIL
+
+======================================================================
+FAIL: test_explicit_academic_cli_works_without_provider_or_network (student_agent.tests.test_offline_cli.OfflineCliTests.test_explicit_academic_cli_works_without_provider_or_network)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_offline_cli.py", line 27, in test_explicit_academic_cli_works_without_provider_or_network
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falha na inicialização. Confira a configuração e a sessão sem publicar credenciais.
+
+
+======================================================================
+FAIL: test_provider_flag_cannot_enable_live_in_gate_mode (student_agent.tests.test_offline_cli.OfflineCliTests.test_provider_flag_cannot_enable_live_in_gate_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_offline_cli.py", line 38, in test_provider_flag_cannot_enable_live_in_gate_mode
+    self.assertIn("offline", result.stdout + result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'offline' not found in 'Falha na inicialização. Confira a configuração e a sessão sem publicar credenciais.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.303s
+
+FAILED (failures=2)
+
+=== tdd-08-red.txt ===
+test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) ... ok
+test_pending_confirmation_cannot_move_to_a_new_context (student_agent.tests.test_routing_flow.ConfirmationTests.test_pending_confirmation_cannot_move_to_a_new_context) ... FAIL
+test_proposal_has_no_reads_until_explicit_acceptance (student_agent.tests.test_routing_flow.ConfirmationTests.test_proposal_has_no_reads_until_explicit_acceptance) ... ok
+test_structured_control_is_immediate_and_invalid_dto_is_safe (student_agent.tests.test_routing_flow.ConfirmationTests.test_structured_control_is_immediate_and_invalid_dto_is_safe) ... ok
+
+======================================================================
+FAIL: test_pending_confirmation_cannot_move_to_a_new_context (student_agent.tests.test_routing_flow.ConfirmationTests.test_pending_confirmation_cannot_move_to_a_new_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_routing_flow.py", line 69, in test_pending_confirmation_cannot_move_to_a_new_context
+    self.assertEqual(result.result.status, "STALE_DECISION")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ACCESS_DENIED' != 'STALE_DECISION'
+- ACCESS_DENIED
++ STALE_DECISION
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+FAILED (failures=1)
+
+=== Test authoring correction ===
+During TDD cycle 06, replay assertions were accidentally placed in the structured-control test, causing NameError: proposed is not defined after the product fix. Moved those assertions back to the proposal/acceptance test. No product relaxation. The final suite passes.

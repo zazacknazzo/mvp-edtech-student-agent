@@ -1,5 +1,10 @@
 # Sprint 03 / VS 02 — Gate 01 para revisão
 
+Atualização: arquitetura aprovada e PR #8 integrado em `d992b7e`.
+[Gate 02 offline implementado para revisão](../../reports/sprint03-gate02-router.md).
+As seções abaixo preservam a especificação aprovada; servidor/DTOs web ainda
+não foram implementados.
+
 **Somente especificação proposta; nenhuma feature implementada ou inferência
 live executada.** A numeração Sprint 03 (VS 02) segue a
 [ordem de início](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7#issuecomment-7555661688).

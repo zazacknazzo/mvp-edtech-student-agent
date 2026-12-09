@@ -1,0 +1,37 @@
+{
+  "merge_spec_sha": "d992b7e62e6d5f84a606b98a015d168b6a6a3b94",
+  "corpus_freeze_sha": "627cc1c369a78783274048ff2fdec5461da94753",
+  "initial_implementation_sha": "76d8e988c1a2f82adc6fe57e28df9628057dfa43",
+  "tested_source_sha": "e1ba96c994385f86dc00a2a8726801082037ca5e",
+  "test_count": 153,
+  "baseline_count": 116,
+  "new_tests": 37,
+  "legacy_cli_test_migrated": 1,
+  "sequence_count": 24,
+  "all_frozen_hashes_unchanged": true,
+  "core_runtime_adapters_and_vs01_unchanged": true,
+  "live_provider_calls": 0,
+  "postgresql_repeated": false,
+  "oracles_seen_by_implementer": true,
+  "blind_holdout": false,
+  "first_classification_result": "Thresholds passed; same five auxiliary field differences retained in final report",
+  "standalone_experimental_harness_sha": "76d8e988c1a2f82adc6fe57e28df9628057dfa43",
+  "final_suite_includes_40_case_harness_assertions": true,
+  "hashes": {
+    "baseline-compatibility-failure.txt": "5c0982f6c17eb7953c3e60db4aae9246d652fd50aee5aac47d67505d1371c776",
+    "baseline-evals.txt": "d7b5c4a2907ff1ebc2f00d3ffeb627e645242e9e2538a539fd1d723e40cd0632",
+    "first-eval-summary.json": "161975c5dfed1a25eb64516d944e088c64f1550be47f369ff7aa5b9ac270c6f6",
+    "router-eval.json": "d45a93d6218014f299a8f764c0db00238b147242c2db369d34b8892fae725e79",
+    "tdd.txt": "f4251f01609288a537f9c7a976a92e5e252ecbeb74c25091eefe31cbe86165fc",
+    "tests.txt": "e3f7e61b0dcbb1a30c127a5d2ed1f1722366f92272d3703b4ab81e4ab0dff842"
+  },
+  "python": "3.14.7",
+  "commands": [
+    "python -m pip check",
+    "python -m unittest discover -s student_agent/tests -v",
+    "python -m scripts.eval_offline",
+    "python -m scripts.eval_typed_offline",
+    "python -m scripts.eval_router"
+  ],
+  "log_sanitization": "Personal checkout/work paths redacted; trailing whitespace normalized; failures and assertions preserved."
+}

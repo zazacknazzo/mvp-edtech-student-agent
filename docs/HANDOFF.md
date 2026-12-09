@@ -3,6 +3,23 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 09/12/2026. Escopo: frente do Isaac, Student Agent.
 
+## Sprint 03 — Gate 02 offline publicado para revisão
+
+PR #8 integrado em `d992b7e62e6d5f84a606b98a015d168b6a6a3b94`, conforme
+[ordem](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/8#issuecomment-7557992031).
+Corpus congelado no commit `627cc1c`, antes das regras. Código testado em
+`e1ba96c`: router puro, confirmação local de uso único e CLI acadêmica sem
+modelo/SDK; general default desabilitado. Runtime/adapters centrais inalterados.
+
+[Relatório e limites](../reports/sprint03-gate02-router.md): 153 testes,
+40/40 e 8/8 offline, 24 sequências e 30/30 controles sem modelo. Classificação:
+120/120 modos; cinco diferenças auxiliares preservadas (115/120 campos completos).
+Corpus visto pelo implementador, sem alegação de holdout cego/generalização.
+Nenhuma nova execução PostgreSQL, live, servidor ou frontend. Próximo passo:
+revisão do PR de código pelo orquestrador, sem merge/avanço automático.
+
+Abaixo, snapshots históricos anteriores ao Gate 02.
+
 ## Sprint 03 / VS 02 — Gate 01 submetido à revisão
 
 Conforme [ordem de início](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7#issuecomment-7555661688),

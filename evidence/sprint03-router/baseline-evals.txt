@@ -1,0 +1,8 @@
+Standalone experimental harness at 76d8e988c1a2f82adc6fe57e28df9628057dfa43 (also asserted in final 153-test suite):
+{"cases": 40, "passed_cases": 40, "critical_failures": 0, "functional_failures": 0, "offline_acceptance": "PASS_OFFLINE"}
+
+HTTP MockTransport harness at e1ba96c994385f86dc00a2a8726801082037ca5e:
+OFFLINE_HTTP_MOCK: 8/8; model_calls=0
+
+pip check:
+No broken requirements found.
