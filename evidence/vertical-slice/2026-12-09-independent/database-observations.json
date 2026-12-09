@@ -1,0 +1,595 @@
+{
+  "pytest_exitstatus": 0,
+  "observations": [
+    {
+      "sequence": 1,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 2,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 3,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 4,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 5,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 6,
+      "operation": "dry_run",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 7,
+      "operation": "apply",
+      "before": {
+        "assessments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "assessment_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_assessment_sources": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_runs": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suap_import_results": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "unchanged": false
+    },
+    {
+      "sequence": 8,
+      "operation": "repeat",
+      "before": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 9,
+      "operation": "dry_run",
+      "before": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 10,
+      "operation": "apply",
+      "before": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 2,
+          "sha256": "1ace4a7787f6b7a5b38138c2fd4524c60692b3c6d69b1bb3a3b35aed83596a5a"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 1,
+          "sha256": "5be4b891aa349b52004a9f91eea09447678d155974e1107cac8a17d3e76c2a35"
+        },
+        "suap_import_results": {
+          "count": 2,
+          "sha256": "2ff9b03fce407dd3ea5f03a6abced0c2735fd42246ef30925b51f78383139e02"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 4,
+          "sha256": "4db5b1f306ae0137653b326d8a67063ae8f2b8ae8a582e36cb49bd1166122e88"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 2,
+          "sha256": "6244fae35189e0bab97c3743a99cc8ca56ba5d956b0c48d674b1613a0d1d3231"
+        },
+        "suap_import_results": {
+          "count": 4,
+          "sha256": "3586a0833c48f05aa819fb183435fa4843c9619b8f983696db64346b086b4bcc"
+        }
+      },
+      "unchanged": false
+    },
+    {
+      "sequence": 11,
+      "operation": "repeat",
+      "before": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 4,
+          "sha256": "4db5b1f306ae0137653b326d8a67063ae8f2b8ae8a582e36cb49bd1166122e88"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 2,
+          "sha256": "6244fae35189e0bab97c3743a99cc8ca56ba5d956b0c48d674b1613a0d1d3231"
+        },
+        "suap_import_results": {
+          "count": 4,
+          "sha256": "3586a0833c48f05aa819fb183435fa4843c9619b8f983696db64346b086b4bcc"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 4,
+          "sha256": "4db5b1f306ae0137653b326d8a67063ae8f2b8ae8a582e36cb49bd1166122e88"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 2,
+          "sha256": "6244fae35189e0bab97c3743a99cc8ca56ba5d956b0c48d674b1613a0d1d3231"
+        },
+        "suap_import_results": {
+          "count": 4,
+          "sha256": "3586a0833c48f05aa819fb183435fa4843c9619b8f983696db64346b086b4bcc"
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "sequence": 12,
+      "operation": "rejected",
+      "before": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 4,
+          "sha256": "4db5b1f306ae0137653b326d8a67063ae8f2b8ae8a582e36cb49bd1166122e88"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 2,
+          "sha256": "6244fae35189e0bab97c3743a99cc8ca56ba5d956b0c48d674b1613a0d1d3231"
+        },
+        "suap_import_results": {
+          "count": 4,
+          "sha256": "3586a0833c48f05aa819fb183435fa4843c9619b8f983696db64346b086b4bcc"
+        }
+      },
+      "after": {
+        "assessments": {
+          "count": 2,
+          "sha256": "662fe4945b942a777fed990d06434c36e8535240eb8e0f9b7abf293a81e032bd"
+        },
+        "assessment_results": {
+          "count": 4,
+          "sha256": "4db5b1f306ae0137653b326d8a67063ae8f2b8ae8a582e36cb49bd1166122e88"
+        },
+        "suap_assessment_sources": {
+          "count": 2,
+          "sha256": "ea7b96aa3ca9ebcf3350acae3de8de639ac2ab2c569fecce8065545ef581bc71"
+        },
+        "suap_import_runs": {
+          "count": 2,
+          "sha256": "6244fae35189e0bab97c3743a99cc8ca56ba5d956b0c48d674b1613a0d1d3231"
+        },
+        "suap_import_results": {
+          "count": 4,
+          "sha256": "3586a0833c48f05aa819fb183435fa4843c9619b8f983696db64346b086b4bcc"
+        }
+      },
+      "unchanged": true
+    }
+  ],
+  "method": "Read-only SELECT snapshots around public importer CLI; hashes cover all rows and columns of five import tables.",
+  "scope": "Synthetic disposable database only; no product or pinned source changes."
+}

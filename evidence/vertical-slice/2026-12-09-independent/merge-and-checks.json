@@ -1,0 +1,42 @@
+{
+  "verified_before_merge": {
+    "head": "1a578d87863e1ceec56125efd7c0c9422d538cca",
+    "base": "eacb73a47542cbad2c9a0541f03e6592466c0939",
+    "mergeable": true
+  },
+  "checks": [
+    {
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48314520858/job/148340238340",
+      "head_sha": "1a578d87863e1ceec56125efd7c0c9422d538cca"
+    },
+    {
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48314520858/job/148340238083",
+      "head_sha": "1a578d87863e1ceec56125efd7c0c9422d538cca"
+    },
+    {
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48314400546/job/148339812375",
+      "head_sha": "1a578d87863e1ceec56125efd7c0c9422d538cca"
+    },
+    {
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48314400546/job/148339811938",
+      "head_sha": "1a578d87863e1ceec56125efd7c0c9422d538cca"
+    }
+  ],
+  "merge": {
+    "merged": true,
+    "sha": "4f2d35a1b1e12da9e50023a73c9b7c13b4961fab",
+    "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/5"
+  }
+}

@@ -13,13 +13,19 @@ reutilizando gateway, seletores, projeção e renderer. O loop experimental e o
 requisito Gemini permanecem para avaliação live posterior.
 
 - [Contrato da via tipada, fixture de dois alunos e roteiro HTTP/PostgreSQL](docs/vertical-slice.md)
-- [Resultados e limites da preparação](reports/vertical-slice.md)
+- [Reprodução independente com PostgreSQL 17 e HTTP real](reports/vertical-slice-independent-2026-12-09.md): `1 passed in 10.90s`, zero chamadas de modelo e teardown concluído.
+- [Resultados históricos da preparação](reports/vertical-slice.md)
 - `python -m scripts.eval_typed_offline`: consumidor HTTP com respostas fixas,
   sem sockets, importador ou PostgreSQL; não equivale à integração efetiva.
 
-O backend candidato de Kleber foi localizado no PR #33 da origem. Confirmação
-conjunta do contrato e autorização da base descartável continuam pendentes.
-Não há aceite P0/live nem demonstração de conversa livre por esta via.
+O PR #5 foi integrado em `4f2d35a` após reconfirmação de head/base/CI.
+A reprodução independente usou os três commits fixados pela
+[ordem final](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7554341711),
+em banco novo autorizado exclusivamente para esta prova sintética local.
+Recomendados aceite da VS técnica determinística e congelamento desta fase,
+aguardando revisão final da evidência pelo orquestrador. A confirmação formal
+dos responsáveis sobre contratos e futuras mudanças permanece separada;
+`confirmed_with_owners=false`. Não há aceite P0/live nem conversa livre demonstrada.
 
 ## Candidata Gate 02
 
@@ -72,8 +78,8 @@ As evidências originais [v3](evidence/groq-validacao-sintetica.json) e
 seis turnos tecnicamente concluídos, mas foi reprovada por escolha ambígua e regra
 inventada. V4 corrigiu casos focados por prompt; não constituiu aceite completo.
 O [relatório histórico](reports/relatorio-groq.txt) permanece disponível.
-Gemini teve indisponibilidade nas tentativas históricas; a integração real com
-Academic API/PostgreSQL ainda não ocorreu.
+Gemini teve indisponibilidade nas tentativas históricas. A reprodução sintética
+com Academic API/PostgreSQL está registrada separadamente no relatório acima.
 
 ## Coordenação
 
