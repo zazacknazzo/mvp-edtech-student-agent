@@ -5,6 +5,13 @@ Recorte da frente de IA do Isaac, originado de
 A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
 Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
+## Sprint 03 / VS 02 — especificação para revisão
+
+[Gate 01: ADR, router, contrato web/mocks e plano de evals](docs/sprint03/README.md).
+Proposta documental da [issue #7](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7),
+sem router/servidor/UI implementados ou calls live. VS01 foi aceita e congelada;
+PR #6 integrado em `6902829`. Próxima implementação depende da revisão do orquestrador.
+
 ## Vertical Slice sintética
 
 Gate 02 integrado após [aprovação offline](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562).
@@ -22,8 +29,8 @@ O PR #5 foi integrado em `4f2d35a` após reconfirmação de head/base/CI.
 A reprodução independente usou os três commits fixados pela
 [ordem final](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7554341711),
 em banco novo autorizado exclusivamente para esta prova sintética local.
-Recomendados aceite da VS técnica determinística e congelamento desta fase,
-aguardando revisão final da evidência pelo orquestrador. A confirmação formal
+[VS técnica determinística aceita e congelada pelo orquestrador](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/6#issuecomment-7554894708).
+A confirmação formal
 dos responsáveis sobre contratos e futuras mudanças permanece separada;
 `confirmed_with_owners=false`. Não há aceite P0/live nem conversa livre demonstrada.
 

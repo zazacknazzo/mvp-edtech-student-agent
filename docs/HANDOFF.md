@@ -3,6 +3,23 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 09/12/2026. Escopo: frente do Isaac, Student Agent.
 
+## Sprint 03 / VS 02 — Gate 01 submetido à revisão
+
+Conforme [ordem de início](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7#issuecomment-7555661688),
+PR #6 integrado no merge `6902829b92906ef6b0e1d79a2c0e398da82cedf1`, após
+reconfirmar head/base autorizados e checks verdes. [Checkpoint #4](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7555740219).
+VS01 técnica sintética [aceita e congelada](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/6#issuecomment-7554894708).
+
+[Especificação proposta](sprint03/README.md): ADR, router conservador separado
+de inferência/autorização, contrato HTTP e mocks para Kaique, plano de evals sem
+rótulo na chamada, gates, dependências e estimativas. Nenhuma implementação,
+inferência live ou nova execução PostgreSQL neste gate. Próximo passo é revisão
+do orquestrador na #7; não iniciar código nem mergear a especificação antes dela.
+Confirmação formal dos responsáveis continua separada na #4, com
+`confirmed_with_owners=false`. Origem, Notion e infraestrutura de terceiros inalterados.
+
+A seção seguinte preserva o snapshot da entrega anterior ao aceite final.
+
 ## Ordem final — VS determinística reproduzida
 
 A [ordem final](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4#issuecomment-7554341711)
