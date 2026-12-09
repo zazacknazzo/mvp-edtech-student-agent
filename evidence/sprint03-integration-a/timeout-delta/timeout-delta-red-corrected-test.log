@@ -1,0 +1,62 @@
+test_deadline_after_remote_logout_preserves_local_revocation (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation) ... Executing <Task pending name='Task-2' coro=<IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation() running at <CHECKOUT>/student_agent/tests/test_web_integration.py:121> wait_for=<Future pending cb=[Task.task_wakeup()] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.166 seconds
+ok
+test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) ... ok
+test_deadline_at_response_start_cannot_deliver_login_cookie (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_response_start_cannot_deliver_login_cookie) ... ok
+test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate) ... FAIL
+test_login_result_finishing_after_deadline_is_revoked (student_agent.tests.test_web_integration.IntegrationEdges.test_login_result_finishing_after_deadline_is_revoked) ... ok
+test_personal_card_displays_effective_scope_without_reading (student_agent.tests.test_web_integration.IntegrationEdges.test_personal_card_displays_effective_scope_without_reading) ... ok
+test_scope_label_null_omission_new_offer_and_indeterminate_offer (student_agent.tests.test_web_integration.IntegrationEdges.test_scope_label_null_omission_new_offer_and_indeterminate_offer) ... ok
+test_timeout_admitted_confirmation_stays_consumed_without_replay (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_confirmation_stays_consumed_without_replay) ... FAIL
+test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal) ... FAIL
+test_timeout_after_commit_before_response_start_does_not_finalize_twice (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_after_commit_before_response_start_does_not_finalize_twice) ... ok
+test_timeout_before_admission_does_not_consume_revision_id_or_decision (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_before_admission_does_not_consume_revision_id_or_decision) ... ok
+
+======================================================================
+FAIL: test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 83, in test_deadline_at_turn_publication_does_not_commit_candidate
+    self.assertEqual(state.revision, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_timeout_admitted_confirmation_stays_consumed_without_replay (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_confirmation_stays_consumed_without_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 265, in test_timeout_admitted_confirmation_stays_consumed_without_replay
+    self.assertEqual(revision, 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 228, in test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal
+    self.assertEqual(revision, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.567s
+
+FAILED (failures=3)
