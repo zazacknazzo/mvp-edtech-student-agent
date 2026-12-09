@@ -1,5 +1,8 @@
 # Gate 05-A — consumidor/proxy sintético entregue para revisão
 
+Atualização limitada do PR #12: [correção do bookkeeping de timeout após admissão](pr12-timeout-delta.md).
+O relatório e a evidência abaixo preservam o snapshot 05-A anterior a esse delta.
+
 Cumprida a parte executável da [ordem do orquestrador](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/11#issuecomment-7560769467).
 **05-A pronta para revisão; 05-B BLOCKED_UPSTREAM / BLOCKED_FRONTEND.** Não há
 aceite de Gate 05 nem execução do backend/PG ou frontend de Kaique nesta entrega.

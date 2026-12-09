@@ -80,7 +80,7 @@ class IntegrationEdges(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(response.status_code, 504)
             self.assertNotIn('choices', response.json())
             state = next(iter(app.state.service.sessions.values())).threads[tid]
-            self.assertEqual(state.revision, 0)
+            self.assertEqual(state.revision, 1)
             self.assertIsNone(state.decision)
             self.assertIsNone(state.state.selection)
             self.assertFalse(state.busy)
@@ -167,3 +167,173 @@ class IntegrationEdges(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(service.sessions)
             await asyncio.gather(*list(service.background))
             self.assertFalse(fixture.active_tokens)
+
+
+class TimeoutBookkeeping(unittest.IsolatedAsyncioTestCase):
+    def assert_safe_timeout(self, response):
+        self.assertEqual(response.status_code, 504)
+        self.assertEqual(response.json()['status'], 'TIMEOUT')
+        for field in ('thread_id', 'revision', 'presentation', 'choices', 'decision'):
+            self.assertNotIn(field, response.json())
+        self.assertEqual(response.headers['cache-control'], 'no-store')
+
+    async def test_timeout_before_admission_does_not_consume_revision_id_or_decision(self):
+        now = [0.0]
+        async with running_server() as (client, fixture, app):
+            await login(client)
+            tid = await thread(client)
+            proposal = (await turn(client, tid, input={'kind':'text','text':'Minhas notas em Física'})).json()
+            state = next(iter(app.state.service.sessions.values())).threads[tid]
+            before = state.decision
+            client_id = '00000000-0000-4000-8000-000000000011'
+            async def cross_deadline(request):
+                if request.url.path == '/dev-auth/me':
+                    now[0] = 51.0
+            fixture.before_response = cross_deadline
+            with patch('student_agent.web.monotonic', side_effect=lambda:now[0]), \
+                 patch('student_agent.web_service.monotonic', side_effect=lambda:now[0]):
+                response = await turn(client, tid, 1, {'kind':'confirm',
+                    'decision_id':proposal['decision']['id'], 'accept':True}, client_id=client_id)
+            fixture.before_response = None
+            self.assert_safe_timeout(response)
+            self.assertEqual((await client.get(f'{BASE}/threads/{tid}')).json()['revision'], 1)
+            self.assertIs(state.decision, before)
+            self.assertNotIn(client_id, state.ids)
+            self.assertEqual(fixture.reads, 0)
+            self.assertFalse(state.busy)
+
+    async def test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal(self):
+        now = [0.0]
+        async with running_server() as (client, fixture, app):
+            await login(client, 'ambiguous')
+            tid = await thread(client)
+            await turn(client, tid, input={'kind':'typed','intent':{'operation':'assessments',
+                'target':'self','selection':'section:1','subdivision_ref':'subdivision:1'}})
+            state = next(iter(app.state.service.sessions.values())).threads[tid]
+            self.assertEqual(state.state.selection.resolved_ref, 'section:1')
+            original = TurnResponse.model_dump_json
+            def cross_deadline(value, *args, **kwargs):
+                result = original(value, *args, **kwargs)
+                now[0] = 51.0
+                return result
+            client_id = '00000000-0000-4000-8000-000000000012'
+            request = {'kind':'typed','intent':{'operation':'assessments',
+                'target':'self','selection':'section:2'}}
+            with patch('student_agent.web.monotonic', side_effect=lambda:now[0]), \
+                 patch('student_agent.web_service.monotonic', side_effect=lambda:now[0]), \
+                 patch.object(TurnResponse, 'model_dump_json', cross_deadline):
+                response = await turn(client, tid, 1, request, client_id=client_id)
+            self.assert_safe_timeout(response)
+            revision = (await client.get(f'{BASE}/threads/{tid}')).json()['revision']
+            self.assertEqual(revision, 2)
+            self.assertEqual(state.ids[client_id].status, 'TIMEOUT')
+            self.assertIsNone(state.state.selection)
+            self.assertIsNone(state.decision)
+            reads = fixture.reads
+            replay = await turn(client, tid, revision, request, client_id=client_id)
+            self.assertEqual(replay.json()['status'], 'DUPLICATE_TURN')
+            self.assertEqual(state.revision, revision)
+            self.assertEqual(fixture.reads, reads)
+            followup = await turn(client, tid, revision, {'kind':'typed','intent':{
+                'operation':'minimum','target':'self'}})
+            self.assertEqual(followup.json()['status'], 'CLARIFICATION_REQUIRED')
+            self.assertIsNone(followup.json()['presentation'])
+            self.assertEqual(fixture.reads, reads)
+
+    async def test_timeout_admitted_confirmation_stays_consumed_without_replay(self):
+        now = [0.0]
+        async with running_server() as (client, fixture, app):
+            await login(client, 'ambiguous')
+            tid = await thread(client)
+            await turn(client, tid, input={'kind':'typed','intent':{'operation':'assessments',
+                'target':'self','selection':'section:1','subdivision_ref':'subdivision:1'}})
+            proposal = (await turn(client, tid, 1, {'kind':'text','text':'Minhas notas em Física'})).json()
+            state = next(iter(app.state.service.sessions.values())).threads[tid]
+            client_id = '00000000-0000-4000-8000-000000000013'
+            request = {'kind':'confirm','decision_id':proposal['decision']['id'],'accept':True}
+            original = TurnResponse.model_dump_json
+            def cross_deadline(value, *args, **kwargs):
+                result = original(value, *args, **kwargs)
+                now[0] = 51.0
+                return result
+            with patch('student_agent.web.monotonic', side_effect=lambda:now[0]), \
+                 patch('student_agent.web_service.monotonic', side_effect=lambda:now[0]), \
+                 patch.object(TurnResponse, 'model_dump_json', cross_deadline):
+                response = await turn(client, tid, 2, request, client_id=client_id)
+            self.assert_safe_timeout(response)
+            revision = (await client.get(f'{BASE}/threads/{tid}')).json()['revision']
+            self.assertEqual(revision, 3)
+            self.assertEqual(state.ids[client_id].status, 'TIMEOUT')
+            self.assertIsNone(state.state.selection)
+            self.assertIsNone(state.decision)
+            reads = fixture.reads
+            replay = await turn(client, tid, revision, request, client_id=client_id)
+            self.assertEqual(replay.json()['status'], 'DUPLICATE_TURN')
+            consumed = await turn(client, tid, revision, request)
+            self.assertEqual(consumed.json()['status'], 'STALE_DECISION')
+            self.assertEqual(state.revision, revision)
+            self.assertEqual(fixture.reads, reads)
+
+    async def test_timeout_after_commit_before_response_start_does_not_finalize_twice(self):
+        from fastapi.responses import Response
+        now = [0.0]
+        async with running_server() as (client, fixture, app):
+            await login(client)
+            tid = await thread(client)
+            state = next(iter(app.state.service.sessions.values())).threads[tid]
+            client_id = '00000000-0000-4000-8000-000000000014'
+            request = {'kind':'typed','intent':{'operation':'assessments',
+                'target':'self','selection':'section:10'}}
+            original = Response.__call__
+            async def cross_deadline(value, scope, receive, send):
+                self.assertEqual(state.revision, 1)
+                self.assertEqual(state.ids[client_id].status, 'SUCCESS')
+                now[0] = 51.0
+                return await original(value, scope, receive, send)
+            with patch('student_agent.web.monotonic', side_effect=lambda:now[0]), \
+                 patch('student_agent.web_service.monotonic', side_effect=lambda:now[0]), \
+                 patch.object(Response, '__call__', cross_deadline):
+                response = await turn(client, tid, input=request, client_id=client_id)
+            self.assert_safe_timeout(response)
+            revision = (await client.get(f'{BASE}/threads/{tid}')).json()['revision']
+            self.assertEqual(revision, 1)
+            self.assertEqual(state.ids[client_id].status, 'SUCCESS')
+            self.assertEqual(state.state.selection.resolved_ref, 'section:10')
+            reads = fixture.reads
+            replay = await turn(client, tid, revision, request, client_id=client_id)
+            self.assertEqual(replay.json()['status'], 'DUPLICATE_TURN')
+            self.assertEqual(state.revision, revision)
+            self.assertEqual(fixture.reads, reads)
+
+    async def test_timeout_does_not_recreate_revoked_or_expired_thread(self):
+        from student_agent.web_service import Limits
+        for invalidation in ('logout', 'thread_expiry', 'session_expiry'):
+            with self.subTest(invalidation=invalidation):
+                now, registry_clock = [0.0], [0.0]
+                async with running_server(clock=lambda:registry_clock[0],
+                        limits=Limits(session_ttl=100, thread_ttl=50)) as (client, fixture, app):
+                    await login(client)
+                    tid = await thread(client)
+                    service = app.state.service
+                    session = next(iter(service.sessions.values()))
+                    state = session.threads[tid]
+                    original = TurnResponse.model_dump_json
+                    def cross_deadline(value, *args, **kwargs):
+                        result = original(value, *args, **kwargs)
+                        if invalidation == 'logout':
+                            service.retire(session)  # exact local revocation transition
+                        else:
+                            registry_clock[0] = 51 if invalidation == 'thread_expiry' else 101
+                        now[0] = 51.0
+                        return result
+                    with patch('student_agent.web.monotonic', side_effect=lambda:now[0]), \
+                         patch('student_agent.web_service.monotonic', side_effect=lambda:now[0]), \
+                         patch.object(TurnResponse, 'model_dump_json', cross_deadline):
+                        response = await turn(client, tid, input={'kind':'text','text':'Minhas notas em Física'})
+                    self.assert_safe_timeout(response)
+                    lookup = await client.get(f'{BASE}/threads/{tid}')
+                    self.assertEqual(lookup.status_code, 404 if invalidation == 'thread_expiry' else 401)
+                    self.assertNotIn(tid, session.threads)
+                    self.assertEqual(state.revision, 0)
+                    self.assertFalse(state.busy)
+                    self.assertEqual(fixture.reads, 0)

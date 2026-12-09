@@ -28,13 +28,23 @@ payload a contrato estável automaticamente. Não há migração de API agora.
 
 Erros **pré-admissão** têm exatamente `contract_version`, `correlation_id`,
 `status`, `message`; sem thread/revision/decision/presentation. Após admissão de
-turno, inclusive falha segura, usa-se exatamente `TurnResponse` da tabela abaixo,
+turno, inclusive falha segura, usa-se `TurnResponse` da tabela abaixo, salvo as
+exceções de transporte/revogação descritas a seguir,
 com revision incrementada, presentation null e choices vazias no erro. Enums
 HTTP/status são validados nos DTOs, sem serializar detalhes de exceções.
 Revogação/expiração durante execução descarta o turno e devolve ErrorEnvelope
 401/403; thread expirada/removida devolve 404. A geração revogada não publica
 IDs/cards/fatos. TurnResponse de falha admitida aplica-se enquanto o contexto
 local continua válido.
+Se o prazo absoluto vencer após admissão e antes do commit, finaliza-se somente
+o bookkeeping seguro: dedup terminal `TIMEOUT`, revision incrementada uma vez,
+seleção anterior e pendências descartadas, sem publicar o candidato tardio.
+O transporte pode devolver **ErrorEnvelope 504 após admissão**, sem thread/revision,
+fatos ou cards. O consumidor deve consultar GET ThreadView para reconciliar a
+revisão; nunca repetir automaticamente o POST ou reabrir confirmação consumida.
+Timeout pré-admissão não consome revisão/ID/decisão. Se já houve commit antes do
+prazo e só a entrega falhou, não há novo incremento nem substituição do status
+terminal anterior por TIMEOUT. Logout/expiração não recriam thread ou sessão.
 `STALE_DECISION`, `DUPLICATE_TURN`, `THREAD_BUSY` e `STALE_REVISION` anteriores à
 admissão não consomem revisão. Não confundir esses envelopes com a API Python
 `TurnResult`, que permanece inalterada no Gate 02.
@@ -251,7 +261,8 @@ código seguro e descartar token; não declarar prova de logout remoto bem-suced
 | 502 | INVALID_MODEL_RESPONSE / UPSTREAM_FAILURE, sem resposta bruta |
 | 503 / 504 | PROVIDER_NOT_AUTHORIZED ou UNAVAILABLE / TIMEOUT, sem fatos em cache |
 
-Após admissão, falhas usam TurnResponse com presentation null e choices vazias.
+Após admissão, falhas usam TurnResponse com presentation null e choices vazias,
+salvo ErrorEnvelope de timeout de transporte ou revogação/expiração descritos acima.
 Antes de existir thread admitida, erro usa `{contract_version,correlation_id,status,message}`,
 sem thread/identidade. Budgets do runtime permanecem; transporte 50 s,
 runtime 45 s, sem retries ocultos. Casos ainda não mapeados → UPSTREAM_FAILURE,

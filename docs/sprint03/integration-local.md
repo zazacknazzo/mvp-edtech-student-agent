@@ -138,6 +138,14 @@ cards ou cookie de login. Após publicação anterior ao prazo, se a entrega se 
 ou cruzar o prazo, o cliente reconcilia revision; não há garantia de entrega atômica
 distribuída nem retirada de bytes já enviados ao socket.
 
+Exceção explícita de envelope: um turno admitido cujo prazo vence antes do commit
+encerra dedup como TIMEOUT e incrementa revision uma única vez, se sessão/thread
+continuarem válidas. Descarta candidato, pendências e recorte acadêmico anterior.
+O transporte devolve ErrorEnvelope 504 sem revision/dados/cards; consultar GET
+ThreadView para reconciliar, sem replay automático. Timeout pré-admissão não
+consome revisão ou confirmação; timeout somente na entrega de commit já concluído
+não incrementa novamente. Sessão/thread revogada ou expirada não é recriada.
+
 ## Comandos de prova e teardown
 
 ```bash

@@ -440,6 +440,18 @@ class WebService:
             if str(request.client_turn_id) in thread.ids:
                 thread.ids[str(request.client_turn_id)].status = content.status
             return response
+        except WebFailure as error:
+            if error.status == 'TIMEOUT':
+                # Admission already consumed the ID/decision. Finalize only safe
+                # bookkeeping, never the late candidate, and never revive a thread.
+                # Delivery after a prior commit happens outside this method.
+                self.alive(session, thread)
+                thread.state = Thread(session.auth.context)
+                thread.decision = None
+                thread.revision += 1
+                if str(request.client_turn_id) in thread.ids:
+                    thread.ids[str(request.client_turn_id)].status = 'TIMEOUT'
+            raise
         finally:
             thread.busy = False
 
