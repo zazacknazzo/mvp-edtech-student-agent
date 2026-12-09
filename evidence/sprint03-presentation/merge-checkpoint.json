@@ -1,0 +1,33 @@
+{
+  "pr": 9,
+  "head": "5c2506806fdc2871e8f43a0634faf47247e6bbe6",
+  "base_before_merge": "d992b7e62e6d5f84a606b98a015d168b6a6a3b94",
+  "merged": true,
+  "merge_sha": "c468f1ebdcd504458810d0171496472c5123fda8",
+  "checks": [
+    {
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48353184469/job/148479069549"
+    },
+    {
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48353184469/job/148479068842"
+    },
+    {
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48353041772/job/148478560440"
+    },
+    {
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48353041772/job/148478559608"
+    }
+  ]
+}

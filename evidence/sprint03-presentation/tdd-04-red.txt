@@ -1,0 +1,24 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen) ... ok
+test_experimental_render_uses_same_gate_without_persisting_structured_facts (student_agent.tests.test_presentation.PresentationTests.test_experimental_render_uses_same_gate_without_persisting_structured_facts) ... ok
+test_structured_size_budget_and_trusted_source_provenance (student_agent.tests.test_presentation.PresentationTests.test_structured_size_budget_and_trusted_source_provenance) ... ok
+test_v0_content_mapping_and_nine_mocks_at_the_data_boundary (student_agent.tests.test_presentation.PresentationTests.test_v0_content_mapping_and_nine_mocks_at_the_data_boundary) ... ERROR
+
+======================================================================
+ERROR: test_v0_content_mapping_and_nine_mocks_at_the_data_boundary (student_agent.tests.test_presentation.PresentationTests.test_v0_content_mapping_and_nine_mocks_at_the_data_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_presentation.py", line 111, in test_v0_content_mapping_and_nine_mocks_at_the_data_boundary
+    from student_agent.presentation import ChoiceCard, PRESENTATION_ADAPTER, turn_content, TurnContent
+ImportError: cannot import name 'turn_content' from 'student_agent.presentation' (<checkout>/student_agent/presentation.py)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.017s
+
+FAILED (errors=1)

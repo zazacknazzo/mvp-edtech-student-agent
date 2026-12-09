@@ -3,6 +3,17 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 09/12/2026. Escopo: frente do Isaac, Student Agent.
 
+## Sprint 03 — Gate 03 estruturado publicado para revisão
+
+PR #9 integrado exclusivamente em `c468f1ebdcd504458810d0171496472c5123fda8`,
+com head/base/checks reconfirmados, [checkpoint na #7](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/7#issuecomment-7558941822).
+Nova branch da main entrega TurnResult/TurnEvidence opt-in e DTOs/cards da mesma
+evidência autorizada. [Contrato de dados/exemplos](sprint03/presentation.md) e
+[relatório](../reports/sprint03-gate03-presentation.md). Sem servidor, nova sessão,
+origem alterada, dados reais, dependências novas, PostgreSQL ou inferência live.
+Aguardar revisão do orquestrador; sem merge deste PR ou início automático do
+Gate 04. `confirmed_with_owners=false` continua preservado.
+
 ## Sprint 03 — Gate 02 offline publicado para revisão
 
 PR #8 integrado em `d992b7e62e6d5f84a606b98a015d168b6a6a3b94`, conforme

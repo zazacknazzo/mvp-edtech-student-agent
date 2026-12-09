@@ -1,0 +1,42 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen) ... ok
+test_experimental_render_uses_same_gate_without_persisting_structured_facts (student_agent.tests.test_presentation.PresentationTests.test_experimental_render_uses_same_gate_without_persisting_structured_facts) ... ERROR
+test_structured_size_budget_and_trusted_source_provenance (student_agent.tests.test_presentation.PresentationTests.test_structured_size_budget_and_trusted_source_provenance) ... ERROR
+
+======================================================================
+ERROR: test_experimental_render_uses_same_gate_without_persisting_structured_facts (student_agent.tests.test_presentation.PresentationTests.test_experimental_render_uses_same_gate_without_persisting_structured_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_presentation.py", line 102, in test_experimental_render_uses_same_gate_without_persisting_structured_facts
+    result = await Runtime(model, ToolExecutor(MutableGateway())).respond(thread, CONTEXT,
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        'Notas de Física', intent=TurnIntent(operation='assessments', target='self', query='Física'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        include_presentation=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Runtime.respond() got an unexpected keyword argument 'include_presentation'
+
+======================================================================
+ERROR: test_structured_size_budget_and_trusted_source_provenance (student_agent.tests.test_presentation.PresentationTests.test_structured_size_budget_and_trusted_source_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_presentation.py", line 74, in test_structured_size_budget_and_trusted_source_provenance
+    runtime = Runtime(ForbiddenModel(), executor, source_coverage='partial', presentation_bytes=64_000)
+TypeError: Runtime.__init__() got an unexpected keyword argument 'source_coverage'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+FAILED (errors=2)

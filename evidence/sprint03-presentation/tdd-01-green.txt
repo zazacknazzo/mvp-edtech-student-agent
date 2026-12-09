@@ -1,0 +1,6 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK

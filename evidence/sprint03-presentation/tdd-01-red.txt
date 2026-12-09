@@ -1,0 +1,34 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ...
+  test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='a') ... ERROR
+  test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='b') ... ERROR
+
+======================================================================
+ERROR: test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_presentation.py", line 25, in test_ab_payload_equals_existing_projection_without_extra_read
+    result = await Runtime(model, executor).query_typed(thread, context,
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        intent=TurnIntent(operation='assessments', target='self', selection='section:10'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        include_presentation=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Runtime.query_typed() got an unexpected keyword argument 'include_presentation'
+
+======================================================================
+ERROR: test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_presentation.py", line 25, in test_ab_payload_equals_existing_projection_without_extra_read
+    result = await Runtime(model, executor).query_typed(thread, context,
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        intent=TurnIntent(operation='assessments', target='self', selection='section:10'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        include_presentation=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Runtime.query_typed() got an unexpected keyword argument 'include_presentation'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (errors=2)

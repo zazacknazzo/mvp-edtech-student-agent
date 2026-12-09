@@ -5,6 +5,15 @@ Recorte da frente de IA do Isaac, originado de
 A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
 Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
+## Sprint 03 / VS 02 — Gate 03 estruturado para revisão
+
+PR #9 integrado em `c468f1e` após reconfirmação do head/base/checks autorizados.
+[Apresentação estruturada e consumo Python](docs/sprint03/presentation.md):
+DTOs discriminados e escolhas da mesma evidência, opt-in, sem novas leituras ou
+inferência. [Relatório e evidências](reports/sprint03-gate03-presentation.md).
+Servidor/UI/decisões web aguardam Gate 04 e revisão do orquestrador; sem merge
+automático. `confirmed_with_owners=false` preservado.
+
 ## Sprint 03 / VS 02 — Gate 02 offline para revisão
 
 [Gate 01: ADR, router, contrato web/mocks e plano de evals](docs/sprint03/README.md).

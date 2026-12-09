@@ -1,0 +1,28 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ...
+  test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='a') ... FAIL
+  test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='b') ... FAIL
+
+======================================================================
+FAIL: test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_presentation.py", line 30, in test_ab_payload_equals_existing_projection_without_extra_read
+    self.assertEqual(payload, projection)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[72 chars]01:00Z', 'academic_term_ref': 'term:10', 'sect[1906 chars]}}]}} != {'sta[72 chars]01:00+00:00', 'academic_term_ref': 'term:10', [1911 chars]}}]}}
+Diff is 4001 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) (student='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_presentation.py", line 30, in test_ab_payload_equals_existing_projection_without_extra_read
+    self.assertEqual(payload, projection)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[72 chars]01:00Z', 'academic_term_ref': 'term:10', 'sect[1912 chars]}}]}} != {'sta[72 chars]01:00+00:00', 'academic_term_ref': 'term:10', [1917 chars]}}]}}
+Diff is 4007 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=2)
