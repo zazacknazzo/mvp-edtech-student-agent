@@ -5,6 +5,22 @@ Recorte da frente de IA do Isaac, originado de
 A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
 Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
+## Vertical Slice sintética
+
+Gate 02 integrado após [aprovação offline](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562).
+`Runtime.query_typed` executa as consultas pessoais existentes sem chamar LLM,
+reutilizando gateway, seletores, projeção e renderer. O loop experimental e o
+requisito Gemini permanecem para avaliação live posterior.
+
+- [Contrato da via tipada, fixture de dois alunos e roteiro HTTP/PostgreSQL](docs/vertical-slice.md)
+- [Resultados e limites da preparação](reports/vertical-slice.md)
+- `python -m scripts.eval_typed_offline`: consumidor HTTP com respostas fixas,
+  sem sockets, importador ou PostgreSQL; não equivale à integração efetiva.
+
+O backend candidato de Kleber foi localizado no PR #33 da origem. Confirmação
+conjunta do contrato e autorização da base descartável continuam pendentes.
+Não há aceite P0/live nem demonstração de conversa livre por esta via.
+
 ## Candidata Gate 02
 
 Implementação para revisão da [issue #2](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/2).

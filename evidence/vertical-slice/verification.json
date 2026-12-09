@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-12-09T13:26:34.805595+00:00",
+  "base_merge_sha": "eacb73a47542cbad2c9a0541f03e6592466c0939",
+  "branch": "feat/typed-student-vertical-slice",
+  "python": "3.14.7",
+  "unit_tests": {
+    "baseline": 97,
+    "current": 116,
+    "new": 19,
+    "old_test_files_unchanged": {
+      "student_agent/tests/test_agent.py": true,
+      "student_agent/tests/test_gemini.py": true,
+      "student_agent/tests/test_groq.py": true,
+      "student_agent/tests/test_grounding_gate.py": true,
+      "student_agent/tests/test_offline_eval.py": true,
+      "student_agent/tests/test_regressions.py": true,
+      "student_agent/tests/test_review_delta.py": true
+    }
+  },
+  "experimental_eval": {
+    "passed": 40,
+    "total": 40,
+    "model": "controlled offline"
+  },
+  "typed_http_eval": {
+    "passed": 8,
+    "total": 8,
+    "transport": "httpx.MockTransport",
+    "model_calls": 0,
+    "network_sockets": 0,
+    "backend_authorization_proof": false
+  },
+  "json_schema_validation": {
+    "passed": 2,
+    "total": 2,
+    "scope": "external schema, not backend custom validators"
+  },
+  "history_preserved_sha256": {
+    "evidence/groq-validacao-sintetica.json": "76943c630ef7a1e1c6023b1f7f9a72558150b2e1e1a094aee525d8e562afd14b",
+    "evidence/groq-revalidacao-v4.json": "8b792da3a96619322f177917dacae5d1fe4858c9add8f66f1316ff9b480ec657"
+  },
+  "source_and_fixture_sha256": {
+    ".github/workflows/tests.yml": "78831a664a8ae77f8352b2b1f1e946e29828cfbad7483c2e61534f1e2aea05de",
+    "scripts/eval_typed_offline.py": "79ed63aafa841bf9b60b59260fad1a0afb6c9c91ad82e5610bc17ffc5cbdf3d7",
+    "student_agent/fixtures/vertical-slice/export-a.json": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203",
+    "student_agent/fixtures/vertical-slice/export-b.json": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559",
+    "student_agent/fixtures/vertical-slice/journey-a.json": "914d87425b3a7823d002c95f6bc2451b4db89349573187570e0016b67f1b7db8",
+    "student_agent/fixtures/vertical-slice/journey-b.json": "16f873d7746d576851b977337f0e0daaafdff99f0d5df66e82ce2b60b0543f5d",
+    "student_agent/fixtures/vertical-slice/manifest.json": "45b6109daec8c0b5d52971b2d6065e3f25ecca890d786899d917f5cbb2604fa9",
+    "student_agent/grounding.py": "bc65321c814d78a9834c637a6794f21e7cd9470f417eef2399ef7ca5db3368ff",
+    "student_agent/runtime.py": "6ba4380c1c7a5d77f82e569cc6193c565e8ce8b922c2c2f8ea645a799b3f69f6",
+    "student_agent/tests/test_typed_http_offline.py": "25cbbdf788116c5bccde86379a4de28f4c8c306aa85ec628dfdfbdab162a86af",
+    "student_agent/tests/test_typed_query.py": "0aabbbaddc76d0ea4ff625fc34b3189e21215d43332301933b0762b060368ecc"
+  },
+  "diff_check": "PASS",
+  "new_files_secret_and_personal_path_pattern_scan": {
+    "scanned": 28,
+    "findings": [],
+    "scope": "pattern scan, not a guarantee against all secrets"
+  },
+  "integration": {
+    "importer_executed": false,
+    "postgresql_executed": false,
+    "real_http_executed": false,
+    "backend_candidate_sha": "991ad5ab7a8ea93264a16c66764017b433d0ad1b",
+    "pending": [
+      "contract confirmation Kleber/Rafael",
+      "explicit disposable database authorization"
+    ],
+    "coordination": "https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/4"
+  },
+  "live_provider_calls": 0,
+  "credits_spent": 0,
+  "original_repository_mutations": 0
+}

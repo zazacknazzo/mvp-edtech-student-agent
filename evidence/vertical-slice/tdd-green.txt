@@ -1,0 +1,22 @@
+test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) ... ok
+test_ambiguity_retains_bimestre_until_explicit_choice (student_agent.tests.test_typed_query.TypedQueryTests.test_ambiguity_retains_bimestre_until_explicit_choice) ... ok
+test_deadline_and_tool_budget_prevent_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_deadline_and_tool_budget_prevent_facts) ... ok
+test_failed_refresh_forgets_selection_without_old_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_failed_refresh_forgets_selection_without_old_facts) ... ok
+test_followup_refreshes_grade_and_preserves_replaces_clears_period (student_agent.tests.test_typed_query.TypedQueryTests.test_followup_refreshes_grade_and_preserves_replaces_clears_period) ... ok
+test_general_conversation_receives_no_typed_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_general_conversation_receives_no_typed_facts) ... ok
+test_incomparable_scales_and_ties_use_existing_projection (student_agent.tests.test_typed_query.TypedQueryTests.test_incomparable_scales_and_ties_use_existing_projection) ... ok
+test_malicious_academic_name_remains_quoted_data (student_agent.tests.test_typed_query.TypedQueryTests.test_malicious_academic_name_remains_quoted_data) ... ok
+test_metadata_changed_between_reads_is_rejected (student_agent.tests.test_typed_query.TypedQueryTests.test_metadata_changed_between_reads_is_rejected) ... ok
+test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) ... ok
+test_missing_scope_and_unknown_selection_never_fall_back (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_scope_and_unknown_selection_never_fall_back) ... ok
+test_new_offer_does_not_inherit_old_period (student_agent.tests.test_typed_query.TypedQueryTests.test_new_offer_does_not_inherit_old_period) ... ok
+test_partial_candidates_prevent_global_extreme (student_agent.tests.test_typed_query.TypedQueryTests.test_partial_candidates_prevent_global_extreme) ... ok
+test_partial_second_read_never_reports_extreme (student_agent.tests.test_typed_query.TypedQueryTests.test_partial_second_read_never_reports_extreme) ... ok
+test_revocation_after_read_prevents_publish_and_clears_history (student_agent.tests.test_typed_query.TypedQueryTests.test_revocation_after_read_prevents_publish_and_clears_history) ... ok
+test_thread_context_isolation_precedes_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_thread_context_isolation_precedes_reads) ... ok
+test_zero_states_recovery_and_missing_result_stay_distinct (student_agent.tests.test_typed_query.TypedQueryTests.test_zero_states_recovery_and_missing_result_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.032s
+
+OK

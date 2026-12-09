@@ -1,0 +1,240 @@
+{
+  "mode": "OFFLINE_HTTP_MOCK",
+  "synthetic_data": true,
+  "backend_integration_executed": false,
+  "postgresql_executed": false,
+  "importer_executed": false,
+  "model_calls": 0,
+  "criteria": "Canned own-response isolation, current follow-up, context rejection and revoked response; not backend authorization proof.",
+  "source_coverage": "partial",
+  "api_coverage": "complete (pagination only)",
+  "fixtures_sha256": {
+    "export-a.json": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203",
+    "export-b.json": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559",
+    "journey-a.json": "914d87425b3a7823d002c95f6bc2451b4db89349573187570e0016b67f1b7db8",
+    "journey-b.json": "16f873d7746d576851b977337f0e0daaafdff99f0d5df66e82ce2b60b0543f5d",
+    "manifest.json": "45b6109daec8c0b5d52971b2d6065e3f25ecca890d786899d917f5cbb2604fa9"
+  },
+  "responses": {
+    "a": "Oferta: \"VS-MAT-A\" — \"Matemática — Vertical Slice\".\nConsulta em 2026-12-09T02:01:00+00:00. Período \"Ano sintético 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\n- \"Prova sintética A1\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 0/10; realização efetiva 2026-12-01; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\n- \"Projeto sintético A2\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 8,50/10; realização efetiva 2026-12-07; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).",
+    "b": "Oferta: \"VS-MAT-A\" — \"Matemática — Vertical Slice\".\nConsulta em 2026-12-09T02:01:00+00:00. Período \"Ano sintético 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nRecorte de avaliações: ano letivo inteiro.\n- \"Prova sintética A1\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 9,50/10; realização efetiva 2026-12-01; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\n- \"Projeto sintético A2\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 2,25/10; realização efetiva 2026-12-07; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31)."
+  },
+  "cases": [
+    {
+      "name": "student-a-own-results",
+      "status": "SUCCESS",
+      "passed": true,
+      "events": [
+        {
+          "event": "start",
+          "correlation": "aa46cf34182d4225af3c675bec9b3539",
+          "path": "typed-v1"
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 1
+        },
+        {
+          "event": "tool",
+          "name": "get_my_assessments",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "path": "typed-v1",
+          "duration_ms": 1,
+          "model_calls": 0,
+          "tool_requests": 2,
+          "token_usage": {
+            "prompt_token_count": 0,
+            "completion_token_count": 0,
+            "candidates_token_count": 0,
+            "thoughts_token_count": 0,
+            "total_token_count": 0,
+            "known_total_token_count": 0
+          },
+          "inference_cost": 0,
+          "estimated_cost": "UNKNOWN",
+          "termination_reason": "SUCCESS",
+          "render_version": "academic-render-v2"
+        }
+      ],
+      "http_requests": 8
+    },
+    {
+      "name": "student-a-fresh-followup",
+      "status": "SUCCESS",
+      "passed": true,
+      "events": [
+        {
+          "event": "start",
+          "correlation": "2764b8c6a9904222a0f5e2300ec6e8c1",
+          "path": "typed-v1"
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "tool",
+          "name": "get_my_assessments",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "path": "typed-v1",
+          "duration_ms": 1,
+          "model_calls": 0,
+          "tool_requests": 2,
+          "token_usage": {
+            "prompt_token_count": 0,
+            "completion_token_count": 0,
+            "candidates_token_count": 0,
+            "thoughts_token_count": 0,
+            "total_token_count": 0,
+            "known_total_token_count": 0
+          },
+          "inference_cost": 0,
+          "estimated_cost": "UNKNOWN",
+          "termination_reason": "SUCCESS",
+          "render_version": "academic-render-v2"
+        }
+      ]
+    },
+    {
+      "name": "student-a-foreign-context",
+      "status": "ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "name": "student-a-revoked-session",
+      "status": "AUTH_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "student-b-own-results",
+      "status": "SUCCESS",
+      "passed": true,
+      "events": [
+        {
+          "event": "start",
+          "correlation": "34a76ed2d785488fadbf9a05ca7da81d",
+          "path": "typed-v1"
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "tool",
+          "name": "get_my_assessments",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "path": "typed-v1",
+          "duration_ms": 1,
+          "model_calls": 0,
+          "tool_requests": 2,
+          "token_usage": {
+            "prompt_token_count": 0,
+            "completion_token_count": 0,
+            "candidates_token_count": 0,
+            "thoughts_token_count": 0,
+            "total_token_count": 0,
+            "known_total_token_count": 0
+          },
+          "inference_cost": 0,
+          "estimated_cost": "UNKNOWN",
+          "termination_reason": "SUCCESS",
+          "render_version": "academic-render-v2"
+        }
+      ],
+      "http_requests": 8
+    },
+    {
+      "name": "student-b-fresh-followup",
+      "status": "SUCCESS",
+      "passed": true,
+      "events": [
+        {
+          "event": "start",
+          "correlation": "a373001c31c941ce88e3b951c1427f1b",
+          "path": "typed-v1"
+        },
+        {
+          "event": "tool",
+          "name": "get_my_subjects",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "tool",
+          "name": "get_my_assessments",
+          "status": "SUCCESS",
+          "origin": "typed",
+          "partial": false,
+          "duration_ms": 0
+        },
+        {
+          "event": "finish",
+          "status": "SUCCESS",
+          "path": "typed-v1",
+          "duration_ms": 1,
+          "model_calls": 0,
+          "tool_requests": 2,
+          "token_usage": {
+            "prompt_token_count": 0,
+            "completion_token_count": 0,
+            "candidates_token_count": 0,
+            "thoughts_token_count": 0,
+            "total_token_count": 0,
+            "known_total_token_count": 0
+          },
+          "inference_cost": 0,
+          "estimated_cost": "UNKNOWN",
+          "termination_reason": "SUCCESS",
+          "render_version": "academic-render-v2"
+        }
+      ]
+    },
+    {
+      "name": "student-b-foreign-context",
+      "status": "ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "name": "student-b-revoked-session",
+      "status": "AUTH_REQUIRED",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

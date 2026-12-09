@@ -1,0 +1,20 @@
+{
+  "source_repository": "FaellEmiliano/MVP-Projeto",
+  "source_sha": "170209546cb571104f15ca8b0c3acac6a4b4852c",
+  "source_path": "docs/database/suap-import-v1.schema.json",
+  "validator": "jsonschema 4.26.0 Draft202012Validator + FormatChecker",
+  "scope": "JSON Schema only; not backend AcademicImport model, importer, mapping, transactions or database validation",
+  "schema_sha256": "742d697e5ebaccec1f771dd5234a770e1d78d0b8d9fb9d44318cae95b7ed610d",
+  "files": [
+    {
+      "path": "student_agent/fixtures/vertical-slice/export-a.json",
+      "sha256": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203",
+      "valid": true
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/export-b.json",
+      "sha256": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559",
+      "valid": true
+    }
+  ]
+}
