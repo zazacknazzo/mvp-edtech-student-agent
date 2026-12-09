@@ -1,0 +1,20 @@
+test_controlled_accounts_are_bound_to_one_verified_student_grant (student_agent.tests.test_web_auth.DevAuthTests.test_controlled_accounts_are_bound_to_one_verified_student_grant) ... ERROR
+
+======================================================================
+ERROR: test_controlled_accounts_are_bound_to_one_verified_student_grant (student_agent.tests.test_web_auth.DevAuthTests.test_controlled_accounts_are_bound_to_one_verified_student_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_web_auth.py", line 6, in test_controlled_accounts_are_bound_to_one_verified_student_grant
+    from student_agent.web_auth import AuthFailure
+ModuleNotFoundError: No module named 'student_agent.web_auth'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

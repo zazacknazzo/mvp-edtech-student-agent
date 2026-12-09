@@ -1,0 +1,36 @@
+test_transport_deadline_also_applies_to_login_before_thread_admission (student_agent.tests.test_web_http.SocketTests.test_transport_deadline_also_applies_to_login_before_thread_admission) ... Executing <Task pending name='Task-2' coro=<SocketTests.test_transport_deadline_also_applies_to_login_before_thread_admission() running at <checkout>/student_agent/tests/test_web_http.py:386> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.119 seconds
+Executing <Task pending name='Task-2' coro=<SocketTests.test_transport_deadline_also_applies_to_login_before_thread_admission() running at <checkout>/student_agent/tests/test_web_http.py:395> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.903 seconds
+ERROR
+
+======================================================================
+ERROR: test_transport_deadline_also_applies_to_login_before_thread_admission (student_agent.tests.test_web_http.SocketTests.test_transport_deadline_also_applies_to_login_before_thread_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_web_http.py", line 397, in test_transport_deadline_also_applies_to_login_before_thread_admission
+    response = await asyncio.wait_for(asyncio.shield(task), .5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.14/asyncio/tasks.py", line 487, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<python>/lib/python3.14/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+----------------------------------------------------------------------
+Ran 1 test in 1.953s
+
+FAILED (errors=1)

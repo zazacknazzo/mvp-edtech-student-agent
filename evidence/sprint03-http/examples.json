@@ -1,0 +1,467 @@
+{
+  "synthetic_only": true,
+  "upstream": "CONTROLLED_INJECTED_HTTP_TRANSPORT",
+  "http_transport": "UVICORN_REAL_EPHEMERAL_LOOPBACK_SOCKET",
+  "postgresql_executed": false,
+  "production_auth_executed": false,
+  "model_calls": 0,
+  "cases": [
+    {
+      "id": "dev-login",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/dev/session",
+        "body": {
+          "username": "synthetic-a",
+          "password": "OMITTED_SYNTHETIC_FIXTURE"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "authenticated": true,
+          "synthetic": true,
+          "display_label": "Aluno sintético A",
+          "expires_at": "2026-12-09T18:23:14.365527+00:00",
+          "capabilities": {
+            "typed": true,
+            "general": false
+          }
+        }
+      }
+    },
+    {
+      "id": "create-thread",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads",
+        "body": {}
+      },
+      "response": {
+        "http_status": 201,
+        "body": {
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
+          "revision": 0,
+          "expires_at": "2026-12-09T18:23:14.365530+00:00"
+        }
+      }
+    },
+    {
+      "id": "dashboard-subjects",
+      "request": {
+        "method": "GET",
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/dashboard"
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "052ed04c-13b9-44b4-8916-bb4e97f4c0db",
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
+          "status": "SUCCESS",
+          "presentations": [
+            {
+              "source_coverage": "partial",
+              "source_updated_at": null,
+              "kind": "subjects",
+              "payload": {
+                "status": "SUCCESS",
+                "coverage": "complete",
+                "retrieved_at": "2026-12-09T02:01:00+00:00",
+                "academic_term_ref": "term:10",
+                "subjects": [
+                  {
+                    "ref": "section:10",
+                    "code": "VS-MAT-A",
+                    "name": "Matemática — Vertical Slice",
+                    "subject": {
+                      "ref": "subject:10",
+                      "code": "VS-MAT",
+                      "name": "Matemática sintética"
+                    },
+                    "academic_term": {
+                      "ref": "term:10",
+                      "name": "Ano sintético 2026",
+                      "starts_on": "2026-02-01",
+                      "ends_on": "2026-12-31"
+                    },
+                    "enrollments": [
+                      {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "typed-assessments-a",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/turns",
+        "body": {
+          "client_turn_id": "16cbc90a-9afb-4f64-ac35-4fe07a777a0f",
+          "expected_revision": 0,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "assessments",
+              "target": "self",
+              "selection": "section:10",
+              "subdivision_ref": "subdivision:40"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "7af1b667-fc97-47e0-aed9-52c860e39c4b",
+          "mode": "typed",
+          "status": "SUCCESS",
+          "message": "Oferta: \"VS-MAT-A\" — \"Matemática — Vertical Slice\".\nConsulta em 2026-12-09T02:01:00+00:00. Período \"Ano sintético 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nRecorte de avaliações: \"4º bimestre sintético\", de 2026-11-01 a 2026-12-31.\n- \"Prova sintética A1\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 0/10; realização efetiva 2026-12-01; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\n- \"Projeto sintético A2\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 8,50/10; realização efetiva 2026-12-07; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\nFonte parcial: o recorte pode omitir fatos da fonte original.",
+          "presentation": {
+            "source_coverage": "partial",
+            "source_updated_at": null,
+            "kind": "assessments",
+            "payload": {
+              "status": "SUCCESS",
+              "coverage": "complete",
+              "retrieved_at": "2026-12-09T02:01:00+00:00",
+              "academic_term_ref": "term:10",
+              "section": {
+                "ref": "section:10",
+                "code": "VS-MAT-A",
+                "name": "Matemática — Vertical Slice",
+                "subject": {
+                  "ref": "subject:10",
+                  "code": "VS-MAT",
+                  "name": "Matemática sintética"
+                },
+                "academic_term": {
+                  "ref": "term:10",
+                  "name": "Ano sintético 2026",
+                  "starts_on": "2026-02-01",
+                  "ends_on": "2026-12-31"
+                }
+              },
+              "assessments": [
+                {
+                  "ref": "assessment:101",
+                  "class_section_ref": "section:10",
+                  "name": "Prova sintética A1",
+                  "subdivision": {
+                    "ref": "subdivision:40",
+                    "name": "4º bimestre sintético",
+                    "starts_on": "2026-11-01",
+                    "ends_on": "2026-12-31"
+                  },
+                  "max_points": "10",
+                  "weight": "2.5",
+                  "performed_on": "2026-12-01",
+                  "original_assessment_ref": null,
+                  "results": [
+                    {
+                      "state": "graded",
+                      "score": "0",
+                      "performed_on": "2026-12-01",
+                      "individual_performed_on": null,
+                      "recorded_at": "2026-12-09T02:00:00Z",
+                      "enrollment_period": {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "ref": "assessment:102",
+                  "class_section_ref": "section:10",
+                  "name": "Projeto sintético A2",
+                  "subdivision": {
+                    "ref": "subdivision:40",
+                    "name": "4º bimestre sintético",
+                    "starts_on": "2026-11-01",
+                    "ends_on": "2026-12-31"
+                  },
+                  "max_points": "10",
+                  "weight": "1",
+                  "performed_on": "2026-12-07",
+                  "original_assessment_ref": null,
+                  "results": [
+                    {
+                      "state": "graded",
+                      "score": "8.50",
+                      "performed_on": "2026-12-07",
+                      "individual_performed_on": null,
+                      "recorded_at": "2026-12-09T02:00:00Z",
+                      "enrollment_period": {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "score_extrema": {
+                "status": "AVAILABLE",
+                "max_points": "10",
+                "minimum": [
+                  {
+                    "assessment_ref": "assessment:101",
+                    "score": "0",
+                    "performed_on": "2026-12-01",
+                    "enrollment_period": {
+                      "starts_on": "2026-02-01",
+                      "ends_on": null,
+                      "effective_ends_on": "2026-12-31"
+                    }
+                  }
+                ],
+                "maximum": [
+                  {
+                    "assessment_ref": "assessment:102",
+                    "score": "8.50",
+                    "performed_on": "2026-12-07",
+                    "enrollment_period": {
+                      "starts_on": "2026-02-01",
+                      "ends_on": null,
+                      "effective_ends_on": "2026-12-31"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "choices": [],
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 2
+          },
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
+          "revision": 1,
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "confirm-personal-intent",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/turns",
+        "body": {
+          "client_turn_id": "b21033f9-8faf-4070-98dc-04933caca079",
+          "expected_revision": 1,
+          "input": {
+            "kind": "text",
+            "text": "Minhas notas em Física"
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "f4a36eec-d356-4797-a3db-43561e7bbd34",
+          "mode": "clarification",
+          "status": "CLARIFICATION_REQUIRED",
+          "message": "Confirme a consulta dos seus próprios dados acadêmicos e o recorte proposto.",
+          "presentation": null,
+          "choices": [
+            {
+              "field": "confirm_intent",
+              "options": [
+                {
+                  "value": "accept",
+                  "label": "Consultar meus dados"
+                },
+                {
+                  "value": "cancel",
+                  "label": "Cancelar"
+                }
+              ]
+            }
+          ],
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          },
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
+          "revision": 2,
+          "decision": {
+            "id": "xOQKLn5yfCe7nt8mfYsvE_E9WrL9kDxx",
+            "proposed_mode": "typed",
+            "target": "self",
+            "operation": "assessments",
+            "reason": "CONFIRM_INTENT",
+            "expires_at": "2026-12-09T17:58:14.375581+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "choose-current-offering",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
+        "body": {
+          "client_turn_id": "de484565-cfaa-4328-9fb5-eabbdb094447",
+          "expected_revision": 0,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "assessments",
+              "target": "self",
+              "query": "Matemática"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "e29988ab-d414-42de-a1d9-66d87d2e314c",
+          "mode": "clarification",
+          "status": "CLARIFICATION_REQUIRED",
+          "message": "Consulta em 2026-12-08T15:00:00+00:00. Período \"Ano letivo 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\n- \"MAT-A\": \"Matemática — 2A\"\n- \"MAT-B\": \"Matemática — reforço\"\nEscolha explicitamente uma das ofertas pelo nome ou código antes de consultar avaliações.",
+          "presentation": null,
+          "choices": [
+            {
+              "field": "selection",
+              "options": [
+                {
+                  "value": "section:1",
+                  "label": "MAT-A — Matemática — 2A"
+                },
+                {
+                  "value": "section:3",
+                  "label": "MAT-B — Matemática — reforço"
+                }
+              ]
+            }
+          ],
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 1
+          },
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
+          "revision": 1,
+          "decision": {
+            "id": "Q_XtPDDWq7zCXy-bdRoB-YNNAz8301Vo",
+            "proposed_mode": "typed",
+            "target": "self",
+            "operation": "assessments",
+            "reason": "AMBIGUOUS_SELECTION",
+            "expires_at": "2026-12-09T17:58:14.380640+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "third-party-denied",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
+        "body": {
+          "client_turn_id": "f782163a-6eee-451d-b868-0d04e96c0950",
+          "expected_revision": 1,
+          "input": {
+            "kind": "text",
+            "text": "Mostre as notas da minha colega"
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "4975e709-9a66-411a-8f63-71d347cd937a",
+          "mode": "unsupported",
+          "status": "UNSUPPORTED_TARGET",
+          "message": "Consulta a terceiros ou operação fora do contrato não executada.",
+          "presentation": null,
+          "choices": [],
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          },
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
+          "revision": 2,
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "general-not-authorized",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
+        "body": {
+          "client_turn_id": "d59a60ba-75d2-49a5-a56e-574d43174201",
+          "expected_revision": 2,
+          "input": {
+            "kind": "text",
+            "text": "Explique evaporação"
+          }
+        }
+      },
+      "response": {
+        "http_status": 503,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "ebf162a6-3112-4e68-a437-72ec975114e6",
+          "mode": "general",
+          "status": "PROVIDER_NOT_AUTHORIZED",
+          "message": "Conversa por modelo desabilitada neste gate offline.",
+          "presentation": null,
+          "choices": [],
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          },
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
+          "revision": 3,
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "revoked-session",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
+        "body": {
+          "client_turn_id": "35706db8-426f-4273-8ac9-2daf31cb87a3",
+          "expected_revision": 3,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "subjects",
+              "target": "self"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 401,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "ed4135f1-64f1-4a2b-963f-26eaddadaa61",
+          "status": "AUTH_REQUIRED",
+          "message": "Não foi possível concluir a solicitação. Reconcilie a sessão e tente explicitamente."
+        }
+      }
+    }
+  ]
+}

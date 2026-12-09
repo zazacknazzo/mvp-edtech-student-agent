@@ -1,0 +1,25 @@
+test_concurrent_admission_has_no_retry_and_other_threads_continue (student_agent.tests.test_web_http.SocketTests.test_concurrent_admission_has_no_retry_and_other_threads_continue) ... Executing <Task pending name='Task-2' coro=<SocketTests.test_concurrent_admission_has_no_retry_and_other_threads_continue() running at <checkout>/student_agent/tests/test_web_http.py:257> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.113 seconds
+FAIL
+
+======================================================================
+FAIL: test_concurrent_admission_has_no_retry_and_other_threads_continue (student_agent.tests.test_web_http.SocketTests.test_concurrent_admission_has_no_retry_and_other_threads_continue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_web_http.py", line 275, in test_concurrent_admission_has_no_retry_and_other_threads_continue
+    self.assertEqual(dashboard.json()['status'], 'THREAD_BUSY')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'THREAD_BUSY'
+- SUCCESS
++ THREAD_BUSY
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.349s
+
+FAILED (failures=1)

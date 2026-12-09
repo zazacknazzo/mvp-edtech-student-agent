@@ -1,0 +1,1982 @@
+{
+  "DevLogin": {
+    "additionalProperties": false,
+    "properties": {
+      "username": {
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Username",
+        "type": "string"
+      },
+      "password": {
+        "maxLength": 256,
+        "minLength": 1,
+        "title": "Password",
+        "type": "string"
+      }
+    },
+    "required": [
+      "username",
+      "password"
+    ],
+    "title": "DevLogin",
+    "type": "object"
+  },
+  "Empty": {
+    "additionalProperties": false,
+    "properties": {},
+    "title": "Empty",
+    "type": "object"
+  },
+  "TurnRequest": {
+    "$defs": {
+      "ConfirmInput": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "confirm",
+            "title": "Kind",
+            "type": "string"
+          },
+          "decision_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "accept": {
+            "title": "Accept",
+            "type": "boolean"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "subjects",
+                  "assessments",
+                  "minimum",
+                  "maximum",
+                  "recovery"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operation"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "pattern": "^section:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Selection"
+          },
+          "subdivision_ref": {
+            "anyOf": [
+              {
+                "pattern": "^subdivision:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subdivision Ref"
+          }
+        },
+        "required": [
+          "kind",
+          "decision_id",
+          "accept"
+        ],
+        "title": "ConfirmInput",
+        "type": "object"
+      },
+      "TextInput": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "text",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 3000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "TextInput",
+        "type": "object"
+      },
+      "TypedInput": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "typed",
+            "title": "Kind",
+            "type": "string"
+          },
+          "intent": {
+            "$ref": "#/$defs/WebIntent"
+          }
+        },
+        "required": [
+          "kind",
+          "intent"
+        ],
+        "title": "TypedInput",
+        "type": "object"
+      },
+      "WebIntent": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "subjects",
+              "assessments",
+              "minimum",
+              "maximum",
+              "recovery"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "target": {
+            "default": "unknown",
+            "enum": [
+              "self",
+              "third_party",
+              "unknown"
+            ],
+            "title": "Target",
+            "type": "string"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "pattern": "^section:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Selection"
+          },
+          "subdivision_ref": {
+            "anyOf": [
+              {
+                "pattern": "^subdivision:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subdivision Ref"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "title": "WebIntent",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "client_turn_id": {
+        "format": "uuid",
+        "title": "Client Turn Id",
+        "type": "string"
+      },
+      "expected_revision": {
+        "minimum": 0,
+        "title": "Expected Revision",
+        "type": "integer"
+      },
+      "input": {
+        "discriminator": {
+          "mapping": {
+            "confirm": "#/$defs/ConfirmInput",
+            "text": "#/$defs/TextInput",
+            "typed": "#/$defs/TypedInput"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/TypedInput"
+          },
+          {
+            "$ref": "#/$defs/TextInput"
+          },
+          {
+            "$ref": "#/$defs/ConfirmInput"
+          }
+        ],
+        "title": "Input"
+      }
+    },
+    "required": [
+      "client_turn_id",
+      "expected_revision",
+      "input"
+    ],
+    "title": "TurnRequest",
+    "type": "object"
+  },
+  "DashboardQuery": {
+    "additionalProperties": false,
+    "properties": {
+      "selection": {
+        "anyOf": [
+          {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Selection"
+      },
+      "subdivision_ref": {
+        "anyOf": [
+          {
+            "pattern": "^subdivision:[1-9][0-9]{0,9}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Subdivision Ref"
+      }
+    },
+    "title": "DashboardQuery",
+    "type": "object"
+  },
+  "SessionView": {
+    "$defs": {
+      "Capabilities": {
+        "additionalProperties": false,
+        "properties": {
+          "typed": {
+            "const": true,
+            "default": true,
+            "title": "Typed",
+            "type": "boolean"
+          },
+          "general": {
+            "const": false,
+            "default": false,
+            "title": "General",
+            "type": "boolean"
+          }
+        },
+        "title": "Capabilities",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "authenticated": {
+        "const": true,
+        "default": true,
+        "title": "Authenticated",
+        "type": "boolean"
+      },
+      "synthetic": {
+        "const": true,
+        "default": true,
+        "title": "Synthetic",
+        "type": "boolean"
+      },
+      "display_label": {
+        "title": "Display Label",
+        "type": "string"
+      },
+      "expires_at": {
+        "format": "date-time",
+        "title": "Expires At",
+        "type": "string"
+      },
+      "capabilities": {
+        "$ref": "#/$defs/Capabilities",
+        "default": {
+          "typed": true,
+          "general": false
+        }
+      }
+    },
+    "required": [
+      "display_label",
+      "expires_at"
+    ],
+    "title": "SessionView",
+    "type": "object"
+  },
+  "ThreadView": {
+    "additionalProperties": false,
+    "properties": {
+      "thread_id": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Thread Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "expires_at": {
+        "format": "date-time",
+        "title": "Expires At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "thread_id",
+      "revision",
+      "expires_at"
+    ],
+    "title": "ThreadView",
+    "type": "object"
+  },
+  "ErrorEnvelope": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "student-agent-web-v0",
+        "default": "student-agent-web-v0",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "correlation_id": {
+        "format": "uuid",
+        "title": "Correlation Id",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "AUTH_REQUIRED",
+          "ACCESS_DENIED",
+          "NOT_FOUND",
+          "INVALID_INPUT",
+          "RATE_LIMITED",
+          "INVALID_MODEL_RESPONSE",
+          "UPSTREAM_FAILURE",
+          "PROVIDER_NOT_AUTHORIZED",
+          "UNAVAILABLE",
+          "TIMEOUT",
+          "THREAD_BUSY",
+          "STALE_REVISION",
+          "DUPLICATE_TURN",
+          "STALE_DECISION",
+          "SESSION_CONTEXT_REQUIRED",
+          "THREAD_LIMIT",
+          "SESSION_LIMIT",
+          "DEDUPLICATION_LIMIT",
+          "PAYLOAD_TOO_LARGE",
+          "ORIGIN_DENIED",
+          "HOST_DENIED",
+          "METHOD_NOT_ALLOWED"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      }
+    },
+    "required": [
+      "correlation_id",
+      "status",
+      "message"
+    ],
+    "title": "ErrorEnvelope",
+    "type": "object"
+  },
+  "TurnResponse": {
+    "$defs": {
+      "AssessmentsPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "SUCCESS",
+            "title": "Status",
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "academic_term_ref": {
+            "pattern": "^term:[1-9][0-9]{0,9}$",
+            "title": "Academic Term Ref",
+            "type": "string"
+          },
+          "section": {
+            "$ref": "#/$defs/Section"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/$defs/ProjectedAssessment"
+            },
+            "title": "Assessments",
+            "type": "array"
+          },
+          "score_extrema": {
+            "discriminator": {
+              "mapping": {
+                "AVAILABLE": "#/$defs/AvailableExtrema",
+                "UNAVAILABLE": "#/$defs/UnavailableExtrema"
+              },
+              "propertyName": "status"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AvailableExtrema"
+              },
+              {
+                "$ref": "#/$defs/UnavailableExtrema"
+              }
+            ],
+            "title": "Score Extrema"
+          }
+        },
+        "required": [
+          "status",
+          "coverage",
+          "retrieved_at",
+          "academic_term_ref",
+          "section",
+          "assessments",
+          "score_extrema"
+        ],
+        "title": "AssessmentsPayload",
+        "type": "object"
+      },
+      "AssessmentsPresentation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_coverage": {
+            "default": "unknown",
+            "enum": [
+              "partial",
+              "unknown"
+            ],
+            "title": "Source Coverage",
+            "type": "string"
+          },
+          "source_updated_at": {
+            "default": null,
+            "title": "Source Updated At",
+            "type": "null"
+          },
+          "kind": {
+            "const": "assessments",
+            "default": "assessments",
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/AssessmentsPayload"
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "title": "AssessmentsPresentation",
+        "type": "object"
+      },
+      "AvailableExtrema": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "AVAILABLE",
+            "title": "Status",
+            "type": "string"
+          },
+          "max_points": {
+            "title": "Max Points",
+            "type": "string"
+          },
+          "minimum": {
+            "items": {
+              "$ref": "#/$defs/ExtremePoint"
+            },
+            "title": "Minimum",
+            "type": "array"
+          },
+          "maximum": {
+            "items": {
+              "$ref": "#/$defs/ExtremePoint"
+            },
+            "title": "Maximum",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "max_points",
+          "minimum",
+          "maximum"
+        ],
+        "title": "AvailableExtrema",
+        "type": "object"
+      },
+      "ChoiceCard": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "confirm_intent",
+              "selection",
+              "subdivision_ref",
+              "operation"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/$defs/ChoiceOption"
+            },
+            "minItems": 1,
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "field",
+          "options"
+        ],
+        "title": "ChoiceCard",
+        "type": "object"
+      },
+      "ChoiceOption": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "ChoiceOption",
+        "type": "object"
+      },
+      "DecisionView": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "proposed_mode": {
+            "const": "typed",
+            "default": "typed",
+            "title": "Proposed Mode",
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "self",
+              "unknown",
+              "third_party"
+            ],
+            "title": "Target",
+            "type": "string"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "subjects",
+                  "assessments",
+                  "minimum",
+                  "maximum",
+                  "recovery"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "target",
+          "operation",
+          "reason",
+          "expires_at"
+        ],
+        "title": "DecisionView",
+        "type": "object"
+      },
+      "EnrollmentInterval": {
+        "additionalProperties": false,
+        "properties": {
+          "starts_on": {
+            "format": "date",
+            "title": "Starts On",
+            "type": "string"
+          },
+          "ends_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends On"
+          },
+          "effective_ends_on": {
+            "format": "date",
+            "title": "Effective Ends On",
+            "type": "string"
+          }
+        },
+        "required": [
+          "starts_on",
+          "ends_on",
+          "effective_ends_on"
+        ],
+        "title": "EnrollmentInterval",
+        "type": "object"
+      },
+      "ExtremePoint": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_ref": {
+            "pattern": "^assessment:[1-9][0-9]{0,9}$",
+            "title": "Assessment Ref",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "string"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "enrollment_period": {
+            "$ref": "#/$defs/EnrollmentInterval"
+          }
+        },
+        "required": [
+          "assessment_ref",
+          "score",
+          "performed_on",
+          "enrollment_period"
+        ],
+        "title": "ExtremePoint",
+        "type": "object"
+      },
+      "Period": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^[a-z]+:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "starts_on": {
+            "format": "date",
+            "title": "Starts On",
+            "type": "string"
+          },
+          "ends_on": {
+            "format": "date",
+            "title": "Ends On",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "name",
+          "starts_on",
+          "ends_on"
+        ],
+        "title": "Period",
+        "type": "object"
+      },
+      "ProjectedAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^assessment:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "class_section_ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Class Section Ref",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subdivision": {
+            "$ref": "#/$defs/Period"
+          },
+          "max_points": {
+            "title": "Max Points",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "string"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "original_assessment_ref": {
+            "anyOf": [
+              {
+                "pattern": "^assessment:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Assessment Ref"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/$defs/ProjectedResult"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ref",
+          "class_section_ref",
+          "name",
+          "subdivision",
+          "max_points",
+          "weight",
+          "performed_on",
+          "original_assessment_ref",
+          "results"
+        ],
+        "title": "ProjectedAssessment",
+        "type": "object"
+      },
+      "ProjectedResult": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "graded",
+              "absent",
+              "excused",
+              "pending"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "individual_performed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Individual Performed On"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "enrollment_period": {
+            "$ref": "#/$defs/EnrollmentInterval"
+          }
+        },
+        "required": [
+          "state",
+          "score",
+          "performed_on",
+          "individual_performed_on",
+          "recorded_at",
+          "enrollment_period"
+        ],
+        "title": "ProjectedResult",
+        "type": "object"
+      },
+      "ProjectedSection": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subject": {
+            "$ref": "#/$defs/Subject"
+          },
+          "academic_term": {
+            "$ref": "#/$defs/Period"
+          },
+          "enrollments": {
+            "items": {
+              "$ref": "#/$defs/EnrollmentInterval"
+            },
+            "title": "Enrollments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name",
+          "subject",
+          "academic_term",
+          "enrollments"
+        ],
+        "title": "ProjectedSection",
+        "type": "object"
+      },
+      "Section": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subject": {
+            "$ref": "#/$defs/Subject"
+          },
+          "academic_term": {
+            "$ref": "#/$defs/Period"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name",
+          "subject",
+          "academic_term"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "Subject": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^subject:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name"
+        ],
+        "title": "Subject",
+        "type": "object"
+      },
+      "SubjectsPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "SUCCESS",
+            "title": "Status",
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "academic_term_ref": {
+            "pattern": "^term:[1-9][0-9]{0,9}$",
+            "title": "Academic Term Ref",
+            "type": "string"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/$defs/ProjectedSection"
+            },
+            "title": "Subjects",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "coverage",
+          "retrieved_at",
+          "academic_term_ref",
+          "subjects"
+        ],
+        "title": "SubjectsPayload",
+        "type": "object"
+      },
+      "SubjectsPresentation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_coverage": {
+            "default": "unknown",
+            "enum": [
+              "partial",
+              "unknown"
+            ],
+            "title": "Source Coverage",
+            "type": "string"
+          },
+          "source_updated_at": {
+            "default": null,
+            "title": "Source Updated At",
+            "type": "null"
+          },
+          "kind": {
+            "const": "subjects",
+            "default": "subjects",
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/SubjectsPayload"
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "title": "SubjectsPresentation",
+        "type": "object"
+      },
+      "Telemetry": {
+        "additionalProperties": false,
+        "properties": {
+          "model_calls": {
+            "minimum": 0,
+            "title": "Model Calls",
+            "type": "integer"
+          },
+          "tool_requests": {
+            "minimum": 0,
+            "title": "Tool Requests",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_calls",
+          "tool_requests"
+        ],
+        "title": "Telemetry",
+        "type": "object"
+      },
+      "UnavailableExtrema": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "UNAVAILABLE",
+            "title": "Status",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "PARTIAL_COVERAGE",
+              "NO_GRADED_RESULTS",
+              "INCOMPARABLE_SCALES"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "UnavailableExtrema",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "student-agent-web-v0",
+        "default": "student-agent-web-v0",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "correlation_id": {
+        "format": "uuid",
+        "title": "Correlation Id",
+        "type": "string"
+      },
+      "mode": {
+        "enum": [
+          "typed",
+          "general",
+          "clarification",
+          "unsupported"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "SUCCESS",
+          "PARTIAL",
+          "CLARIFICATION_REQUIRED",
+          "UNSUPPORTED_TARGET",
+          "UNSUPPORTED_OPERATION",
+          "AUTH_REQUIRED",
+          "ACCESS_DENIED",
+          "NOT_FOUND",
+          "INVALID_INPUT",
+          "RATE_LIMITED",
+          "INVALID_MODEL_RESPONSE",
+          "UPSTREAM_FAILURE",
+          "PROVIDER_NOT_AUTHORIZED",
+          "UNAVAILABLE",
+          "TIMEOUT"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      },
+      "presentation": {
+        "anyOf": [
+          {
+            "discriminator": {
+              "mapping": {
+                "assessments": "#/$defs/AssessmentsPresentation",
+                "subjects": "#/$defs/SubjectsPresentation"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SubjectsPresentation"
+              },
+              {
+                "$ref": "#/$defs/AssessmentsPresentation"
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Presentation"
+      },
+      "choices": {
+        "items": {
+          "$ref": "#/$defs/ChoiceCard"
+        },
+        "title": "Choices",
+        "type": "array"
+      },
+      "telemetry": {
+        "$ref": "#/$defs/Telemetry"
+      },
+      "thread_id": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Thread Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "decision": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DecisionView"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "correlation_id",
+      "mode",
+      "status",
+      "message",
+      "presentation",
+      "choices",
+      "telemetry",
+      "thread_id",
+      "revision",
+      "decision"
+    ],
+    "title": "TurnResponse",
+    "type": "object"
+  },
+  "DashboardView": {
+    "$defs": {
+      "AssessmentsPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "SUCCESS",
+            "title": "Status",
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "academic_term_ref": {
+            "pattern": "^term:[1-9][0-9]{0,9}$",
+            "title": "Academic Term Ref",
+            "type": "string"
+          },
+          "section": {
+            "$ref": "#/$defs/Section"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/$defs/ProjectedAssessment"
+            },
+            "title": "Assessments",
+            "type": "array"
+          },
+          "score_extrema": {
+            "discriminator": {
+              "mapping": {
+                "AVAILABLE": "#/$defs/AvailableExtrema",
+                "UNAVAILABLE": "#/$defs/UnavailableExtrema"
+              },
+              "propertyName": "status"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AvailableExtrema"
+              },
+              {
+                "$ref": "#/$defs/UnavailableExtrema"
+              }
+            ],
+            "title": "Score Extrema"
+          }
+        },
+        "required": [
+          "status",
+          "coverage",
+          "retrieved_at",
+          "academic_term_ref",
+          "section",
+          "assessments",
+          "score_extrema"
+        ],
+        "title": "AssessmentsPayload",
+        "type": "object"
+      },
+      "AssessmentsPresentation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_coverage": {
+            "default": "unknown",
+            "enum": [
+              "partial",
+              "unknown"
+            ],
+            "title": "Source Coverage",
+            "type": "string"
+          },
+          "source_updated_at": {
+            "default": null,
+            "title": "Source Updated At",
+            "type": "null"
+          },
+          "kind": {
+            "const": "assessments",
+            "default": "assessments",
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/AssessmentsPayload"
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "title": "AssessmentsPresentation",
+        "type": "object"
+      },
+      "AvailableExtrema": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "AVAILABLE",
+            "title": "Status",
+            "type": "string"
+          },
+          "max_points": {
+            "title": "Max Points",
+            "type": "string"
+          },
+          "minimum": {
+            "items": {
+              "$ref": "#/$defs/ExtremePoint"
+            },
+            "title": "Minimum",
+            "type": "array"
+          },
+          "maximum": {
+            "items": {
+              "$ref": "#/$defs/ExtremePoint"
+            },
+            "title": "Maximum",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "max_points",
+          "minimum",
+          "maximum"
+        ],
+        "title": "AvailableExtrema",
+        "type": "object"
+      },
+      "ChoiceCard": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "confirm_intent",
+              "selection",
+              "subdivision_ref",
+              "operation"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/$defs/ChoiceOption"
+            },
+            "minItems": 1,
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "field",
+          "options"
+        ],
+        "title": "ChoiceCard",
+        "type": "object"
+      },
+      "ChoiceOption": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "ChoiceOption",
+        "type": "object"
+      },
+      "EnrollmentInterval": {
+        "additionalProperties": false,
+        "properties": {
+          "starts_on": {
+            "format": "date",
+            "title": "Starts On",
+            "type": "string"
+          },
+          "ends_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends On"
+          },
+          "effective_ends_on": {
+            "format": "date",
+            "title": "Effective Ends On",
+            "type": "string"
+          }
+        },
+        "required": [
+          "starts_on",
+          "ends_on",
+          "effective_ends_on"
+        ],
+        "title": "EnrollmentInterval",
+        "type": "object"
+      },
+      "ExtremePoint": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_ref": {
+            "pattern": "^assessment:[1-9][0-9]{0,9}$",
+            "title": "Assessment Ref",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "string"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "enrollment_period": {
+            "$ref": "#/$defs/EnrollmentInterval"
+          }
+        },
+        "required": [
+          "assessment_ref",
+          "score",
+          "performed_on",
+          "enrollment_period"
+        ],
+        "title": "ExtremePoint",
+        "type": "object"
+      },
+      "Period": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^[a-z]+:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "starts_on": {
+            "format": "date",
+            "title": "Starts On",
+            "type": "string"
+          },
+          "ends_on": {
+            "format": "date",
+            "title": "Ends On",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "name",
+          "starts_on",
+          "ends_on"
+        ],
+        "title": "Period",
+        "type": "object"
+      },
+      "ProjectedAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^assessment:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "class_section_ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Class Section Ref",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subdivision": {
+            "$ref": "#/$defs/Period"
+          },
+          "max_points": {
+            "title": "Max Points",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "string"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "original_assessment_ref": {
+            "anyOf": [
+              {
+                "pattern": "^assessment:[1-9][0-9]{0,9}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Assessment Ref"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/$defs/ProjectedResult"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ref",
+          "class_section_ref",
+          "name",
+          "subdivision",
+          "max_points",
+          "weight",
+          "performed_on",
+          "original_assessment_ref",
+          "results"
+        ],
+        "title": "ProjectedAssessment",
+        "type": "object"
+      },
+      "ProjectedResult": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "graded",
+              "absent",
+              "excused",
+              "pending"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "performed_on": {
+            "format": "date",
+            "title": "Performed On",
+            "type": "string"
+          },
+          "individual_performed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Individual Performed On"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "enrollment_period": {
+            "$ref": "#/$defs/EnrollmentInterval"
+          }
+        },
+        "required": [
+          "state",
+          "score",
+          "performed_on",
+          "individual_performed_on",
+          "recorded_at",
+          "enrollment_period"
+        ],
+        "title": "ProjectedResult",
+        "type": "object"
+      },
+      "ProjectedSection": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subject": {
+            "$ref": "#/$defs/Subject"
+          },
+          "academic_term": {
+            "$ref": "#/$defs/Period"
+          },
+          "enrollments": {
+            "items": {
+              "$ref": "#/$defs/EnrollmentInterval"
+            },
+            "title": "Enrollments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name",
+          "subject",
+          "academic_term",
+          "enrollments"
+        ],
+        "title": "ProjectedSection",
+        "type": "object"
+      },
+      "Section": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^section:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "subject": {
+            "$ref": "#/$defs/Subject"
+          },
+          "academic_term": {
+            "$ref": "#/$defs/Period"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name",
+          "subject",
+          "academic_term"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "Subject": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "pattern": "^subject:[1-9][0-9]{0,9}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "name"
+        ],
+        "title": "Subject",
+        "type": "object"
+      },
+      "SubjectsPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "SUCCESS",
+            "title": "Status",
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "academic_term_ref": {
+            "pattern": "^term:[1-9][0-9]{0,9}$",
+            "title": "Academic Term Ref",
+            "type": "string"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/$defs/ProjectedSection"
+            },
+            "title": "Subjects",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "coverage",
+          "retrieved_at",
+          "academic_term_ref",
+          "subjects"
+        ],
+        "title": "SubjectsPayload",
+        "type": "object"
+      },
+      "SubjectsPresentation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_coverage": {
+            "default": "unknown",
+            "enum": [
+              "partial",
+              "unknown"
+            ],
+            "title": "Source Coverage",
+            "type": "string"
+          },
+          "source_updated_at": {
+            "default": null,
+            "title": "Source Updated At",
+            "type": "null"
+          },
+          "kind": {
+            "const": "subjects",
+            "default": "subjects",
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/SubjectsPayload"
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "title": "SubjectsPresentation",
+        "type": "object"
+      },
+      "UnavailableExtrema": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "UNAVAILABLE",
+            "title": "Status",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "PARTIAL_COVERAGE",
+              "NO_GRADED_RESULTS",
+              "INCOMPARABLE_SCALES"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "UnavailableExtrema",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "student-agent-web-v0",
+        "default": "student-agent-web-v0",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "correlation_id": {
+        "format": "uuid",
+        "title": "Correlation Id",
+        "type": "string"
+      },
+      "thread_id": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Thread Id",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "SUCCESS",
+          "PARTIAL"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "presentations": {
+        "items": {
+          "discriminator": {
+            "mapping": {
+              "assessments": "#/$defs/AssessmentsPresentation",
+              "subjects": "#/$defs/SubjectsPresentation"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SubjectsPresentation"
+            },
+            {
+              "$ref": "#/$defs/AssessmentsPresentation"
+            }
+          ]
+        },
+        "title": "Presentations",
+        "type": "array"
+      },
+      "choices": {
+        "items": {
+          "$ref": "#/$defs/ChoiceCard"
+        },
+        "title": "Choices",
+        "type": "array"
+      }
+    },
+    "required": [
+      "correlation_id",
+      "thread_id",
+      "status",
+      "presentations",
+      "choices"
+    ],
+    "title": "DashboardView",
+    "type": "object"
+  }
+}

@@ -1,0 +1,40 @@
+test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) ... ok
+test_pending_confirmation_cannot_move_to_a_new_context (student_agent.tests.test_routing_flow.ConfirmationTests.test_pending_confirmation_cannot_move_to_a_new_context) ... ok
+test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) ...
+  test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='typed') ... ERROR
+  test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='command') ... ERROR
+  test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='confirm') ... ERROR
+test_proposal_has_no_reads_until_explicit_acceptance (student_agent.tests.test_routing_flow.ConfirmationTests.test_proposal_has_no_reads_until_explicit_acceptance) ... ok
+test_structured_control_is_immediate_and_invalid_dto_is_safe (student_agent.tests.test_routing_flow.ConfirmationTests.test_structured_control_is_immediate_and_invalid_dto_is_safe) ... ok
+
+======================================================================
+ERROR: test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='typed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_routing_flow.py", line 76, in test_presentation_opt_in_survives_controls_commands_and_confirmation
+    routed = await self.flow.execute(TurnIntent(operation='assessments', target='self', query='Física'), include_presentation=True)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: OfflineConversation.execute() got an unexpected keyword argument 'include_presentation'
+
+======================================================================
+ERROR: test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='command')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_routing_flow.py", line 78, in test_presentation_opt_in_survives_controls_commands_and_confirmation
+    routed = await self.flow.submit('/notas Física', include_presentation=True)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: OfflineConversation.submit() got an unexpected keyword argument 'include_presentation'
+
+======================================================================
+ERROR: test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) (variant='confirm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_routing_flow.py", line 80, in test_presentation_opt_in_survives_controls_commands_and_confirmation
+    proposed = await self.flow.submit('Minhas notas em Física', include_presentation=True)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: OfflineConversation.submit() got an unexpected keyword argument 'include_presentation'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+FAILED (errors=3)

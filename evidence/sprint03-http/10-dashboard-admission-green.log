@@ -1,0 +1,7 @@
+test_concurrent_admission_has_no_retry_and_other_threads_continue (student_agent.tests.test_web_http.SocketTests.test_concurrent_admission_has_no_retry_and_other_threads_continue) ... Executing <Task pending name='Task-2' coro=<SocketTests.test_concurrent_admission_has_no_retry_and_other_threads_continue() running at <checkout>/student_agent/tests/test_web_http.py:257> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.109 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.346s
+
+OK

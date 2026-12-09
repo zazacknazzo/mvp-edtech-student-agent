@@ -5,6 +5,21 @@ Recorte da frente de IA do Isaac, originado de
 A [proveniência](docs/provenance.json) fixa os commits e o contrato Academic API v1.
 Backend, parser SUAP, banco e frontend permanecem fora deste repositório.
 
+## Sprint 03 — Gate 04 HTTP local para revisão
+
+PR #10 aprovado no head `773b0656` e integrado exclusivamente em
+`f87cd981bc62b100e8a04ccbc0a1964f1dde46d0`, com checks 3.12/3.14 reconfirmados.
+Sete rotas FastAPI/Uvicorn, conta/contexto sintético controlado, sessão/cookie,
+threads, confirmação/escolha e dashboard com runtime tipado zero modelo.
+[Startup e consumo para Kaique](docs/sprint03/web-local.md), [relatório/evidências](reports/sprint03-gate04-http.md).
+Testes incluem socket TCP real e processo separado, concorrência/logout por
+barreiras, TTL/dedup e schemas completos. Apenas adaptador com upstream injetado;
+sem backend real/PostgreSQL neste gate, UI, inferência live ou deploy externo.
+**Aguardar revisão do orquestrador; sem merge ou início automático do Gate 05.**
+`confirmed_with_owners=false` preservado.
+
+As seções abaixo preservam snapshots dos gates anteriores.
+
 ## Sprint 03 / VS 02 — Gate 03 estruturado para revisão
 
 PR #9 integrado em `c468f1e` após reconfirmação do head/base/checks autorizados.

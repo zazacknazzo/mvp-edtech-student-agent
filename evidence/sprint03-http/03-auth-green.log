@@ -1,0 +1,7 @@
+test_controlled_accounts_are_bound_to_one_verified_student_grant (student_agent.tests.test_web_auth.DevAuthTests.test_controlled_accounts_are_bound_to_one_verified_student_grant) ... Executing <Task finished name='Task-2' coro=<DevAuthTests.test_controlled_accounts_are_bound_to_one_verified_student_grant() done, defined at <checkout>/student_agent/tests/test_web_auth.py:5> result=None created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.168 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.173s
+
+OK

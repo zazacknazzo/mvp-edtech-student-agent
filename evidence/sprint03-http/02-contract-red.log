@@ -1,0 +1,14 @@
+test_nine_static_mocks_validate_complete_request_and_response_envelopes (student_agent.tests.test_web_contracts.WebContractTests.test_nine_static_mocks_validate_complete_request_and_response_envelopes) ... ERROR
+
+======================================================================
+ERROR: test_nine_static_mocks_validate_complete_request_and_response_envelopes (student_agent.tests.test_web_contracts.WebContractTests.test_nine_static_mocks_validate_complete_request_and_response_envelopes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/student_agent/tests/test_web_contracts.py", line 9, in test_nine_static_mocks_validate_complete_request_and_response_envelopes
+    from student_agent.web_contracts import validate_mock
+ModuleNotFoundError: No module named 'student_agent.web_contracts'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

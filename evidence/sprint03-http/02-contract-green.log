@@ -1,0 +1,6 @@
+test_nine_static_mocks_validate_complete_request_and_response_envelopes (student_agent.tests.test_web_contracts.WebContractTests.test_nine_static_mocks_validate_complete_request_and_response_envelopes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.107s
+
+OK
