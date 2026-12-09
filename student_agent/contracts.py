@@ -142,3 +142,22 @@ class SubjectsArgs(Wire):
 class AssessmentsArgs(Wire):
     class_section_ref: SectionRef
     subdivision_ref: SubdivisionRef | None = None
+
+class TurnIntent(Wire):
+    """Application-supplied purpose/scope, never inferred or changed by the LLM."""
+    operation: Literal["general", "subjects", "assessments", "minimum", "maximum", "recovery"]
+    # A valid own-tool proposal cannot establish the subject of the user's request.
+    target: Literal["self", "third_party", "unknown"] = "unknown"
+    query: Annotated[StrictStr, Field(min_length=1, max_length=120)] | None = None
+    selection: Annotated[StrictStr, Field(min_length=1, max_length=400)] | None = None
+    subdivision_ref: SubdivisionRef | None = None
+
+    @model_validator(mode="after")
+    def valid_scope(self):
+        if any(v is not None and not v.strip() for v in (self.query, self.selection)):
+            raise ValueError("blank scope")
+        if self.operation == "general" and any(v is not None for v in (self.query, self.selection, self.subdivision_ref)):
+            raise ValueError("general has no academic scope")
+        if self.operation == "subjects" and (self.selection is not None or self.subdivision_ref is not None):
+            raise ValueError("listing has no assessment scope")
+        return self

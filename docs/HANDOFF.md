@@ -3,6 +3,32 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 08/12/2026. Escopo: frente do Isaac, Student Agent.
 
+## Ordem vigente — Gate 02
+
+A [revisão específica do PR #3](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7535210643)
+solicitou correções de subdivisão/alvo e design sem implementação da próxima via.
+Veja somente o [delta](../reports/pr3-review-delta.md) e a
+[proposta de via tipada](typed-query-path-proposal.md). O registro da entrega
+`05d10f4` e as evidências anteriores permanecem como snapshots históricos.
+
+A [issue #2](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/2)
+substitui a sequência de execução abaixo: primeiro controles determinísticos,
+telemetria e harness offline; nenhuma nova chamada real ou crédito nesta ordem.
+As seções seguintes preservam o histórico da base auditada `843cfc4`.
+
+Na candidata Gate 02, o consumidor passa `TurnIntent`; sem intenção declarada,
+o runtime pede esclarecimento. A CLI exige comandos explícitos. Ofertas/notas
+são consultadas por turno e fatos acadêmicos são renderizados pelo runtime,
+sem aceitar texto livre do modelo como fonte. Histórico orienta só seletores.
+
+Veja [relatório e critérios](../reports/gate02.md),
+[contrato e limites](../student_agent/README.md) e
+[eval offline](../evidence/gate02/offline-eval.json). Evidências v3/v4 permanecem
+inalteradas. Resultados offline não autorizam live, produção ou aceite P0.
+O próximo passo é revisão do PR pelo orquestrador; sem merge ou encerramento
+automático de issues. Nova autorização deve confirmar elegibilidade de provedor
+e orçamento antes de revalidar live; integração com Kleber vem depois desse gate.
+
 ## O que está pronto
 
 - Runtime único, contexto confiável, duas tools de leitura e gateway fake/HTTP.

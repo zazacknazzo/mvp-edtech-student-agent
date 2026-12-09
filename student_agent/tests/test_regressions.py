@@ -9,6 +9,7 @@ import unittest
 import httpx
 
 from student_agent.gateway import HttpAcademicGateway
+from student_agent.contracts import TurnIntent
 from student_agent.runtime import Runtime, Thread
 from student_agent.tools import ToolExecutor
 from student_agent.tests.test_agent import CONTEXT, SOURCE, CountingFake, ScriptedModel, answer, fc
@@ -131,7 +132,7 @@ class DeadlineRegressions(unittest.IsolatedAsyncioTestCase):
                 gateway = CountingFake()
                 thread = Thread(CONTEXT)
                 result = await Runtime(LateModel(), ToolExecutor(gateway), turn_timeout=0.01).respond(
-                    thread, CONTEXT, "Olá")
+                    thread, CONTEXT, "Olá", intent=TurnIntent(operation="general"))
                 self.assertEqual(result.status, "TIMEOUT")
                 self.assertEqual(thread.turns, [])
                 self.assertEqual(gateway.calls, 0)
@@ -142,7 +143,7 @@ class DeadlineRegressions(unittest.IsolatedAsyncioTestCase):
 
             async def verify(self, context):
                 self.verifications += 1
-                if self.verifications == 2:
+                if self.verifications == 3:
                     try:
                         await asyncio.sleep(1)
                     except asyncio.CancelledError:
@@ -150,7 +151,7 @@ class DeadlineRegressions(unittest.IsolatedAsyncioTestCase):
                 await super().verify(context)
         thread = Thread(CONTEXT)
         result = await Runtime(ScriptedModel([answer("late")]), ToolExecutor(LateVerification()),
-                               turn_timeout=0.01).respond(thread, CONTEXT, "Olá")
+                               turn_timeout=0.01).respond(thread, CONTEXT, "Olá", intent=TurnIntent(operation="general"))
         self.assertEqual(result.status, "TIMEOUT")
         self.assertEqual(thread.turns, [])
 

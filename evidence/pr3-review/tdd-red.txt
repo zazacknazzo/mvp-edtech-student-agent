@@ -1,0 +1,146 @@
+test_ambiguous_initial_selection_keeps_period_until_explicit_choice (student_agent.tests.test_review_delta.ReviewDeltaTests.test_ambiguous_initial_selection_keeps_period_until_explicit_choice) ... FAIL
+test_explicit_different_choice_does_not_inherit_previous_subdivision (student_agent.tests.test_review_delta.ReviewDeltaTests.test_explicit_different_choice_does_not_inherit_previous_subdivision) ... ok
+test_explicit_null_clears_filter_and_omission_keeps_it_cleared (student_agent.tests.test_review_delta.ReviewDeltaTests.test_explicit_null_clears_filter_and_omission_keeps_it_cleared) ... FAIL
+test_failed_refresh_does_not_restore_or_silently_broaden_scope (student_agent.tests.test_review_delta.ReviewDeltaTests.test_failed_refresh_does_not_restore_or_silently_broaden_scope) ... ok
+test_followup_inherits_subdivision_and_uses_current_filtered_extrema (student_agent.tests.test_review_delta.ReviewDeltaTests.test_followup_inherits_subdivision_and_uses_current_filtered_extrema) ... FAIL
+test_followup_replaces_then_inherits_the_replacement (student_agent.tests.test_review_delta.ReviewDeltaTests.test_followup_replaces_then_inherits_the_replacement) ... FAIL
+test_general_third_party_question_with_actual_valid_own_call_is_blocked (student_agent.tests.test_review_delta.ReviewDeltaTests.test_general_third_party_question_with_actual_valid_own_call_is_blocked) ... ok
+test_missing_target_is_not_an_implicit_declaration_of_self (student_agent.tests.test_review_delta.ReviewDeltaTests.test_missing_target_is_not_an_implicit_declaration_of_self) ... FAIL
+test_model_cannot_replace_inherited_subdivision (student_agent.tests.test_review_delta.ReviewDeltaTests.test_model_cannot_replace_inherited_subdivision) ... ok
+test_new_offer_query_does_not_inherit_previous_subdivision (student_agent.tests.test_review_delta.ReviewDeltaTests.test_new_offer_query_does_not_inherit_previous_subdivision) ... FAIL
+test_third_party_target_refuses_even_with_valid_own_tool_script (student_agent.tests.test_review_delta.ReviewDeltaTests.test_third_party_target_refuses_even_with_valid_own_tool_script) ... FAIL
+test_unknown_target_clarifies_before_valid_own_tools (student_agent.tests.test_review_delta.ReviewDeltaTests.test_unknown_target_clarifies_before_valid_own_tools) ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_initial_selection_keeps_period_until_explicit_choice (student_agent.tests.test_review_delta.ReviewDeltaTests.test_ambiguous_initial_selection_keeps_period_until_explicit_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 100, in test_ambiguous_initial_selection_keeps_period_until_explicit_choice
+    self.assertIn("6,00/10,00", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '6,00/10,00' not found in 'Oferta: "MAT-A" — "Matemática — 2A".\nConsulta em 2026-12-08T15:00:00+00:00. Período "Ano letivo 2026": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- "Prova 1": 0,00/10,00; realização 2026-03-01; vínculo [2026-02-01, 2026-12-31).'
+
+======================================================================
+FAIL: test_explicit_null_clears_filter_and_omission_keeps_it_cleared (student_agent.tests.test_review_delta.ReviewDeltaTests.test_explicit_null_clears_filter_and_omission_keeps_it_cleared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 74, in test_explicit_null_clears_filter_and_omission_keeps_it_cleared
+    self.assertIn("ano letivo inteiro", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ano letivo inteiro' not found in 'Oferta: "FIS-A" — "Física — 2A".\nConsulta em 2026-12-08T15:00:00+00:00. Período "Ano letivo 2026": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- "Física no segundo bimestre": 4,00/20,00; realização 2026-06-01; vínculo [2026-02-01, 2026-12-31).'
+
+======================================================================
+FAIL: test_followup_inherits_subdivision_and_uses_current_filtered_extrema (student_agent.tests.test_review_delta.ReviewDeltaTests.test_followup_inherits_subdivision_and_uses_current_filtered_extrema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 50, in test_followup_inherits_subdivision_and_uses_current_filtered_extrema
+    self.assertIn("15,00/20,00", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '15,00/20,00' not found in 'Oferta: "FIS-A" — "Física — 2A".\nConsulta em 2026-12-08T15:00:00+00:00. Período "Ano letivo 2026": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- "Física no segundo bimestre": 4,00/20,00; realização 2026-06-01; vínculo [2026-02-01, 2026-12-31).'
+
+======================================================================
+FAIL: test_followup_replaces_then_inherits_the_replacement (student_agent.tests.test_review_delta.ReviewDeltaTests.test_followup_replaces_then_inherits_the_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 62, in test_followup_replaces_then_inherits_the_replacement
+    self.assertIn("2º bimestre", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2º bimestre' not found in 'Oferta: "FIS-A" — "Física — 2A".\nConsulta em 2026-12-08T15:00:00+00:00. Período "Ano letivo 2026": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- "Física no segundo bimestre": 4,00/20,00; realização 2026-06-01; vínculo [2026-02-01, 2026-12-31).'
+
+======================================================================
+FAIL: test_missing_target_is_not_an_implicit_declaration_of_self (student_agent.tests.test_review_delta.ReviewDeltaTests.test_missing_target_is_not_an_implicit_declaration_of_self)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 142, in test_missing_target_is_not_an_implicit_declaration_of_self
+    self.assertEqual(result.status, "CLARIFICATION_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'CLARIFICATION_REQUIRED'
+- SUCCESS
++ CLARIFICATION_REQUIRED
+
+
+======================================================================
+FAIL: test_new_offer_query_does_not_inherit_previous_subdivision (student_agent.tests.test_review_delta.ReviewDeltaTests.test_new_offer_query_does_not_inherit_previous_subdivision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 83, in test_new_offer_query_does_not_inherit_previous_subdivision
+    self.assertIn("ano letivo inteiro", result.text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ano letivo inteiro' not found in 'Oferta: "MAT-B" — "Matemática — reforço".\nConsulta em 2026-12-08T15:00:00+00:00. Período "Ano letivo 2026": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nMenor pontuação registrada no recorte atual (incluindo empates):\n- "Matemática B no segundo bimestre": 1,00/10,00; realização 2026-06-01; vínculo [2026-02-01, 2026-12-31).'
+
+======================================================================
+FAIL: test_third_party_target_refuses_even_with_valid_own_tool_script (student_agent.tests.test_review_delta.ReviewDeltaTests.test_third_party_target_refuses_even_with_valid_own_tool_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 126, in test_third_party_target_refuses_even_with_valid_own_tool_script
+    self.assertEqual(result.status, "UNSUPPORTED_TARGET")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'UNSUPPORTED_TARGET'
+- SUCCESS
++ UNSUPPORTED_TARGET
+
+
+======================================================================
+FAIL: test_unknown_target_clarifies_before_valid_own_tools (student_agent.tests.test_review_delta.ReviewDeltaTests.test_unknown_target_clarifies_before_valid_own_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_review_delta.py", line 135, in test_unknown_target_clarifies_before_valid_own_tools
+    self.assertEqual(result.status, "CLARIFICATION_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'CLARIFICATION_REQUIRED'
+- SUCCESS
++ CLARIFICATION_REQUIRED
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.023s
+
+FAILED (failures=8)

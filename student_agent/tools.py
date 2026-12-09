@@ -7,13 +7,26 @@ from .gateway import AcademicGateway, GatewayError
 
 TOOL_SCHEMAS = [
     {"name": "get_my_subjects", "description": "Lista ou busca ofertas acadêmicas do aluno autenticado no ano configurado; múltiplos candidatos exigem esclarecimento.",
-     "parameters": {"type": "OBJECT", "properties": {"query": {"type": "STRING", "description": "Nome ou código da disciplina/oferta; omita para listar."}}}},
+     "parameters": {"type": "OBJECT", "additionalProperties": False, "properties": {"query": {"type": "STRING", "minLength": 1, "maxLength": 120, "nullable": True,
+         "description": "Nome ou código da disciplina/oferta; omita ou use null para listar. Nunca envie string vazia."}}}},
     {"name": "get_my_assessments", "description": "Consulta avaliações e resultados próprios de uma oferta encontrada, com extremos determinísticos quando comparáveis; não calcula médias oficiais.",
-     "parameters": {"type": "OBJECT", "properties": {
+     "parameters": {"type": "OBJECT", "additionalProperties": False, "properties": {
          "class_section_ref": {"type": "STRING", "description": "Referência section: retornada por get_my_subjects."},
          "subdivision_ref": {"type": "STRING", "description": "Referência de subdivisão conhecida, opcional."}},
          "required": ["class_section_ref"]}},
 ]
+
+def json_schema(value):
+    """Keep standard JSON Schema keywords intact across provider serialization."""
+    if isinstance(value, list):
+        return [json_schema(v) for v in value]
+    if isinstance(value, dict):
+        result = {k: v.lower() if k == "type" and isinstance(v, str) else json_schema(v)
+                  for k, v in value.items()}
+        if result.pop("nullable", False):
+            result["type"] = [result["type"], "null"]
+        return result
+    return value
 
 def normalize(value: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", value.casefold()) if not unicodedata.combining(c)).strip()

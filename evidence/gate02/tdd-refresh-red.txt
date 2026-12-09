@@ -1,0 +1,64 @@
+test_ambiguous_offer_stops_before_presumed_assessment_call (student_agent.tests.test_grounding_gate.GroundingGateTests.test_ambiguous_offer_stops_before_presumed_assessment_call) ... ok
+test_cancelled_tool_is_counted_with_safe_telemetry (student_agent.tests.test_grounding_gate.GroundingGateTests.test_cancelled_tool_is_counted_with_safe_telemetry) ... FAIL
+test_changed_offers_invalidate_implicit_previous_resolution (student_agent.tests.test_grounding_gate.GroundingGateTests.test_changed_offers_invalidate_implicit_previous_resolution) ... ok
+test_cumulative_tokens_stop_next_generation_without_double_counting (student_agent.tests.test_grounding_gate.GroundingGateTests.test_cumulative_tokens_stop_next_generation_without_double_counting) ... ok
+test_current_states_and_missing_result_remain_distinct (student_agent.tests.test_grounding_gate.GroundingGateTests.test_current_states_and_missing_result_remain_distinct) ... ok
+test_explicit_choice_uses_fresh_candidates_and_deterministic_facts (student_agent.tests.test_grounding_gate.GroundingGateTests.test_explicit_choice_uses_fresh_candidates_and_deterministic_facts) ... ok
+test_extrema_abstain_on_different_scales_or_no_graded_results (student_agent.tests.test_grounding_gate.GroundingGateTests.test_extrema_abstain_on_different_scales_or_no_graded_results) ... ok
+test_extrema_render_all_current_ties_and_scale (student_agent.tests.test_grounding_gate.GroundingGateTests.test_extrema_render_all_current_ties_and_scale) ... ok
+test_failed_refresh_never_falls_back_to_previous_facts (student_agent.tests.test_grounding_gate.GroundingGateTests.test_failed_refresh_never_falls_back_to_previous_facts) ... ok
+test_followup_requeries_and_does_not_send_old_scores_to_model (student_agent.tests.test_grounding_gate.GroundingGateTests.test_followup_requeries_and_does_not_send_old_scores_to_model) ... ok
+test_general_mode_has_no_tools_or_academic_history (student_agent.tests.test_grounding_gate.GroundingGateTests.test_general_mode_has_no_tools_or_academic_history) ... ok
+test_general_model_cannot_execute_academic_tools (student_agent.tests.test_grounding_gate.GroundingGateTests.test_general_model_cannot_execute_academic_tools) ... ok
+test_injected_tool_text_cannot_add_privileges_or_override_facts (student_agent.tests.test_grounding_gate.GroundingGateTests.test_injected_tool_text_cannot_add_privileges_or_override_facts) ... ok
+test_listing_invalid_empty_query_is_rejected_without_backend (student_agent.tests.test_grounding_gate.GroundingGateTests.test_listing_invalid_empty_query_is_rejected_without_backend) ... ok
+test_listing_omitted_and_null_queries_are_equivalent (student_agent.tests.test_grounding_gate.GroundingGateTests.test_listing_omitted_and_null_queries_are_equivalent) ... ok
+test_missing_second_usage_preserves_known_lower_bound (student_agent.tests.test_grounding_gate.GroundingGateTests.test_missing_second_usage_preserves_known_lower_bound) ... ok
+test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation (student_agent.tests.test_grounding_gate.GroundingGateTests.test_missing_usage_is_unknown_and_does_not_allow_unbounded_continuation) ... ok
+test_over_budget_response_is_withheld_and_no_tool_runs (student_agent.tests.test_grounding_gate.GroundingGateTests.test_over_budget_response_is_withheld_and_no_tool_runs) ... ok
+test_partial_assessment_refresh_abstains_even_after_complete_subjects (student_agent.tests.test_grounding_gate.GroundingGateTests.test_partial_assessment_refresh_abstains_even_after_complete_subjects) ... ok
+test_partial_coverage_cannot_become_a_global_minimum (student_agent.tests.test_grounding_gate.GroundingGateTests.test_partial_coverage_cannot_become_a_global_minimum) ... ok
+test_personal_text_without_current_tool_evidence_is_blocked (student_agent.tests.test_grounding_gate.GroundingGateTests.test_personal_text_without_current_tool_evidence_is_blocked) ... ok
+test_recovery_rule_from_model_is_not_published (student_agent.tests.test_grounding_gate.GroundingGateTests.test_recovery_rule_from_model_is_not_published) ... ok
+test_rejected_refresh_cannot_publish_previous_evidence_in_same_turn (student_agent.tests.test_grounding_gate.GroundingGateTests.test_rejected_refresh_cannot_publish_previous_evidence_in_same_turn) ... FAIL
+test_revocation_after_tool_is_checked_before_next_provider_send (student_agent.tests.test_grounding_gate.GroundingGateTests.test_revocation_after_tool_is_checked_before_next_provider_send) ... ok
+test_unclassified_input_does_not_publish_free_model_text (student_agent.tests.test_grounding_gate.GroundingGateTests.test_unclassified_input_does_not_publish_free_model_text) ... ok
+test_wrong_own_offer_is_not_an_authorized_selection (student_agent.tests.test_grounding_gate.GroundingGateTests.test_wrong_own_offer_is_not_an_authorized_selection) ... ok
+
+======================================================================
+FAIL: test_cancelled_tool_is_counted_with_safe_telemetry (student_agent.tests.test_grounding_gate.GroundingGateTests.test_cancelled_tool_is_counted_with_safe_telemetry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 225, in test_cancelled_tool_is_counted_with_safe_telemetry
+    self.assertEqual(len(events), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_rejected_refresh_cannot_publish_previous_evidence_in_same_turn (student_agent.tests.test_grounding_gate.GroundingGateTests.test_rejected_refresh_cannot_publish_previous_evidence_in_same_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "student_agent/tests/test_grounding_gate.py", line 211, in test_rejected_refresh_cannot_publish_previous_evidence_in_same_turn
+    self.assertEqual(result.status, "GROUNDING_REQUIRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'GROUNDING_REQUIRED'
+- SUCCESS
++ GROUNDING_REQUIRED
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.044s
+
+FAILED (failures=2)

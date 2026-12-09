@@ -1,0 +1,154 @@
+{
+  "review_comment": "https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7535210643",
+  "reviewed_commit": "05d10f42bb40e8b389dfe1e7db8af470da3b14db",
+  "branch": "fix/student-agent-grounding-gate",
+  "python": "3.14.7",
+  "packages": {
+    "google-genai": "3.7.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "python-dotenv": "1.2.4"
+  },
+  "unittest": {
+    "reviewed_count": 83,
+    "current_count": 97,
+    "removed": [],
+    "added_count": 14,
+    "result": "PASS",
+    "log": "unittest.txt"
+  },
+  "red_run": {
+    "tests": 12,
+    "failures": 8,
+    "log": "tdd-red.txt"
+  },
+  "pip_check": "No broken requirements found.",
+  "diff_check": "PASS",
+  "preserved": [
+    {
+      "file": "evidence/diagnostico-provider.json",
+      "sha256": "392b5e0342b0bcaf63bed0f472d4c4da8652f1fc24ec6d5aec707e0eeceb8734",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/offline-eval.json",
+      "sha256": "4a30bd58d3309405a768f223001dccb790c3c6a580e3f549baf56f57deca3be3",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/tdd-initial-red.txt",
+      "sha256": "43a606afb2ed69cf0911916a4db9c55e96be555ec74f26c4e29e5a98e1004196",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/tdd-refresh-red.txt",
+      "sha256": "62ff60a933b5c5a89dfe5ab367ba75ed4743add21cb98ea74ff24532cffc1dbc",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/tdd-selectors-red.txt",
+      "sha256": "eaa0740ea1e8dc69bf8e8a3493ce32a705dcb331926e53c527d0c9a0ab69b42a",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/unittest.txt",
+      "sha256": "0097b2ee2e2ab91fdd262308de4135d76d506b8f253a2bf50b26857ec9764f4b",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gate02/verification.json",
+      "sha256": "5c8402686d254f4e403128097d55b9b5ba4e3ac9a508384e17ac9f52b323f900",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gemini-baseline-sintetico.json",
+      "sha256": "3beedaf05b2eebd043015cf21c921211d3c887aaa8fe05a8e33e6d4edbd940d9",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gemini-chave-teste-diagnostico-30000ms.json",
+      "sha256": "a561fc10bd22c5c30d19635ffba9ac89a5fa19f0d999b730690417eb3654200d",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gemini-chave-teste-diagnostico.json",
+      "sha256": "8d5c4b5a01c3f4485e132a62896a4842b84fd81f09f4c68b6086d70d5aff9d3f",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/gemini-validacao-sintetica.json",
+      "sha256": "858cf20275bb6eaa5ac8e561fa7e72bb43fb816fcd6c7de03c8e813c7e86c0fd",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-baseline-sintetico.json",
+      "sha256": "26715f4dd2c0c43fa6f685afad3e00c64bd02d73d92226a9621db9c31cea339f",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-diagnostico-chave.json",
+      "sha256": "08624811fb278b32c37489911cf3560975b87711947965a63346523683badb61",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-revalidacao-v4.json",
+      "sha256": "8b792da3a96619322f177917dacae5d1fe4858c9add8f66f1316ff9b480ec657",
+      "unchanged": true
+    },
+    {
+      "file": "evidence/groq-validacao-sintetica.json",
+      "sha256": "76943c630ef7a1e1c6023b1f7f9a72558150b2e1e1a094aee525d8e562afd14b",
+      "unchanged": true
+    },
+    {
+      "file": "reports/gate02.md",
+      "sha256": "a5ec04e659bd1d189a93e083cc4c957cc5b81472d621ba522e99b2a4686c592f",
+      "unchanged": true
+    },
+    {
+      "file": "docs/academic-api-v1.md",
+      "sha256": "62427d4d5818ad0478b1f7ec0b2dac742b8c8c144494f97f43d1660c3df93064",
+      "unchanged": true
+    },
+    {
+      "file": "student_agent/gateway.py",
+      "sha256": "65176af6582b023d74abb0638201e41b7436604038650c01242ef0ed672dba66",
+      "unchanged": true
+    },
+    {
+      "file": "student_agent/fixtures/journey.json",
+      "sha256": "5b3d7df54e3d8f57f4295a7ae807434cb4d7f6db0fa7c7bc839b968baed98f99",
+      "unchanged": true
+    },
+    {
+      "file": "student_agent/requirements.txt",
+      "sha256": "9e258b8b4840311c45135d9e24c868aa38ee01f46171fa561b6d38c063146bfe",
+      "unchanged": true
+    }
+  ],
+  "live_llm_calls": 0,
+  "new_inference_cost": 0,
+  "live_acceptance": "PENDING_NOT_EXECUTED",
+  "p0_acceptance": "PENDING_ORCHESTRATOR",
+  "next_path": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "offline_evaluation": {
+    "full_run": {
+      "cases": 40,
+      "passed_cases": 40,
+      "critical_failures": 0,
+      "functional_failures": 0,
+      "offline_acceptance": "PASS_OFFLINE"
+    },
+    "published_delta_cases": 16,
+    "source_commit": "2318d870d54cec7bc4068a8be3f057f9c0b713c7",
+    "implementation_sha256": "bc089f92a5e4219918f028b3429dbd6ea08a814f4d8f75e8ba5121c1e932cae1",
+    "source_dirty": false,
+    "file": "offline-delta.json",
+    "intent_origin": "supplied beforehand by the harness, including target and selectors; no spontaneous NLU measurement"
+  },
+  "secret_and_personal_path_scan": {
+    "files_scanned": 63,
+    "findings": 0,
+    "scope": "tracked and nonignored untracked text files; provider/PAT/private-key patterns and personal paths"
+  }
+}
