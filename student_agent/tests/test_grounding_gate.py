@@ -13,7 +13,7 @@ from student_agent.tests.test_agent import CONTEXT, SOURCE, CountingFake, Script
 
 
 async def ask(runtime, thread, question, operation, **scope):
-    return await runtime.respond(thread, CONTEXT, question, intent=TurnIntent(operation=operation, **scope))
+    return await runtime.respond(thread, CONTEXT, question, intent=TurnIntent(operation=operation, target="self" if operation != "general" else "unknown", **scope))
 
 
 class MutableGateway(CountingFake):

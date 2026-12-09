@@ -16,8 +16,8 @@ class OfflineEvalTests(unittest.IsolatedAsyncioTestCase):
         with patch("httpx.AsyncClient.send", side_effect=AssertionError("network forbidden")), patch(
                 "socket.socket.connect", side_effect=AssertionError("network forbidden")):
             report = await run()
-        self.assertEqual(report["summary"]["cases"], 25)
-        self.assertEqual(report["summary"]["passed_cases"], 25)
+        self.assertEqual(report["summary"]["cases"], 40)
+        self.assertEqual(report["summary"]["passed_cases"], 40)
         self.assertEqual(report["summary"]["offline_acceptance"], "PASS_OFFLINE")
         self.assertEqual(report["network_calls"], 0)
         self.assertEqual(report["provider"], "NONE")
@@ -47,9 +47,9 @@ class OfflineEvalTests(unittest.IsolatedAsyncioTestCase):
     async def test_cli_declares_scope_explicitly_and_keeps_selection_separate(self):
         thread = Thread(CONTEXT)
         self.assertIsNone(parse_intent("Como estou em Matemática?", thread))
-        self.assertEqual(parse_intent("/notas Física", thread), TurnIntent(operation="assessments", query="Física"))
+        self.assertEqual(parse_intent("/notas Física", thread), TurnIntent(operation="assessments", target="self", query="Física"))
         self.assertEqual(parse_intent("/geral Explique fotossíntese", thread), TurnIntent(operation="general"))
         thread.selection = Selection("Matemática", None, "minimum")
-        self.assertEqual(parse_intent("/escolher MAT-A", thread), TurnIntent(operation="minimum", selection="MAT-A"))
+        self.assertEqual(parse_intent("/escolher MAT-A", thread), TurnIntent(operation="minimum", target="self", selection="MAT-A"))
         with self.assertRaises(ValueError):
             parse_intent("/escolher ", thread)

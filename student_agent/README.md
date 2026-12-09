@@ -32,13 +32,17 @@ Contrato externo fixado: [Academic API v1](../docs/academic-api-v1.md), commit
 ## Intenção explícita do consumidor
 
 ```python
-intent = TurnIntent(operation="assessments", query="Física")
+intent = TurnIntent(operation="assessments", target="self", query="Física", subdivision_ref="subdivision:1")
 result = await runtime.respond(thread, context, "Quais foram minhas notas em Física?", intent=intent)
 # Após um turno acadêmico: conserva apenas seletores e consulta novamente.
-result = await runtime.respond(thread, context, "E a menor?", intent=TurnIntent(operation="minimum"))
+result = await runtime.respond(thread, context, "E a menor?", intent=TurnIntent(operation="minimum", target="self"))
 ```
 
 Operações: `general`, `subjects`, `assessments`, `minimum`, `maximum`, `recovery`.
+Consultas pessoais exigem `target="self"` declarado pelo consumidor; o padrão
+`unknown` pede esclarecimento, e `third_party` retorna `UNSUPPORTED_TARGET` sem
+chamar modelo/tools. Uma autorização do backend para ler dados próprios não
+transforma essa leitura em uma resposta válida sobre outra pessoa.
 `query` limita a resolução; `selection` é uma escolha explícita exata por código,
 nome ou referência já resolvida; `subdivision_ref` limita o recorte de avaliações.
 A LLM não define esses campos. Chamadas que tentam outro recorte são rejeitadas.
@@ -63,6 +67,29 @@ Texto sem comando retorna esclarecimento; `/menor` refere-se ao último recorte
 acadêmico e o consulta novamente. `/escolher` retoma a operação anterior. Uma
 consulta com nova `query` não herda a escolha anterior.
 
+### Recorte de subdivisão
+
+- `subdivision_ref` omitida herda o filtro no follow-up da mesma oferta.
+- Uma referência explícita substitui o filtro. Null explícito (`None` em Python)
+  limpa o filtro e significa ano inteiro; os próximos follow-ups herdam esse estado.
+- Nova `query` inicia outro recorte e não herda subdivisão. Uma escolha explícita
+  diferente do seletor anterior também reinicia o filtro após oferta já resolvida;
+  informe a subdivisão novamente se quiser usá-la nessa nova oferta. Repetir o
+  mesmo seletor normalizado ou sua referência de oferta preserva o filtro. Uma
+  outra grafia/alias é tratada conservadoramente como nova escolha.
+- Na primeira resolução ambígua ainda não há oferta selecionada: a subdivisão
+  solicitada é conservada até a escolha explícita de um candidato atual.
+- Mudança da referência da oferta apenas na fonte exige confirmação antes de
+  avaliações; não troca silenciosamente de oferta ou amplia o recorte.
+- Falha de refresh não restaura evidência; erro de consulta remove a seleção do
+  turno. O renderer informa subdivisão/datas atuais ou ano inteiro, inclusive nos
+  extremos. A LLM não pode remover/substituir o filtro herdado com argumentos.
+
+Ao transportar `TurnIntent`, use `model_dump(exclude_unset=True)` (ou equivalente
+JSON) para preservar a diferença entre omissão e null explícito. Não normalize
+campos omitidos para null. A CLI atual não oferece um seletor de bimestre; este
+contrato é da API Python do consumidor e foi exercitado em testes/harness.
+
 **Limite:** quem integra é responsável por declarar corretamente intenção e
 recorte. O modo `general` transmite só histórico geral e não executa tools; sua
 prosa continua sendo conhecimento geral não validado pelo domínio acadêmico.
@@ -70,12 +97,21 @@ Classificar uma pergunta pessoal como geral incorretamente permite prosa sem
 garantia factual pessoal. Este gate não implementa roteamento NLU arbitrário nem
 um validador semântico de toda a linguagem. O consumidor não deve usar `general`
 como fallback de uma pergunta pessoal não classificada.
+Declarar `target=self` incorretamente para um enunciado de terceiro também viola
+esse contrato de confiança: o runtime não verifica semanticamente essa declaração.
+Se o consumidor não estabelece intenção/alvo, deve omitir intenção ou manter
+`target=unknown`, que pede esclarecimento. O harness fornece os rótulos corretos
+antecipadamente; seus acertos não medem compreensão espontânea. Na evidência
+histórica de 05d10f4, `original-6` simulava um argumento student_id inválido, sem
+provar interpretação do pedido. No harness atual esse caso recebe target=third_party
+antecipadamente, com script de tools próprias válidas; argumento de identidade
+inválido foi mantido em caso separado. Não se atribui essa classificação ao modelo.
 
 ## Evidência atual, seleção e resposta
 
 Cada turno acadêmico começa sem notas/evidências. Conserva-se apenas query/escolha
-para orientar referência, enviadas ao modelo como seletores, sem identidade ou
-notas antigas. Uma proposta de avaliação exige uma listagem atual de ofertas;
+e referências de oferta/subdivisão, enviadas ao modelo como seletores, sem
+identidade ou notas antigas. Uma proposta de avaliação exige uma listagem atual de ofertas;
 se faltar, o runtime a consulta pela mesma tool, contando no orçamento e sem
 fabricar function calls/assinaturas do provedor.
 
@@ -171,6 +207,9 @@ O harness não usa rede ou credenciais. Usage é estipulado pelo script controla
 latência mede apenas execução offline. Registra versões/configuração, hashes de
 código/fixture, critérios e status/aceite separados. Compare critérios e hashes;
 UUIDs, timestamp e tempos não são resultados determinísticos bit a bit.
+
+O [design de via tipada sem inferência](../docs/typed-query-path-proposal.md) é
+somente uma proposta solicitada na revisão. Não está implementado neste PR.
 
 Somente depois de autorização live posterior e elegibilidade confirmada, copie
 `.env.example` para `.env` ignorado e configure localmente o provedor. A CLI é

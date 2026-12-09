@@ -146,6 +146,8 @@ class AssessmentsArgs(Wire):
 class TurnIntent(Wire):
     """Application-supplied purpose/scope, never inferred or changed by the LLM."""
     operation: Literal["general", "subjects", "assessments", "minimum", "maximum", "recovery"]
+    # A valid own-tool proposal cannot establish the subject of the user's request.
+    target: Literal["self", "third_party", "unknown"] = "unknown"
     query: Annotated[StrictStr, Field(min_length=1, max_length=120)] | None = None
     selection: Annotated[StrictStr, Field(min_length=1, max_length=400)] | None = None
     subdivision_ref: SubdivisionRef | None = None

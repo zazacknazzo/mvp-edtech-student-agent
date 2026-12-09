@@ -6,7 +6,7 @@ import re
 from .contracts import TurnIntent
 from .tools import normalize
 
-RENDER_VERSION = "academic-render-v1"
+RENDER_VERSION = "academic-render-v2"
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Selection:
     query: str | None
     choice: str | None
     operation: str
+    subdivision_ref: str | None = None
+    resolved_ref: str | None = None
 
 
 def label(value):
@@ -48,9 +50,14 @@ def subjects_text(data, *, clarify=False):
     return "\n".join(lines)
 
 
-def assessments_text(data, operation):
+def assessments_text(data, operation, subdivision_ref=None):
     lines = [f"Oferta: {label(data['section']['code'])} — {label(data['section']['name'])}.", metadata(data)]
     assessments = data["assessments"]
+    if subdivision_ref is None:
+        lines.append("Recorte de avaliações: ano letivo inteiro.")
+    else:
+        period = next(a["subdivision"] for a in assessments if a["subdivision"]["ref"] == subdivision_ref)
+        lines.append(f"Recorte de avaliações: {label(period['name'])}, de {period['starts_on']} a {period['ends_on']}.")
     if operation in {"minimum", "maximum"}:
         extrema = data.get("score_extrema", {})
         if data["coverage"] != "complete" or extrema.get("status") != "AVAILABLE":
@@ -96,6 +103,15 @@ class TurnEvidence:
         followup = intent.query is None and intent.operation not in {"general", "subjects"}
         self.query = previous.query if followup and previous else intent.query
         self.choice = intent.selection or (previous.choice if followup and previous else None)
+        self.previous_ref = previous.resolved_ref if followup and previous else None
+        # Omission inherits; explicit null clears. A new offer selector resets.
+        # Completing a still-ambiguous first choice keeps its requested period.
+        self.period_explicit = "subdivision_ref" in intent.model_fields_set
+        new_choice = (intent.selection is not None and self.previous_ref is not None
+                      and normalize(intent.selection) not in {
+                          normalize(previous.choice or ""), normalize(self.previous_ref)})
+        self.subdivision_ref = (intent.subdivision_ref if self.period_explicit else
+                                previous.subdivision_ref if followup and previous and not new_choice else None)
         self.subjects = None
         self.selected = None
         self.assessments = None
@@ -121,16 +137,21 @@ class TurnEvidence:
             return "NOT_FOUND", "Não foi possível confirmar a oferta no recorte autorizado atual."
         if len(candidates) != 1:
             return "CLARIFICATION_REQUIRED", subjects_text({**data, "subjects": candidates}, clarify=True)
+        if (self.previous_ref is not None and candidates[0]["ref"] != self.previous_ref
+                and (self.intent.selection is None or (not self.period_explicit and self.subdivision_ref is not None))):
+            return "CLARIFICATION_REQUIRED", (subjects_text(data, clarify=True) +
+                    "\nA referência da oferta mudou. Confirme a oferta e o recorte temporal; não ampliei a consulta.")
         self.selected = candidates[0]
         return None
 
     def snapshot(self):
-        return Selection(self.query, self.choice, self.intent.operation)
+        return Selection(self.query, self.choice, self.intent.operation, self.subdivision_ref,
+                         self.selected["ref"] if self.selected else self.previous_ref)
 
     def render(self):
         if self.intent.operation == "subjects" and self.subjects is not None:
             return "SUCCESS", subjects_text(self.subjects)
         if self.assessments is not None:
             return ("SUCCESS" if self.assessments["coverage"] == "complete" else "PARTIAL",
-                    assessments_text(self.assessments, self.intent.operation))
+                    assessments_text(self.assessments, self.intent.operation, self.subdivision_ref))
         return "GROUNDING_REQUIRED", "Não houve consulta acadêmica válida neste turno; não posso afirmar notas ou regras pelo histórico."

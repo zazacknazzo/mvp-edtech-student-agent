@@ -5,6 +5,12 @@ Data do snapshot: 08/12/2026. Escopo: frente do Isaac, Student Agent.
 
 ## Ordem vigente — Gate 02
 
+A [revisão específica do PR #3](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7535210643)
+solicitou correções de subdivisão/alvo e design sem implementação da próxima via.
+Veja somente o [delta](../reports/pr3-review-delta.md) e a
+[proposta de via tipada](typed-query-path-proposal.md). O registro da entrega
+`05d10f4` e as evidências anteriores permanecem como snapshots históricos.
+
 A [issue #2](https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/2)
 substitui a sequência de execução abaixo: primeiro controles determinísticos,
 telemetria e harness offline; nenhuma nova chamada real ou crédito nesta ordem.

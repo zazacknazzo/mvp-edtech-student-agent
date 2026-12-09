@@ -23,11 +23,12 @@ def parse_intent(question, thread):
     """Explicit CLI protocol, not a keyword classifier of natural language."""
     command, _, argument = question.partition(" ")
     if command == "/escolher" and thread.selection and thread.selection.operation not in {"general", "subjects"}:
-        return TurnIntent(operation=thread.selection.operation, selection=argument.strip())
+        return TurnIntent(operation=thread.selection.operation, target="self", selection=argument.strip())
     operation = COMMANDS.get(command)
     if operation is None:
         return None
-    return TurnIntent(operation=operation, **({"query":argument.strip()} if argument.strip() and operation != "general" else {}))
+    return TurnIntent(operation=operation, target="unknown" if operation == "general" else "self",
+                      **({"query":argument.strip()} if argument.strip() and operation != "general" else {}))
 
 async def run(mode: str, provider: str = "gemini"):
     load_dotenv(Path(__file__).with_name(".env"))

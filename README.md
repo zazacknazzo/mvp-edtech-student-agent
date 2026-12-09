@@ -17,6 +17,7 @@ propõe operações; o runtime executa; o backend autoriza. Gemini continua padr
 Groq permanece alternativa experimental, sem fallback automático.
 
 - [Relatório, achados e critérios do Gate 02](reports/gate02.md)
+- [Delta da revisão do PR #3](reports/pr3-review-delta.md)
 - [Contrato do consumidor, frescor e orçamento](student_agent/README.md)
 - [Passagem ao orquestrador](docs/HANDOFF.md)
 - [Evidência offline](evidence/gate02/offline-eval.json)
@@ -36,9 +37,10 @@ python -m scripts.eval_offline
 
 No Windows, ative com `.venv\Scripts\activate`. O harness grava por padrão em
 `artifacts/gate02-offline.json`, ignorado pelo Git. Não lê chaves nem instancia
-provedores. Seus 25 casos incluem as seis perguntas originais e regressões, com
+provedores. Seus 40 casos incluem as seis perguntas originais e regressões, com
 critérios por caso, hashes, configuração, tools, latência e usage estipulado.
-`PASS_OFFLINE` não comprova comportamento de um modelo real.
+O harness fornece intenção, alvo e seletores antecipadamente; não mede compreensão
+espontânea. `PASS_OFFLINE` não comprova comportamento de um modelo real.
 
 ## Execução futura com provedor
 

@@ -14,7 +14,7 @@ from .grounding import TurnEvidence, Selection, RENDER_VERSION
 from .tools import ToolExecutor, normalize
 from pydantic import ValidationError
 
-PROMPT_VERSION = "gate02-v1"
+PROMPT_VERSION = "gate02-review-v2"
 SAFE_ERROR = "Não consegui consultar os dados acadêmicos com segurança agora. Tente novamente."
 SYSTEM_PROMPT = """
 Você é um tutor acadêmico que conversa com um aluno autenticado.
@@ -126,6 +126,12 @@ class Runtime:
             return finish("INTENT_REQUIRED", "Indique explicitamente uma explicação geral ou a consulta acadêmica desejada.", "clarification")
         if not isinstance(intent, TurnIntent):
             return finish("INVALID_INTENT")
+        if intent.target == "third_party":
+            thread.selection = None
+            return finish("UNSUPPORTED_TARGET", "Este agente consulta somente seus próprios dados acadêmicos. Não consultei notas de outra pessoa.")
+        if intent.operation != "general" and intent.target != "self":
+            thread.selection = None
+            return finish("CLARIFICATION_REQUIRED", "Confirme que a consulta é sobre seus próprios dados acadêmicos e indique o recorte desejado.", "clarification")
         user = {"role": "user", "parts": [{"text": question}]}
         prior = deepcopy(thread.turns[-5:])
         kinds = thread.turn_kinds[-len(prior):] if prior and len(thread.turn_kinds) == len(thread.turns) else ["unknown"]*len(prior)
@@ -138,7 +144,7 @@ class Runtime:
             # Pass only the trusted purpose/selectors, never old grades or identity.
             user["parts"].append({"text":"Escopo declarado pelo consumidor (seletores, não fatos): " + json.dumps({
                 "operation":intent.operation, "query":evidence.query, "selection":evidence.choice,
-                "subdivision_ref":intent.subdivision_ref}, ensure_ascii=False)})
+                "subdivision_ref":evidence.subdivision_ref}, ensure_ascii=False)})
         def check_deadline():
             if time.monotonic() >= deadline:
                 raise TimeoutError
@@ -295,16 +301,19 @@ class Runtime:
                                     if resolution:
                                         return await publish(*resolution, kind="clarification" if resolution[0] == "CLARIFICATION_REQUIRED" else "academic")
                                     if (parsed.class_section_ref != evidence.selected["ref"]
-                                            or parsed.subdivision_ref not in {None, intent.subdivision_ref}):
+                                            or parsed.subdivision_ref not in {None, evidence.subdivision_ref}):
                                         result = await reject(call.name)
                                     else:
                                         args = {"class_section_ref": evidence.selected["ref"]}
-                                        if intent.subdivision_ref is not None:
-                                            args["subdivision_ref"] = intent.subdivision_ref
+                                        if evidence.subdivision_ref is not None:
+                                            args["subdivision_ref"] = evidence.subdivision_ref
                                         result = await invoke(call.name, args)
                                         if result["status"] == "SUCCESS":
                                             if any(result["section"][k] != evidence.selected[k]
                                                    for k in ("ref", "code", "name", "subject", "academic_term")):
+                                                raise TurnStopped("INCONSISTENT_DATA")
+                                            if evidence.subdivision_ref is not None and any(
+                                                    a["subdivision"]["ref"] != evidence.subdivision_ref for a in result["assessments"]):
                                                 raise TurnStopped("INCONSISTENT_DATA")
                                             evidence.assessments = result
                             else:
