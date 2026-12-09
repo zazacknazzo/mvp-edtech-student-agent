@@ -130,5 +130,25 @@
   "new_inference_cost": 0,
   "live_acceptance": "PENDING_NOT_EXECUTED",
   "p0_acceptance": "PENDING_ORCHESTRATOR",
-  "next_path": "DESIGN_ONLY_NOT_IMPLEMENTED"
+  "next_path": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "offline_evaluation": {
+    "full_run": {
+      "cases": 40,
+      "passed_cases": 40,
+      "critical_failures": 0,
+      "functional_failures": 0,
+      "offline_acceptance": "PASS_OFFLINE"
+    },
+    "published_delta_cases": 16,
+    "source_commit": "2318d870d54cec7bc4068a8be3f057f9c0b713c7",
+    "implementation_sha256": "bc089f92a5e4219918f028b3429dbd6ea08a814f4d8f75e8ba5121c1e932cae1",
+    "source_dirty": false,
+    "file": "offline-delta.json",
+    "intent_origin": "supplied beforehand by the harness, including target and selectors; no spontaneous NLU measurement"
+  },
+  "secret_and_personal_path_scan": {
+    "files_scanned": 63,
+    "findings": 0,
+    "scope": "tracked and nonignored untracked text files; provider/PAT/private-key patterns and personal paths"
+  }
 }
