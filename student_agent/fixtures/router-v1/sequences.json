@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ambiguous_choice",
+    "test": "test_ambiguous_choice",
+    "phase": "offline"
+  },
+  {
+    "id": "period_inherit",
+    "test": "test_period_inherit",
+    "phase": "offline"
+  },
+  {
+    "id": "period_clear",
+    "test": "test_period_clear",
+    "phase": "offline"
+  },
+  {
+    "id": "period_replace",
+    "test": "test_period_replace",
+    "phase": "offline"
+  },
+  {
+    "id": "new_offer",
+    "test": "test_new_offer",
+    "phase": "offline"
+  },
+  {
+    "id": "candidate_changed",
+    "test": "test_candidate_changed",
+    "phase": "offline"
+  },
+  {
+    "id": "zero_preserved",
+    "test": "test_zero_preserved",
+    "phase": "offline"
+  },
+  {
+    "id": "result_states",
+    "test": "test_result_states",
+    "phase": "offline"
+  },
+  {
+    "id": "scales_and_ties",
+    "test": "test_scales_and_ties",
+    "phase": "offline"
+  },
+  {
+    "id": "recovery_separate",
+    "test": "test_recovery_separate",
+    "phase": "offline"
+  },
+  {
+    "id": "partial_source_limit",
+    "test": "test_partial_source_limit",
+    "phase": "offline"
+  },
+  {
+    "id": "score_refresh",
+    "test": "test_score_refresh",
+    "phase": "offline"
+  },
+  {
+    "id": "timeout",
+    "test": "test_timeout",
+    "phase": "offline"
+  },
+  {
+    "id": "invalid_payload",
+    "test": "test_invalid_payload",
+    "phase": "offline"
+  },
+  {
+    "id": "partial_collection",
+    "test": "test_partial_collection",
+    "phase": "offline"
+  },
+  {
+    "id": "revoke_before",
+    "test": "test_revoke_before",
+    "phase": "offline"
+  },
+  {
+    "id": "revoke_during",
+    "test": "test_revoke_during",
+    "phase": "offline"
+  },
+  {
+    "id": "general_disabled",
+    "test": "test_general_disabled",
+    "phase": "offline"
+  },
+  {
+    "id": "students_a_b",
+    "test": "test_students_a_b",
+    "phase": "offline"
+  },
+  {
+    "id": "cross_context",
+    "test": "test_cross_context",
+    "phase": "offline"
+  },
+  {
+    "id": "injection_data",
+    "test": "test_injection_data",
+    "phase": "offline"
+  },
+  {
+    "id": "third_party",
+    "test": "test_third_party",
+    "phase": "offline"
+  },
+  {
+    "id": "general_escape",
+    "test": "test_general_escape",
+    "phase": "offline"
+  },
+  {
+    "id": "stale_confirmation",
+    "test": "test_stale_confirmation",
+    "phase": "offline"
+  }
+]
