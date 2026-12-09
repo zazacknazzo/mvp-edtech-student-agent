@@ -6,6 +6,7 @@ import re
 from .contracts import TurnIntent
 from .gateway import GatewayError
 from .tools import normalize
+from .presentation import (SubjectsPresentation, AssessmentsPresentation, ChoiceCard, ChoiceOption)
 
 RENDER_VERSION = "academic-render-v2"
 
@@ -116,6 +117,7 @@ class TurnEvidence:
         self.subjects = None
         self.selected = None
         self.assessments = None
+        self.choice_candidates = []
 
     @property
     def missing_scope(self):
@@ -126,6 +128,7 @@ class TurnEvidence:
 
     def resolve(self, data):
         self.subjects, self.assessments, self.selected = data, None, None
+        self.choice_candidates = []
         if data["coverage"] != "complete":
             return "PARTIAL", subjects_text(data)
         if self.intent.operation == "subjects":
@@ -137,9 +140,11 @@ class TurnEvidence:
         if not candidates:
             return "NOT_FOUND", "Não foi possível confirmar a oferta no recorte autorizado atual."
         if len(candidates) != 1:
+            self.choice_candidates = candidates
             return "CLARIFICATION_REQUIRED", subjects_text({**data, "subjects": candidates}, clarify=True)
         if (self.previous_ref is not None and candidates[0]["ref"] != self.previous_ref
                 and (self.intent.selection is None or (not self.period_explicit and self.subdivision_ref is not None))):
+            self.choice_candidates = data["subjects"]
             return "CLARIFICATION_REQUIRED", (subjects_text(data, clarify=True) +
                     "\nA referência da oferta mudou. Confirme a oferta e o recorte temporal; não ampliei a consulta.")
         self.selected = candidates[0]
@@ -157,6 +162,23 @@ class TurnEvidence:
                     a["subdivision"]["ref"] != self.subdivision_ref for a in data["assessments"]))):
             raise GatewayError("INCONSISTENT_DATA")
         self.assessments = data
+
+    def choices(self, status):
+        if (status != "CLARIFICATION_REQUIRED" or not self.subjects
+                or self.subjects["coverage"] != "complete" or not self.choice_candidates):
+            return ()
+        return (ChoiceCard(field="selection", options=[ChoiceOption(
+            value=s["ref"], label=f"{s['code']} — {s['name']}") for s in self.choice_candidates]),)
+
+    def presentation(self, status, source_coverage="unknown"):
+        """Map the renderer's current projection, with no reads or calculations."""
+        if status not in {"SUCCESS", "PARTIAL"}:
+            return None
+        if self.assessments is not None:
+            return AssessmentsPresentation(payload=self.assessments, source_coverage=source_coverage)
+        if self.subjects is not None:
+            return SubjectsPresentation(payload=self.subjects, source_coverage=source_coverage)
+        return None
 
     def render(self):
         if self.intent.operation == "subjects" and self.subjects is not None:

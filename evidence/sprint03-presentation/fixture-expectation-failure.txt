@@ -1,0 +1,53 @@
+test_partial_assessments_keep_unavailable_extrema_and_no_definitive_choices (student_agent.tests.test_presentation.AcademicValueTests.test_partial_assessments_keep_unavailable_extrema_and_no_definitive_choices) ... ok
+test_zero_missing_states_scale_ties_and_recovery_in_payload (student_agent.tests.test_presentation.AcademicValueTests.test_zero_missing_states_scale_ties_and_recovery_in_payload) ... FAIL
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen) ... ok
+test_experimental_render_uses_same_gate_without_persisting_structured_facts (student_agent.tests.test_presentation.PresentationTests.test_experimental_render_uses_same_gate_without_persisting_structured_facts) ... ok
+test_final_auth_and_suppressed_deadline_never_return_payload_or_cards (student_agent.tests.test_presentation.PresentationTests.test_final_auth_and_suppressed_deadline_never_return_payload_or_cards) ... ok
+test_structured_size_budget_and_trusted_source_provenance (student_agent.tests.test_presentation.PresentationTests.test_structured_size_budget_and_trusted_source_provenance) ... ok
+test_subject_projection_and_choice_budget_are_independent_of_text (student_agent.tests.test_presentation.PresentationTests.test_subject_projection_and_choice_budget_are_independent_of_text) ... ok
+test_suppressed_external_cancellation_cannot_publish (student_agent.tests.test_presentation.PresentationTests.test_suppressed_external_cancellation_cannot_publish) ... ok
+test_untrusted_labels_refs_and_payload_never_reach_general_model (student_agent.tests.test_presentation.PresentationTests.test_untrusted_labels_refs_and_payload_never_reach_general_model) ... ok
+test_v0_content_mapping_and_nine_mocks_at_the_data_boundary (student_agent.tests.test_presentation.PresentationTests.test_v0_content_mapping_and_nine_mocks_at_the_data_boundary) ... ok
+test_all_existing_personal_operations_without_model (student_agent.tests.test_presentation.StructuredTypedTests.test_all_existing_personal_operations_without_model) ... ok
+test_ambiguity_retains_bimestre_until_explicit_choice (student_agent.tests.test_presentation.StructuredTypedTests.test_ambiguity_retains_bimestre_until_explicit_choice) ... ok
+test_deadline_and_tool_budget_prevent_facts (student_agent.tests.test_presentation.StructuredTypedTests.test_deadline_and_tool_budget_prevent_facts) ... ok
+test_failed_refresh_forgets_selection_without_old_facts (student_agent.tests.test_presentation.StructuredTypedTests.test_failed_refresh_forgets_selection_without_old_facts) ... ok
+test_followup_refreshes_grade_and_preserves_replaces_clears_period (student_agent.tests.test_presentation.StructuredTypedTests.test_followup_refreshes_grade_and_preserves_replaces_clears_period) ... ok
+test_general_conversation_receives_no_typed_facts (student_agent.tests.test_presentation.StructuredTypedTests.test_general_conversation_receives_no_typed_facts) ... ok
+test_incomparable_scales_and_ties_use_existing_projection (student_agent.tests.test_presentation.StructuredTypedTests.test_incomparable_scales_and_ties_use_existing_projection) ... ok
+test_malicious_academic_name_remains_quoted_data (student_agent.tests.test_presentation.StructuredTypedTests.test_malicious_academic_name_remains_quoted_data) ... ok
+test_metadata_changed_between_reads_is_rejected (student_agent.tests.test_presentation.StructuredTypedTests.test_metadata_changed_between_reads_is_rejected) ... ok
+test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_presentation.StructuredTypedTests.test_missing_general_or_untrusted_intent_has_no_reads) ... ok
+test_missing_scope_and_unknown_selection_never_fall_back (student_agent.tests.test_presentation.StructuredTypedTests.test_missing_scope_and_unknown_selection_never_fall_back) ... ok
+test_new_offer_does_not_inherit_old_period (student_agent.tests.test_presentation.StructuredTypedTests.test_new_offer_does_not_inherit_old_period) ... ok
+test_partial_candidates_prevent_global_extreme (student_agent.tests.test_presentation.StructuredTypedTests.test_partial_candidates_prevent_global_extreme) ... ok
+test_partial_second_read_never_reports_extreme (student_agent.tests.test_presentation.StructuredTypedTests.test_partial_second_read_never_reports_extreme) ... ok
+test_revocation_after_read_prevents_publish_and_clears_history (student_agent.tests.test_presentation.StructuredTypedTests.test_revocation_after_read_prevents_publish_and_clears_history) ... ok
+test_thread_context_isolation_precedes_reads (student_agent.tests.test_presentation.StructuredTypedTests.test_thread_context_isolation_precedes_reads) ... ok
+test_zero_states_recovery_and_missing_result_stay_distinct (student_agent.tests.test_presentation.StructuredTypedTests.test_zero_states_recovery_and_missing_result_stay_distinct) ... ok
+
+======================================================================
+FAIL: test_zero_missing_states_scale_ties_and_recovery_in_payload (student_agent.tests.test_presentation.AcademicValueTests.test_zero_missing_states_scale_ties_and_recovery_in_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_presentation.py", line 284, in test_zero_missing_states_scale_ties_and_recovery_in_payload
+    self.assertEqual(by_ref['assessment:3']['original_assessment_ref'], 'assessment:2')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'assessment:1' != 'assessment:2'
+- assessment:1
+?            ^
++ assessment:2
+?            ^
+
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.083s
+
+FAILED (failures=1)

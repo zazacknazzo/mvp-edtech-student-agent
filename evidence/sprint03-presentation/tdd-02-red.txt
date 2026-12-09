@@ -1,0 +1,37 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen) ... FAIL
+
+======================================================================
+FAIL: test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_presentation.py", line 49, in test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen
+    self.assertEqual([c.model_dump(mode='json') for c in result.choices], [{
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'field': 'selection', 'options': [
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            {'value': 'section:1', 'label': 'MAT-A — Matemática — 2A'},
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            {'value': 'section:3', 'label': 'MAT-B — Matemática — reforço'}]}])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'field': 'selection', 'options': [{'valu[115 chars]'}]}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'field': 'selection', 'options': [{'value': 'section:1', 'label': 'MAT-A — Matemática — 2A'}, {'value': 'section:3', 'label': 'MAT-B — Matemática — reforço'}]}
+
+- []
++ [{'field': 'selection',
++   'options': [{'label': 'MAT-A — Matemática — 2A', 'value': 'section:1'},
++               {'label': 'MAT-B — Matemática — reforço', 'value': 'section:3'}]}]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=1)

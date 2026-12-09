@@ -1,0 +1,1 @@
+{"cases": 40, "passed_cases": 40, "critical_failures": 0, "functional_failures": 0, "offline_acceptance": "PASS_OFFLINE"}

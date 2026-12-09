@@ -1,0 +1,9 @@
+test_ab_payload_equals_existing_projection_without_extra_read (student_agent.tests.test_presentation.PresentationTests.test_ab_payload_equals_existing_projection_without_extra_read) ... ok
+test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen (student_agent.tests.test_presentation.PresentationTests.test_choices_are_current_candidates_and_partial_offers_cannot_be_chosen) ... ok
+test_experimental_render_uses_same_gate_without_persisting_structured_facts (student_agent.tests.test_presentation.PresentationTests.test_experimental_render_uses_same_gate_without_persisting_structured_facts) ... ok
+test_structured_size_budget_and_trusted_source_provenance (student_agent.tests.test_presentation.PresentationTests.test_structured_size_budget_and_trusted_source_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK

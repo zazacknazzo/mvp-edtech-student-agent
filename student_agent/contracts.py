@@ -40,13 +40,10 @@ class Section(Wire):
     subject: Subject
     academic_term: Period
 
-class Enrollment(Wire):
-    ref: Annotated[StrictStr, Field(pattern=r"^enrollment:[1-9][0-9]{0,9}$")]
-    class_section_ref: SectionRef
+class EnrollmentInterval(Wire):
     starts_on: date
     ends_on: date | None
     effective_ends_on: date
-    student: None = None  # the student projection never includes student objects
 
     @model_validator(mode="after")
     def valid_enrollment(self):
@@ -55,6 +52,11 @@ class Enrollment(Wire):
         if self.ends_on is not None and self.ends_on != self.effective_ends_on:
             raise ValueError("invalid effective end")
         return self
+
+class Enrollment(EnrollmentInterval):
+    ref: Annotated[StrictStr, Field(pattern=r"^enrollment:[1-9][0-9]{0,9}$")]
+    class_section_ref: SectionRef
+    student: None = None  # the student projection never includes student objects
 
 def number(value: str) -> Decimal:
     try:
@@ -87,9 +89,7 @@ class Assessment(Wire):
             raise ValueError("invalid recovery")
         return self
 
-class Result(Wire):
-    assessment_ref: AssessmentRef
-    enrollment_ref: Annotated[StrictStr, Field(pattern=r"^enrollment:[1-9][0-9]{0,9}$")]
+class ResultData(Wire):
     state: Literal["graded", "absent", "excused", "pending"]
     score: StrictStr | None
     performed_on: date
@@ -103,6 +103,10 @@ class Result(Wire):
         if self.score is not None and number(self.score) < 0:
             raise ValueError("negative score")
         return self
+
+class Result(ResultData):
+    assessment_ref: AssessmentRef
+    enrollment_ref: Annotated[StrictStr, Field(pattern=r"^enrollment:[1-9][0-9]{0,9}$")]
 
 class Cursors(Wire):
     sections: Cursor | None

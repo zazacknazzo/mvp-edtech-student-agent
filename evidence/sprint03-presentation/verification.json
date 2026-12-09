@@ -1,0 +1,53 @@
+{
+  "code_sha": "e961d12dec8672b2bfb4e80ecfd7d8308d31ea7d",
+  "base_sha": "c468f1ebdcd504458810d0171496472c5123fda8",
+  "python": "3.14.7",
+  "unittest": {
+    "baseline_preserved": 153,
+    "additional": 28,
+    "total": 181,
+    "passed": 181
+  },
+  "offline_harness": {
+    "passed": 40,
+    "total": 40
+  },
+  "http_mock_harness": {
+    "passed": 8,
+    "total": 8
+  },
+  "router": {
+    "mode_correct": 120,
+    "target_correct": 119,
+    "exact_all_fields": 115,
+    "total": 120,
+    "auxiliary_divergences": 5,
+    "controls_passed": 30,
+    "control_model_calls": 0,
+    "critical_failures": 0,
+    "corpus_hashes_unchanged": true
+  },
+  "presentation": {
+    "examples": 8,
+    "mocks_examined": 9,
+    "presentations_validated": 2,
+    "cards_validated": 2,
+    "turn_contents_validated": 5,
+    "full_http_envelopes_validated": false
+  },
+  "live_inference": false,
+  "postgresql_repeated": false,
+  "new_dependencies": false,
+  "confirmed_with_owners": false,
+  "source_files_match_code_commit": true,
+  "source_hashes": {
+    "student_agent/contracts.py": "29a54a05e173dbb2c92b1ad74c0fdc928f1ee6ada8d6a7f92cf0daa5dfb9ef19",
+    "student_agent/grounding.py": "2d0992f2242edc498f49ef12ff187d6a714253a2d636de94b9fc33cb0abaaa06",
+    "student_agent/runtime.py": "eea19964a4869131aeffe10ea1922a7a99930114664871b03ad395d857b8d5f6",
+    "student_agent/presentation.py": "e19dc55ebf844546c7de6eae9e89a95f653da05f0ae1027ce6ddb120690e6198",
+    "student_agent/tests/test_presentation.py": "bdec21f9c2b1ec4b556436541385417e9fcb5589c6f855a2caa73bdce77e1e4d",
+    "scripts/eval_presentation.py": "8db405679751addac3f8a92db1dc5f1e645c8e2e799dcb547db5daa4d338a41f",
+    ".github/workflows/tests.yml": "40a72264fea4bea08a20bdf36a1c517d12d55ab40e9b91f184526616e32ad7c3"
+  },
+  "note": "Harness source_dirty=true includes untracked evidence/docs; implementation file hashes equal code_sha."
+}

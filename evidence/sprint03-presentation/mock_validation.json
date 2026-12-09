@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dev-login",
+    "validated_data": [],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "create-thread",
+    "validated_data": [],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "dashboard-subjects",
+    "validated_data": [
+      "AcademicPresentation"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "typed-assessments-a",
+    "validated_data": [
+      "AcademicPresentation",
+      "TurnContent"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "confirm-personal-intent",
+    "validated_data": [
+      "ChoiceCard",
+      "TurnContent"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "choose-current-offering",
+    "validated_data": [
+      "ChoiceCard",
+      "TurnContent"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "third-party-denied",
+    "validated_data": [
+      "TurnContent"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "revoked-session",
+    "validated_data": [],
+    "http_session_envelope": "DEFERRED_GATE04"
+  },
+  {
+    "id": "general-not-authorized",
+    "validated_data": [
+      "TurnContent"
+    ],
+    "http_session_envelope": "DEFERRED_GATE04"
+  }
+]
