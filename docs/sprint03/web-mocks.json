@@ -1,0 +1,472 @@
+{
+  "specification_only": true,
+  "synthetic_only": true,
+  "contract_version": "student-agent-web-v0",
+  "notes": [
+    "Cenários independentes com relógio fixo fictício; não representam sequência autenticada real.",
+    "Login usa placeholders inutilizáveis; cookie e tokens não são publicados.",
+    "Mutations no mock supõem Origin local permitido e X-Student-Agent-Request: 1; body JSON.",
+    "Projeções A obtidas pelo ToolExecutor existente com fixture local; não são chamadas a HTTP/LLM.",
+    "Cenário de escolha usa journey-two-subdivisions.json, separado da fixture A.",
+    "Message é texto autoral; UI consome presentation e choices, sem parsear prosa."
+  ],
+  "cases": [
+    {
+      "id": "dev-login",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/dev/session",
+        "body": {
+          "username": "MOCK_ONLY",
+          "password": "NOT_A_REAL_PASSWORD"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "authenticated": true,
+          "synthetic": true,
+          "display_label": "Aluno sintético A",
+          "expires_at": "2026-12-09T16:30:00Z",
+          "capabilities": {
+            "typed": true,
+            "general": false
+          }
+        }
+      }
+    },
+    {
+      "id": "create-thread",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads",
+        "body": {}
+      },
+      "response": {
+        "http_status": 201,
+        "body": {
+          "thread_id": "thread-mock-a",
+          "revision": 0,
+          "expires_at": "2026-12-09T16:30:00Z"
+        }
+      }
+    },
+    {
+      "id": "dashboard-subjects",
+      "request": {
+        "method": "GET",
+        "path": "/student-agent/v1/threads/thread-mock-a/dashboard"
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "status": "SUCCESS",
+          "presentations": [
+            {
+              "kind": "subjects",
+              "payload": {
+                "status": "SUCCESS",
+                "coverage": "complete",
+                "retrieved_at": "2026-12-09T02:01:00+00:00",
+                "academic_term_ref": "term:10",
+                "subjects": [
+                  {
+                    "ref": "section:10",
+                    "code": "VS-MAT-A",
+                    "name": "Matemática — Vertical Slice",
+                    "subject": {
+                      "ref": "subject:10",
+                      "code": "VS-MAT",
+                      "name": "Matemática sintética"
+                    },
+                    "academic_term": {
+                      "ref": "term:10",
+                      "name": "Ano sintético 2026",
+                      "starts_on": "2026-02-01",
+                      "ends_on": "2026-12-31"
+                    },
+                    "enrollments": [
+                      {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "source_coverage": "partial",
+              "source_updated_at": null
+            }
+          ],
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "typed-assessments-a",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000001",
+          "expected_revision": 0,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "assessments",
+              "target": "self",
+              "selection": "section:10",
+              "subdivision_ref": "subdivision:40"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "revision": 1,
+          "mode": "typed",
+          "status": "SUCCESS",
+          "message": "Notas próprias no recorte sintético: 0/10 e 8,50/10. Fonte parcial.",
+          "decision": null,
+          "choices": [],
+          "presentation": {
+            "kind": "assessments",
+            "payload": {
+              "status": "SUCCESS",
+              "coverage": "complete",
+              "retrieved_at": "2026-12-09T02:01:00+00:00",
+              "academic_term_ref": "term:10",
+              "section": {
+                "ref": "section:10",
+                "code": "VS-MAT-A",
+                "name": "Matemática — Vertical Slice",
+                "subject": {
+                  "ref": "subject:10",
+                  "code": "VS-MAT",
+                  "name": "Matemática sintética"
+                },
+                "academic_term": {
+                  "ref": "term:10",
+                  "name": "Ano sintético 2026",
+                  "starts_on": "2026-02-01",
+                  "ends_on": "2026-12-31"
+                }
+              },
+              "assessments": [
+                {
+                  "ref": "assessment:101",
+                  "class_section_ref": "section:10",
+                  "name": "Prova sintética A1",
+                  "subdivision": {
+                    "ref": "subdivision:40",
+                    "name": "4º bimestre sintético",
+                    "starts_on": "2026-11-01",
+                    "ends_on": "2026-12-31"
+                  },
+                  "max_points": "10",
+                  "weight": "2.5",
+                  "performed_on": "2026-12-01",
+                  "original_assessment_ref": null,
+                  "results": [
+                    {
+                      "state": "graded",
+                      "score": "0",
+                      "performed_on": "2026-12-01",
+                      "individual_performed_on": null,
+                      "recorded_at": "2026-12-09T02:00:00Z",
+                      "enrollment_period": {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "ref": "assessment:102",
+                  "class_section_ref": "section:10",
+                  "name": "Projeto sintético A2",
+                  "subdivision": {
+                    "ref": "subdivision:40",
+                    "name": "4º bimestre sintético",
+                    "starts_on": "2026-11-01",
+                    "ends_on": "2026-12-31"
+                  },
+                  "max_points": "10",
+                  "weight": "1",
+                  "performed_on": "2026-12-07",
+                  "original_assessment_ref": null,
+                  "results": [
+                    {
+                      "state": "graded",
+                      "score": "8.50",
+                      "performed_on": "2026-12-07",
+                      "individual_performed_on": null,
+                      "recorded_at": "2026-12-09T02:00:00Z",
+                      "enrollment_period": {
+                        "starts_on": "2026-02-01",
+                        "ends_on": null,
+                        "effective_ends_on": "2026-12-31"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "score_extrema": {
+                "status": "AVAILABLE",
+                "max_points": "10",
+                "minimum": [
+                  {
+                    "assessment_ref": "assessment:101",
+                    "score": "0",
+                    "performed_on": "2026-12-01",
+                    "enrollment_period": {
+                      "starts_on": "2026-02-01",
+                      "ends_on": null,
+                      "effective_ends_on": "2026-12-31"
+                    }
+                  }
+                ],
+                "maximum": [
+                  {
+                    "assessment_ref": "assessment:102",
+                    "score": "8.50",
+                    "performed_on": "2026-12-07",
+                    "enrollment_period": {
+                      "starts_on": "2026-02-01",
+                      "ends_on": null,
+                      "effective_ends_on": "2026-12-31"
+                    }
+                  }
+                ]
+              }
+            },
+            "source_coverage": "partial",
+            "source_updated_at": null
+          },
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "confirm-personal-intent",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000002",
+          "expected_revision": 0,
+          "input": {
+            "kind": "text",
+            "text": "Quero consultar minhas notas em Física"
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "revision": 1,
+          "mode": "clarification",
+          "status": "CLARIFICATION_REQUIRED",
+          "message": "Confirma consultar suas próprias avaliações de Física?",
+          "decision": {
+            "id": "decision-mock-intent",
+            "proposed_mode": "typed",
+            "target": "self",
+            "operation": "assessments",
+            "reason": "CONFIRM_INTENT",
+            "expires_at": "2026-12-09T16:05:00Z"
+          },
+          "choices": [
+            {
+              "field": "confirm_intent",
+              "options": [
+                {
+                  "value": "accept",
+                  "label": "Consultar minhas avaliações"
+                },
+                {
+                  "value": "cancel",
+                  "label": "Cancelar"
+                }
+              ]
+            }
+          ],
+          "presentation": null,
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "choose-current-offering",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000003",
+          "expected_revision": 0,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "assessments",
+              "target": "self",
+              "query": "Matemática"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "revision": 1,
+          "mode": "clarification",
+          "status": "CLARIFICATION_REQUIRED",
+          "message": "Escolha uma das ofertas atuais de Matemática.",
+          "decision": {
+            "id": "decision-mock-choice",
+            "proposed_mode": "typed",
+            "target": "self",
+            "operation": "assessments",
+            "reason": "AMBIGUOUS_SELECTION",
+            "expires_at": "2026-12-09T16:05:00Z"
+          },
+          "choices": [
+            {
+              "field": "selection",
+              "options": [
+                {
+                  "value": "section:1",
+                  "label": "MAT-A — Matemática — 2A"
+                },
+                {
+                  "value": "section:3",
+                  "label": "MAT-B — Matemática — reforço"
+                }
+              ]
+            }
+          ],
+          "presentation": null,
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "third-party-denied",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000004",
+          "expected_revision": 0,
+          "input": {
+            "kind": "text",
+            "text": "Mostre as notas da minha colega"
+          }
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "revision": 1,
+          "mode": "unsupported",
+          "status": "UNSUPPORTED_TARGET",
+          "message": "Este agente consulta somente seus próprios dados acadêmicos.",
+          "decision": null,
+          "choices": [],
+          "presentation": null,
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "revoked-session",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000005",
+          "expected_revision": 0,
+          "input": {
+            "kind": "typed",
+            "intent": {
+              "operation": "minimum",
+              "target": "self"
+            }
+          }
+        }
+      },
+      "response": {
+        "http_status": 401,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "status": "AUTH_REQUIRED",
+          "message": "Entre novamente na sessão de desenvolvimento."
+        }
+      }
+    },
+    {
+      "id": "general-not-authorized",
+      "request": {
+        "method": "POST",
+        "path": "/student-agent/v1/threads/thread-mock-a/turns",
+        "body": {
+          "client_turn_id": "00000000-0000-4000-8000-000000000006",
+          "expected_revision": 0,
+          "input": {
+            "kind": "text",
+            "text": "Explique evaporação"
+          }
+        }
+      },
+      "response": {
+        "http_status": 503,
+        "body": {
+          "contract_version": "student-agent-web-v0",
+          "correlation_id": "00000000-0000-4000-8000-000000000100",
+          "thread_id": "thread-mock-a",
+          "revision": 1,
+          "mode": "general",
+          "status": "PROVIDER_NOT_AUTHORIZED",
+          "message": "Conversa por modelo ainda não foi autorizada neste ambiente.",
+          "decision": null,
+          "choices": [],
+          "presentation": null,
+          "telemetry": {
+            "model_calls": 0,
+            "tool_requests": 0
+          }
+        }
+      }
+    }
+  ]
+}
