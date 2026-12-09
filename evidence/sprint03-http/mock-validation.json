@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dev-login",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "create-thread",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "dashboard-subjects",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "typed-assessments-a",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "confirm-personal-intent",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "choose-current-offering",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "third-party-denied",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "revoked-session",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  },
+  {
+    "id": "general-not-authorized",
+    "validation": "FULL_ENVELOPE_DATA_ONLY",
+    "effects": "not asserted from static mock"
+  }
+]

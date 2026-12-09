@@ -1,0 +1,7 @@
+test_guarded_launcher_rejects_non_loopback_and_requires_development (student_agent.tests.test_web_process.ProcessSocketTests.test_guarded_launcher_rejects_non_loopback_and_requires_development) ... ok
+test_separate_process_socket_teardown_and_no_sensitive_logging (student_agent.tests.test_web_process.ProcessSocketTests.test_separate_process_socket_teardown_and_no_sensitive_logging) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.223s
+
+OK

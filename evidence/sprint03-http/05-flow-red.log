@@ -1,0 +1,28 @@
+test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo (student_agent.tests.test_web_http.SocketTests.test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo) ... Executing <Task pending name='Task-2' coro=<SocketTests.test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo() running at <checkout>/student_agent/tests/test_web_http.py:136> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.113 seconds
+FAIL
+test_login_cookie_thread_typed_data_and_logout (student_agent.tests.test_web_http.SocketTests.test_login_cookie_thread_typed_data_and_logout) ... ok
+test_omission_inherits_null_clears_and_dashboard_does_not_change_thread (student_agent.tests.test_web_http.SocketTests.test_omission_inherits_null_clears_and_dashboard_does_not_change_thread) ... ok
+test_text_personal_confirmation_runtime_choice_and_cancellation (student_agent.tests.test_web_http.SocketTests.test_text_personal_confirmation_runtime_choice_and_cancellation) ... ok
+
+======================================================================
+FAIL: test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo (student_agent.tests.test_web_http.SocketTests.test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python>/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<checkout>/student_agent/tests/test_web_http.py", line 171, in test_a_b_thread_isolation_statuses_validation_csrf_and_no_echo
+    self.assertEqual(b_data['presentation']['payload']['assessments'][0]['results'][0]['score'], '6')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9.50' != '6'
+- 9.50
++ 6
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.987s
+
+FAILED (failures=1)

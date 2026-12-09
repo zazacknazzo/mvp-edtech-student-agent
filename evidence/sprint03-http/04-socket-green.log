@@ -1,0 +1,7 @@
+test_login_cookie_thread_typed_data_and_logout (student_agent.tests.test_web_http.SocketTests.test_login_cookie_thread_typed_data_and_logout) ... Executing <Task pending name='Task-2' coro=<SocketTests.test_login_cookie_thread_typed_data_and_logout() running at <checkout>/student_agent/tests/test_web_http.py:65> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python>/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at <python>/lib/python3.14/asyncio/base_events.py:181] created at <python>/lib/python3.14/asyncio/runners.py:110> took 0.116 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.350s
+
+OK

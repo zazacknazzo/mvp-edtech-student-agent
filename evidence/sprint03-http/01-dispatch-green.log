@@ -1,0 +1,10 @@
+test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision (student_agent.tests.test_routing_flow.ConfirmationTests.test_cancel_expiry_changed_selection_and_new_turn_invalidate_decision) ... ok
+test_pending_confirmation_cannot_move_to_a_new_context (student_agent.tests.test_routing_flow.ConfirmationTests.test_pending_confirmation_cannot_move_to_a_new_context) ... ok
+test_presentation_opt_in_survives_controls_commands_and_confirmation (student_agent.tests.test_routing_flow.ConfirmationTests.test_presentation_opt_in_survives_controls_commands_and_confirmation) ... ok
+test_proposal_has_no_reads_until_explicit_acceptance (student_agent.tests.test_routing_flow.ConfirmationTests.test_proposal_has_no_reads_until_explicit_acceptance) ... ok
+test_structured_control_is_immediate_and_invalid_dto_is_safe (student_agent.tests.test_routing_flow.ConfirmationTests.test_structured_control_is_immediate_and_invalid_dto_is_safe) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+OK
