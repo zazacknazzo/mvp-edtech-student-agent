@@ -25,3 +25,4 @@ jobs:
       - run: python -m scripts.eval_offline
       - run: python -m scripts.eval_typed_offline
       - run: python -m scripts.eval_router
+      - run: python -m scripts.eval_presentation

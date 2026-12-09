@@ -12,6 +12,7 @@ from .contracts import AccessContext, TurnIntent, SubjectsArgs, AssessmentsArgs
 from .gateway import GatewayError
 from .grounding import TurnEvidence, Selection, RENDER_VERSION
 from .tools import ToolExecutor, normalize
+from .presentation import AcademicPresentation, ChoiceCard, SourceCoverage
 from pydantic import ValidationError
 
 PROMPT_VERSION = "gate02-review-v2"
@@ -89,10 +90,19 @@ class TurnResult:
     text: str
     events: tuple[dict, ...]
     kind: str = "error"
+    presentation: AcademicPresentation | None = None
+    choices: tuple[ChoiceCard, ...] = ()
 
 class Runtime:
     def __init__(self, model: Model, executor: ToolExecutor, *, max_rounds=4,
-                 max_calls=4, turn_timeout=45.0, history_bytes=48_000, max_total_tokens=8_000):
+                 max_calls=4, turn_timeout=45.0, history_bytes=48_000, max_total_tokens=8_000,
+                 presentation_bytes=64_000, source_coverage: SourceCoverage = "unknown"):
+        if type(presentation_bytes) is not int or presentation_bytes <= 0:
+            raise ValueError("invalid presentation budget")
+        if source_coverage not in {"partial", "unknown"}:
+            raise ValueError("invalid source coverage")
+        self.presentation_bytes = presentation_bytes
+        self.source_coverage = source_coverage
         self.model = model
         self.executor = executor
         self.max_rounds = max_rounds
@@ -105,19 +115,19 @@ class Runtime:
         if max_total_tokens is not None and (type(max_total_tokens) is not int or max_total_tokens <= 0):
             raise ValueError("invalid token budget")
 
-    async def respond(self, thread: Thread, context: AccessContext, question: str, *, intent: TurnIntent | None = None) -> TurnResult:
+    async def respond(self, thread: Thread, context: AccessContext, question: str, *, intent: TurnIntent | None = None, include_presentation: bool = False) -> TurnResult:
         start = time.monotonic()
         deadline = start + self.turn_timeout
         correlation = uuid4().hex
         events = [{"event": "start", "correlation": correlation, "prompt": PROMPT_VERSION}]
         usages, requests, model_calls = [], 0, 0
-        def finish(status: str, text: str = SAFE_ERROR, kind="error"):
+        def finish(status: str, text: str = SAFE_ERROR, kind="error", presentation=None, choices=()):
             events.append({"event": "finish", "status": status,
                            "duration_ms": round((time.monotonic()-start)*1000),
                            "model_calls": model_calls, "tool_requests": requests,
                            "token_usage": _usage_summary(usages), "estimated_cost": "UNKNOWN",
                            "termination_reason": status, "render_version": RENDER_VERSION if kind != "general" else None})
-            return TurnResult(status, text, tuple(events), kind)
+            return TurnResult(status, text, tuple(events), kind, presentation, choices)
         if thread.owner != context:
             return finish("ACCESS_DENIED")
         if not isinstance(question, str) or not question.strip() or len(question) > 3000:
@@ -153,8 +163,13 @@ class Runtime:
             thread.turn_kinds.clear()
             thread.selection = None
         async def publish(status, text, kind="academic"):
+            presentation, choices = None, ()
+            if include_presentation and kind != "general":
+                presentation, choices, text = self._present(evidence, status, text)
             await self.executor.gateway.verify(context)
             check_deadline()
+            if include_presentation and asyncio.current_task().cancelling():
+                raise asyncio.CancelledError
             # Academic turns are application renderings, never replayed as provider
             # history. Opaque provider parts remain untouched within the current loop.
             saved = current if kind == "general" else [user, {"role": "model", "parts": [{"text": text}]}]
@@ -164,11 +179,12 @@ class Runtime:
             if _size(saved) > self.history_bytes:
                 return finish("HISTORY_BUDGET")
             check_deadline()
-            thread.turns = prior + [deepcopy(saved)]
-            thread.turn_kinds = kinds + [kind]
+            if not (include_presentation and kind != "general"):
+                thread.turns = prior + [deepcopy(saved)]
+                thread.turn_kinds = kinds + [kind]
             if kind != "general":
                 thread.selection = evidence.snapshot()
-            return finish(status, text, kind)
+            return finish(status, text, kind, presentation, choices)
         async def invoke(name, args, *, origin="model"):
             nonlocal requests
             if requests >= self.max_calls:
@@ -340,8 +356,21 @@ class Runtime:
             # Never print SDK errors or payloads, which may contain private data.
             return finish("UNAVAILABLE")
 
+    def _present(self, evidence, status, text):
+        """Materialize both views before the caller's final authorization gate."""
+        presentation = evidence.presentation(status, self.source_coverage)
+        choices = evidence.choices(status)
+        data = {"presentation": presentation.model_dump(mode="json") if presentation else None,
+                "choices": [c.model_dump(mode="json") for c in choices]}
+        if _size(data) > self.presentation_bytes:
+            raise TurnStopped("PRESENTATION_BUDGET")
+        if presentation is not None and self.source_coverage == "partial":
+            text += "\nFonte parcial: o recorte pode omitir fatos da fonte original."
+        return presentation, choices, text
+
     async def query_typed(self, thread: Thread, context: AccessContext, *,
-                          intent: TurnIntent | None = None) -> TurnResult:
+                          intent: TurnIntent | None = None,
+                          include_presentation: bool = False) -> TurnResult:
         """Execute confirmed personal selectors without inference or fact history.
 
         The application supplies the intent; this is not natural-language parsing.
@@ -352,13 +381,13 @@ class Runtime:
         events = [{"event": "start", "correlation": uuid4().hex, "path": "typed-v1"}]
         requests = 0
 
-        def finish(status, text=SAFE_ERROR, kind="error"):
+        def finish(status, text=SAFE_ERROR, kind="error", presentation=None, choices=()):
             events.append({"event": "finish", "status": status, "path": "typed-v1",
                 "duration_ms": round((time.monotonic()-start)*1000),
                 "model_calls": 0, "tool_requests": requests, "token_usage": _usage_summary([]),
                 "inference_cost": 0, "estimated_cost": "UNKNOWN",
                 "termination_reason": status, "render_version": RENDER_VERSION})
-            return TurnResult(status, text, tuple(events), kind)
+            return TurnResult(status, text, tuple(events), kind, presentation, choices)
 
         if thread.owner != context:
             return finish("ACCESS_DENIED")
@@ -410,15 +439,22 @@ class Runtime:
                         evidence.accept_assessments(await invoke("get_my_assessments", args))
                     status, text = evidence.render()
                     kind = "academic"
+                presentation, choices = None, ()
+                if include_presentation:
+                    presentation, choices, text = self._present(evidence, status, text)
                 # Facts are published only after the same final context check as
                 # the experimental loop; independent HTTP reads are not atomic.
                 await self.executor.gateway.verify(context)
                 if time.monotonic() >= deadline:
                     raise TimeoutError
+                if include_presentation and asyncio.current_task().cancelling():
+                    raise asyncio.CancelledError
                 if _size(text) > self.history_bytes:
                     return finish("HISTORY_BUDGET")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
                 thread.selection = evidence.snapshot()
-                return finish(status, text, kind)
+                return finish(status, text, kind, presentation, choices)
         except (GatewayError, TurnStopped) as error:
             if error.status in {"AUTH_REQUIRED", "ACCESS_DENIED"}:
                 thread.turns.clear()
