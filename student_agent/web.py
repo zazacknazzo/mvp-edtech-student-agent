@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException
 from .web_auth import AuthFailure
 from .web_contracts import (DashboardQuery, DevLogin, Empty, ErrorEnvelope, HTTP_STATUS,
                             TurnRequest)
-from .web_service import Limits, REQUEST_DEADLINE, WebFailure, WebService
+from .web_service import Limits, REQUEST_DEADLINE, WebFailure, WebService, check_deadline
 
 BASE = '/student-agent/v1'
 COOKIE = 'student_agent_session'
@@ -89,11 +89,19 @@ class LocalBoundary:
                 delivered = True
                 return {'type':'http.request', 'body':bytes(body), 'more_body':False}
             return await receive()
-        started = False
+        started = replaced = False
         async def no_store(message):
-            nonlocal started
+            nonlocal started, replaced
+            if replaced:
+                return
             if message['type'] == 'http.response.start':
                 started = True
+                if monotonic() >= end:
+                    replaced = True
+                    cleanup = scope.get('student_agent_late_login')
+                    if cleanup:
+                        cleanup()
+                    return await failure('TIMEOUT')(scope, receive, send)
                 message['headers'] = [(k,v) for k,v in message['headers'] if k.lower() != b'cache-control'] + [(b'cache-control', b'no-store')]
             await send(message)
         context_token = REQUEST_DEADLINE.set(end)
@@ -145,6 +153,7 @@ def create_app(*, auth=None, origin='http://127.0.0.1:8765', development=False,
         encoded = validated.model_dump_json().encode()
         if len(encoded) > limits.envelope_bytes:
             raise WebFailure('UPSTREAM_FAILURE')
+        check_deadline()
         return Response(encoded, status_code=status, media_type='application/json', headers={'Cache-Control':'no-store'})
 
     def no_query(request):
@@ -182,9 +191,16 @@ def create_app(*, auth=None, origin='http://127.0.0.1:8765', development=False,
         no_query(request)
         old = service.sessions.get(request.cookies.get(COOKIE))
         if old:
-            await service.logout(old)
-        cookie, view = await service.bounded(service.login(body))
-        response = wire(view)
+            await service.bounded(service.logout(old))
+        cookie, view = await service.bounded(service.login(body), on_late=service.discard_login)
+        def late_login():
+            service.discard_login((cookie, view))
+        request.scope['student_agent_late_login'] = late_login
+        try:
+            response = wire(view)
+        except BaseException:
+            late_login()
+            raise
         response.set_cookie(COOKIE, cookie, max_age=int(limits.session_ttl), path=BASE,
             httponly=True, samesite='strict', secure=False)
         return response
@@ -198,7 +214,8 @@ def create_app(*, auth=None, origin='http://127.0.0.1:8765', development=False,
     async def logout(request: Request):
         no_query(request)
         # Do not wait for upstream verification to revoke the local generation.
-        await service.logout(service.session(request.cookies.get(COOKIE)))
+        await service.bounded(service.logout(service.session(request.cookies.get(COOKIE))))
+        check_deadline()
         response = Response(status_code=204, headers={'Cache-Control':'no-store'})
         response.delete_cookie(COOKIE, path=BASE, httponly=True, samesite='strict')
         return response

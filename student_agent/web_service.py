@@ -17,7 +17,7 @@ from uuid import uuid4
 from .contracts import TurnIntent
 from .dispatch import DisabledModel, OfflineConversation
 from .gateway import GatewayError
-from .grounding import Selection
+from .grounding import Selection, TurnEvidence
 from .presentation import ChoiceCard, ChoiceOption, turn_content
 from .runtime import Runtime, Thread, TurnResult
 from .tools import ToolExecutor
@@ -27,6 +27,43 @@ from .web_contracts import (ConfirmInput, DashboardView, DecisionView, SessionVi
 
 
 REQUEST_DEADLINE = ContextVar('student_agent_request_deadline', default=None)
+
+
+def check_deadline():
+    deadline = REQUEST_DEADLINE.get()
+    if deadline is not None and monotonic() >= deadline:
+        raise WebFailure('TIMEOUT')
+
+
+def confirmation_label(intent, previous):
+    """Display existing selectors only; TurnEvidence owns omission/null semantics.
+
+    This is a label for direct text rendering, never a protocol for UI parsing.
+    No lookup, cached academic name or invented reference is used here.
+    """
+    operations = {'subjects':'Disciplinas', 'assessments':'Avaliações e notas',
+        'minimum':'Menor pontuação', 'maximum':'Maior pontuação', 'recovery':'Recuperações'}
+    if intent.operation == 'subjects':
+        return 'Disciplinas próprias; ofertas do ano letivo configurado; período: não se aplica'
+    effective = TurnEvidence(intent, previous)
+    selector = effective.choice or effective.previous_ref
+    scope = []
+    if effective.query:
+        scope.append('consulta: ' + effective.query)
+    if selector:
+        scope.append('oferta: ' + selector)
+    if not scope:
+        scope.append('oferta indeterminada; será necessário escolher')
+    if effective.period_explicit:
+        period = (effective.subdivision_ref + ' (explícito)' if effective.subdivision_ref
+            else 'ano letivo inteiro (limpo explicitamente)')
+    elif effective.subdivision_ref:
+        period = effective.subdivision_ref + ' (herdado)'
+    elif previous and (effective.query != previous.query or effective.choice != previous.choice):
+        period = 'ano letivo inteiro (limpo ao alterar consulta/oferta)'
+    else:
+        period = 'ano letivo inteiro (sem filtro de subdivisão herdado)'
+    return operations[intent.operation] + '; dados próprios; ' + '; '.join(scope) + '; período: ' + period
 
 
 class WebFailure(Exception):
@@ -182,7 +219,7 @@ class WebService:
             raise WebFailure(error.status) from None
         self.alive(session)
 
-    async def bounded(self, coroutine, *, timeout=None, thread=None):
+    async def bounded(self, coroutine, *, timeout=None, thread=None, on_late=None):
         # asyncio.wait does not wait indefinitely for suppressed cancellation.
         task = self.track(asyncio.create_task(coroutine))
         if thread:
@@ -196,10 +233,22 @@ class WebService:
             done, _ = await asyncio.wait({task}, timeout=budget)
             if not done:
                 task.cancel()
+                if on_late:
+                    task.add_done_callback(lambda t: on_late(t.result())
+                        if not t.cancelled() and t.exception() is None else None)
                 raise WebFailure('TIMEOUT')
+            try:
+                check_deadline()
+            except WebFailure:
+                if on_late and not task.cancelled() and task.exception() is None:
+                    on_late(task.result())
+                raise
             return task.result()
         except asyncio.CancelledError:
             task.cancel()
+            if on_late:
+                task.add_done_callback(lambda t: on_late(t.result())
+                    if not t.cancelled() and t.exception() is None else None)
             raise
 
     async def login(self, body):
@@ -215,10 +264,22 @@ class WebService:
                 raise WebFailure('TIMEOUT')
             session = Session(authenticated, self.clock() + self.limits.session_ttl)
             cookie = secrets.token_urlsafe(32)
+            view = self.session_view(session)
+            try:
+                check_deadline()
+            except WebFailure:
+                self.track(asyncio.create_task(self.auth.logout(authenticated)))
+                raise
             self.sessions[cookie] = session
-            return cookie, self.session_view(session)
+            return cookie, view
         finally:
             self.creating -= 1
+
+    def discard_login(self, value):
+        session = self.sessions.get(value[0])
+        if session:
+            self.retire(session)
+            self.track(asyncio.create_task(self.auth.logout(session.auth)))
 
     def session_view(self, session):
         self.alive(session)
@@ -226,6 +287,7 @@ class WebService:
 
     def create_thread(self, session):
         self.alive(session)
+        check_deadline()
         if len(session.threads) >= self.limits.threads:
             raise WebFailure('THREAD_LIMIT')
         tid = secrets.token_urlsafe(24)
@@ -328,7 +390,7 @@ class WebService:
             if routed.decision_id and intent:
                 kind = 'personal'
                 choices = (ChoiceCard(field='confirm_intent', options=[
-                    ChoiceOption(value='accept', label='Consultar meus dados'),
+                    ChoiceOption(value='accept', label=confirmation_label(intent, candidate.selection)),
                     ChoiceOption(value='cancel', label='Cancelar')]),)
             elif choices and candidate.selection:
                 effective = candidate.selection
@@ -371,6 +433,7 @@ class WebService:
                 candidate, pending = Thread(session.auth.context), None
                 response = TurnResponse(**content.model_dump(), correlation_id=uuid4(), thread_id=thread.id,
                     revision=thread.revision+1, decision=None)
+            check_deadline()
             thread.revision += 1
             thread.state = candidate
             thread.decision = pending
@@ -417,6 +480,7 @@ class WebService:
         finally:
             thread.busy = False
         self.alive(session, thread)
+        check_deadline()
         return result
 
     async def logout(self, session):

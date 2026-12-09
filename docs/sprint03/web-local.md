@@ -1,7 +1,9 @@
 # Consumo local sintético — Kaique / Gate 04
 
 Adaptador para revisão; não é autenticação de produção ou prova de backend real.
-UI e Gate 05 continuam fora deste PR. Contrato: [web-contract.md](web-contract.md).
+Snapshot Gate 04 preservado abaixo. Para Gate 05-A, origin externo e proxy, usar
+[integration-local.md](integration-local.md). UI real e Gate 05-B permanecem condicionados.
+Contrato: [web-contract.md](web-contract.md).
 
 ## Startup
 

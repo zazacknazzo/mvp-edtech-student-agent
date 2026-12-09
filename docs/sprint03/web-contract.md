@@ -304,3 +304,19 @@ podem alterar seletores publicados após timeout/logout. Isso não garante
 atomicidade distribuída, nem remove dados já entregues antes de uma revogação.
 Logout invalida localmente primeiro; sucesso/falha remota têm códigos de log
 separados, sem token/identidade/payload. Falha remota não desfaz logout local.
+
+## Precisão Gate 05-A, sem mudança de DTO
+
+Os campos, schemas e contract_version v0 permanecem iguais. O label do accept
+em `choices[field=confirm_intent].options` mostra operação e recorte efetivo
+produzidos pelo servidor, sem consulta acadêmica prévia. Renderizar esse label
+inteiro como texto; nunca extrair parâmetros dele ou de message. O servidor
+reutiliza TurnEvidence para herança/limpeza/indeterminação, mantendo confirmação
+de uso único sem permitir atualização de recorte no aceite.
+
+O prazo absoluto é revalidado na publicação e antes da entrega HTTP, incluindo
+serialização, login e logout. Timeout tardio não entrega cookie/cards/dados;
+reconciliar revision antes de nova ação explícita. [Handoff, comandos e limites
+de 05-A versus 05-B](integration-local.md). Nenhuma integração de frontend/backend
+real é declarada por esse ajuste. Extensão futura de DTO requer alinhamento com
+Kaique e revisão de versão antes da implementação.
