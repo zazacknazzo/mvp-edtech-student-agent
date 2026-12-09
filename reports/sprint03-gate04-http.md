@@ -14,8 +14,10 @@ PR no merge `f87cd981bc62b100e8a04ccbc0a1964f1dde46d0`.
 Branch nova `feat/sprint03-local-http` saiu desse merge.
 
 Candidata executável inicial `b1e15b204e3b375a8e90467086e5ab7b35805f7c`;
-candidata final testada `3ec60e21ba702b7a9b89ecae80b1bfa4663d59ee` preserva
+a revisão `3ec60e21ba702b7a9b89ecae80b1bfa4663d59ee` preserva
 source_coverage unknown em fixtures sem proveniência parcial declarada.
+Candidata final testada `afa6c05581c17096906bf9bc72bdf540965b238a` também
+aplica a admissão exclusiva ao dashboard, sem alterar sua revisão/seleção.
 A entrega posterior acrescenta apenas este relatório e evidências; hashes do
 código executado estão em [verification.json](../evidence/sprint03-http/verification.json).
 Router registra source_dirty=true por evidências novas não rastreadas durante a
@@ -120,9 +122,11 @@ e progresso de outra thread; barreiras de logout bloqueiam notas/cards/dashboard
 inclusive com cancelamento suprimido. Logs de processo não contêm senha, bearer,
 cookie ou dados acadêmicos verificados. Sem sleeps como oráculo de corrida.
 
-CI da candidata final `3ec60e2`: [run 48366220012](https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48366220012),
+CI da candidata anterior `3ec60e2`: [run 48366220012](https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48366220012),
 **Python 3.12/3.14 concluídos com sucesso**, incluindo todos os comandos acima.
-O head de publicação de documentação/evidências tem seu próprio CI no PR.
+Candidata final `afa6c05`: [CI 48367120777](https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48367120777)
+**concluído com sucesso em Python 3.12/3.14**. O head publicado acrescenta
+somente evidências/documentação e tem seus próprios checks no PR #11.
 
 ## Falhas preservadas e correções
 
@@ -136,6 +140,9 @@ O head de publicação de documentação/evidências tem seu próprio CI no PR.
 - Deadline inicial não abrangia login antes da admissão; o teste com prazo
   reduzido falhou. Deadline agora acompanha toda a requisição por contexto,
   incluindo login/body/verificação/candidato. Logs 08 red/green preservados.
+- TDD final de dashboard concorrente reproduziu SUCCESS indevido durante turno
+  em voo. Dashboard agora usa a mesma admissão, retorna THREAD_BUSY sem leitura
+  adicional e não consome revisão. Logs 10 red/green.
 - Revisão local ajustou cobertura unknown por default e budget do envelope antes
   do commit de estado; testes finais incluem essas propriedades.
 - Logs de fases anteriores têm contagens menores e são históricos; logs final-*

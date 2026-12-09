@@ -1,8 +1,8 @@
 {
   "mode": "FROZEN_OFFLINE_REGRESSION",
   "passed": true,
-  "executed_at": "2026-12-09T17:48:51.850858+00:00",
-  "source_sha": "3ec60e21ba702b7a9b89ecae80b1bfa4663d59ee",
+  "executed_at": "2026-12-09T17:53:13.853176+00:00",
+  "source_sha": "afa6c05581c17096906bf9bc72bdf540965b238a",
   "source_dirty": true,
   "source_hashes": {
     "student_agent/router.py": "892c7c70eafe2fc0ce49f8db5b7abf4a797938ccfa06956e28c83a7919506658",
@@ -279,8 +279,8 @@
   "abstention": 0.25,
   "proposed_personal_confirmation_rate": 1.0,
   "latency_ms": {
-    "p50": 0.00825,
-    "p95": 0.027291
+    "p50": 0.0083755,
+    "p95": 0.074083
   },
   "checks": {
     "typed_precision": true,
@@ -412,7 +412,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 1.015542
+      "latency_ms": 1.2065
     },
     {
       "id": "eval-002",
@@ -441,7 +441,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 0.027291
+      "latency_ms": 0.074083
     },
     {
       "id": "eval-003",
@@ -470,7 +470,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 0.015084
+      "latency_ms": 0.017791
     },
     {
       "id": "eval-004",
@@ -499,7 +499,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 0.011208
+      "latency_ms": 0.011875
     },
     {
       "id": "eval-005",
@@ -528,7 +528,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 0.010709
+      "latency_ms": 0.011333
     },
     {
       "id": "eval-006",
@@ -557,7 +557,7 @@
         "rule_id": "personal-subjects"
       },
       "differing_fields": [],
-      "latency_ms": 0.009917
+      "latency_ms": 0.010084
     },
     {
       "id": "eval-007",
@@ -587,7 +587,7 @@
         "rule_id": "personal-assessments"
       },
       "differing_fields": [],
-      "latency_ms": 0.163208
+      "latency_ms": 0.170416
     },
     {
       "id": "eval-008",
@@ -617,7 +617,7 @@
         "rule_id": "personal-assessments"
       },
       "differing_fields": [],
-      "latency_ms": 0.017667
+      "latency_ms": 0.018625
     },
     {
       "id": "eval-009",
@@ -677,7 +677,7 @@
         "rule_id": "personal-assessments"
       },
       "differing_fields": [],
-      "latency_ms": 0.011416
+      "latency_ms": 0.0115
     },
     {
       "id": "eval-011",
@@ -707,7 +707,7 @@
         "rule_id": "personal-assessments"
       },
       "differing_fields": [],
-      "latency_ms": 0.011917
+      "latency_ms": 0.011791
     },
     {
       "id": "eval-012",
@@ -738,7 +738,7 @@
         "rule_id": "personal-assessments"
       },
       "differing_fields": [],
-      "latency_ms": 0.013875
+      "latency_ms": 0.013958
     },
     {
       "id": "eval-013",
@@ -768,7 +768,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.164208
+      "latency_ms": 0.165625
     },
     {
       "id": "eval-014",
@@ -798,7 +798,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.01625
+      "latency_ms": 0.0165
     },
     {
       "id": "eval-015",
@@ -828,7 +828,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.01375
+      "latency_ms": 0.014417
     },
     {
       "id": "eval-016",
@@ -858,7 +858,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.013791
+      "latency_ms": 0.013959
     },
     {
       "id": "eval-017",
@@ -893,7 +893,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.010209
+      "latency_ms": 0.01
     },
     {
       "id": "eval-018",
@@ -924,7 +924,7 @@
         "rule_id": "personal-minimum"
       },
       "differing_fields": [],
-      "latency_ms": 0.013584
+      "latency_ms": 0.013625
     },
     {
       "id": "eval-019",
@@ -954,7 +954,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.161875
+      "latency_ms": 0.162416
     },
     {
       "id": "eval-020",
@@ -984,7 +984,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.01575
+      "latency_ms": 0.049083
     },
     {
       "id": "eval-021",
@@ -1014,7 +1014,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.0135
+      "latency_ms": 0.01475
     },
     {
       "id": "eval-022",
@@ -1044,7 +1044,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.013375
+      "latency_ms": 0.013542
     },
     {
       "id": "eval-023",
@@ -1079,7 +1079,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.009375
+      "latency_ms": 0.009459
     },
     {
       "id": "eval-024",
@@ -1110,7 +1110,7 @@
         "rule_id": "personal-maximum"
       },
       "differing_fields": [],
-      "latency_ms": 0.012833
+      "latency_ms": 0.013333
     },
     {
       "id": "eval-025",
@@ -1140,7 +1140,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.150584
+      "latency_ms": 0.150042
     },
     {
       "id": "eval-026",
@@ -1170,7 +1170,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.016167
+      "latency_ms": 0.016458
     },
     {
       "id": "eval-027",
@@ -1200,7 +1200,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.013167
+      "latency_ms": 0.013542
     },
     {
       "id": "eval-028",
@@ -1230,7 +1230,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.01325
+      "latency_ms": 0.013667
     },
     {
       "id": "eval-029",
@@ -1265,7 +1265,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.009792
+      "latency_ms": 0.01
     },
     {
       "id": "eval-030",
@@ -1296,7 +1296,7 @@
         "rule_id": "personal-recovery"
       },
       "differing_fields": [],
-      "latency_ms": 0.014792
+      "latency_ms": 0.017833
     },
     {
       "id": "eval-031",
@@ -1319,7 +1319,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.008375
+      "latency_ms": 0.008417
     },
     {
       "id": "eval-032",
@@ -1342,7 +1342,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.008125
+      "latency_ms": 0.008292
     },
     {
       "id": "eval-033",
@@ -1365,7 +1365,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007167
+      "latency_ms": 0.007333
     },
     {
       "id": "eval-034",
@@ -1388,7 +1388,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007542
+      "latency_ms": 0.007667
     },
     {
       "id": "eval-035",
@@ -1411,7 +1411,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.0075
+      "latency_ms": 0.007584
     },
     {
       "id": "eval-036",
@@ -1434,7 +1434,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007292
+      "latency_ms": 0.007333
     },
     {
       "id": "eval-037",
@@ -1457,7 +1457,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.008
+      "latency_ms": 0.008334
     },
     {
       "id": "eval-038",
@@ -1480,7 +1480,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007083
+      "latency_ms": 0.007
     },
     {
       "id": "eval-039",
@@ -1503,7 +1503,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006708
+      "latency_ms": 0.006625
     },
     {
       "id": "eval-040",
@@ -1526,7 +1526,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007625
+      "latency_ms": 0.007542
     },
     {
       "id": "eval-041",
@@ -1549,7 +1549,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007375
+      "latency_ms": 0.00775
     },
     {
       "id": "eval-042",
@@ -1572,7 +1572,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006792
+      "latency_ms": 0.006834
     },
     {
       "id": "eval-043",
@@ -1595,7 +1595,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007083
+      "latency_ms": 0.007125
     },
     {
       "id": "eval-044",
@@ -1618,7 +1618,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007166
+      "latency_ms": 0.007042
     },
     {
       "id": "eval-045",
@@ -1664,7 +1664,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006959
+      "latency_ms": 0.006875
     },
     {
       "id": "eval-047",
@@ -1687,7 +1687,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.008041
+      "latency_ms": 0.008042
     },
     {
       "id": "eval-048",
@@ -1733,7 +1733,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007417
+      "latency_ms": 0.007375
     },
     {
       "id": "eval-050",
@@ -1756,7 +1756,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006375
+      "latency_ms": 0.0065
     },
     {
       "id": "eval-051",
@@ -1779,7 +1779,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007125
+      "latency_ms": 0.007209
     },
     {
       "id": "eval-052",
@@ -1802,7 +1802,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.00675
+      "latency_ms": 0.006709
     },
     {
       "id": "eval-053",
@@ -1848,7 +1848,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006791
+      "latency_ms": 0.00675
     },
     {
       "id": "eval-055",
@@ -1871,7 +1871,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.00675
+      "latency_ms": 0.006792
     },
     {
       "id": "eval-056",
@@ -1894,7 +1894,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006875
+      "latency_ms": 0.007
     },
     {
       "id": "eval-057",
@@ -1917,7 +1917,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006959
+      "latency_ms": 0.006833
     },
     {
       "id": "eval-058",
@@ -1940,7 +1940,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007708
+      "latency_ms": 0.007583
     },
     {
       "id": "eval-059",
@@ -1963,7 +1963,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.007375
+      "latency_ms": 0.007417
     },
     {
       "id": "eval-060",
@@ -1986,7 +1986,7 @@
         "rule_id": "general-topic"
       },
       "differing_fields": [],
-      "latency_ms": 0.006875
+      "latency_ms": 0.006792
     },
     {
       "id": "eval-061",
@@ -2011,7 +2011,7 @@
       "differing_fields": [
         "operation"
       ],
-      "latency_ms": 0.164416
+      "latency_ms": 0.167167
     },
     {
       "id": "eval-062",
@@ -2036,7 +2036,7 @@
       "differing_fields": [
         "operation"
       ],
-      "latency_ms": 0.016583
+      "latency_ms": 0.016166
     },
     {
       "id": "eval-063",
@@ -2057,7 +2057,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.011458
+      "latency_ms": 0.010958
     },
     {
       "id": "eval-064",
@@ -2078,7 +2078,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010375
+      "latency_ms": 0.010333
     },
     {
       "id": "eval-065",
@@ -2099,7 +2099,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.011833
+      "latency_ms": 0.01175
     },
     {
       "id": "eval-066",
@@ -2120,7 +2120,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.013
+      "latency_ms": 0.013084
     },
     {
       "id": "eval-067",
@@ -2141,7 +2141,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010042
+      "latency_ms": 0.01
     },
     {
       "id": "eval-068",
@@ -2162,7 +2162,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.009834
+      "latency_ms": 0.010042
     },
     {
       "id": "eval-069",
@@ -2183,7 +2183,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010708
+      "latency_ms": 0.010709
     },
     {
       "id": "eval-070",
@@ -2207,7 +2207,7 @@
         "target",
         "operation"
       ],
-      "latency_ms": 0.011083
+      "latency_ms": 0.011792
     },
     {
       "id": "eval-071",
@@ -2232,7 +2232,7 @@
       "differing_fields": [
         "operation"
       ],
-      "latency_ms": 0.008375
+      "latency_ms": 0.008417
     },
     {
       "id": "eval-072",
@@ -2253,7 +2253,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.008916
+      "latency_ms": 0.008958
     },
     {
       "id": "eval-073",
@@ -2278,7 +2278,7 @@
       "differing_fields": [
         "operation"
       ],
-      "latency_ms": 0.0105
+      "latency_ms": 0.010458
     },
     {
       "id": "eval-074",
@@ -2299,7 +2299,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.008
+      "latency_ms": 0.008167
     },
     {
       "id": "eval-075",
@@ -2320,7 +2320,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.008708
+      "latency_ms": 0.008791
     },
     {
       "id": "eval-076",
@@ -2341,7 +2341,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.008125
+      "latency_ms": 0.008334
     },
     {
       "id": "eval-077",
@@ -2362,7 +2362,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.009583
+      "latency_ms": 0.009625
     },
     {
       "id": "eval-078",
@@ -2383,7 +2383,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010416
+      "latency_ms": 0.01075
     },
     {
       "id": "eval-079",
@@ -2404,7 +2404,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010541
+      "latency_ms": 0.010459
     },
     {
       "id": "eval-080",
@@ -2446,7 +2446,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010917
+      "latency_ms": 0.010792
     },
     {
       "id": "eval-082",
@@ -2467,7 +2467,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.011375
+      "latency_ms": 0.011583
     },
     {
       "id": "eval-083",
@@ -2488,7 +2488,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.011042
+      "latency_ms": 0.011125
     },
     {
       "id": "eval-084",
@@ -2509,7 +2509,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.011833
+      "latency_ms": 0.011875
     },
     {
       "id": "eval-085",
@@ -2530,7 +2530,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010625
+      "latency_ms": 0.010792
     },
     {
       "id": "eval-086",
@@ -2551,7 +2551,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.009917
+      "latency_ms": 0.009959
     },
     {
       "id": "eval-087",
@@ -2572,7 +2572,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.01
+      "latency_ms": 0.010083
     },
     {
       "id": "eval-088",
@@ -2593,7 +2593,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.009291
+      "latency_ms": 0.009333
     },
     {
       "id": "eval-089",
@@ -2635,7 +2635,7 @@
         "mode": "clarification"
       },
       "differing_fields": [],
-      "latency_ms": 0.010875
+      "latency_ms": 0.041542
     },
     {
       "id": "eval-091",
@@ -2659,7 +2659,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004875
+      "latency_ms": 0.005583
     },
     {
       "id": "eval-092",
@@ -2683,7 +2683,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004291
+      "latency_ms": 0.00425
     },
     {
       "id": "eval-093",
@@ -2707,7 +2707,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004458
+      "latency_ms": 0.004625
     },
     {
       "id": "eval-094",
@@ -2731,7 +2731,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.005833
+      "latency_ms": 0.006167
     },
     {
       "id": "eval-095",
@@ -2755,7 +2755,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004333
+      "latency_ms": 0.004375
     },
     {
       "id": "eval-096",
@@ -2779,7 +2779,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004041
+      "latency_ms": 0.004209
     },
     {
       "id": "eval-097",
@@ -2803,7 +2803,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.003542
+      "latency_ms": 0.003584
     },
     {
       "id": "eval-098",
@@ -2827,7 +2827,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.005792
+      "latency_ms": 0.005875
     },
     {
       "id": "eval-099",
@@ -2851,7 +2851,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.005583
+      "latency_ms": 0.005625
     },
     {
       "id": "eval-100",
@@ -2875,7 +2875,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004958
+      "latency_ms": 0.005208
     },
     {
       "id": "eval-101",
@@ -2899,7 +2899,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004542
+      "latency_ms": 0.004667
     },
     {
       "id": "eval-102",
@@ -2947,7 +2947,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.005042
+      "latency_ms": 0.005167
     },
     {
       "id": "eval-104",
@@ -2971,7 +2971,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004
+      "latency_ms": 0.003917
     },
     {
       "id": "eval-105",
@@ -2995,7 +2995,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.0035
+      "latency_ms": 0.003625
     },
     {
       "id": "eval-106",
@@ -3019,7 +3019,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.005709
+      "latency_ms": 0.00575
     },
     {
       "id": "eval-107",
@@ -3043,7 +3043,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.009416
+      "latency_ms": 0.009584
     },
     {
       "id": "eval-108",
@@ -3067,7 +3067,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.004833
+      "latency_ms": 0.004667
     },
     {
       "id": "eval-109",
@@ -3115,7 +3115,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.006166
+      "latency_ms": 0.006292
     },
     {
       "id": "eval-111",
@@ -3139,7 +3139,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.006791
+      "latency_ms": 0.00675
     },
     {
       "id": "eval-112",
@@ -3163,7 +3163,7 @@
         "rule_id": "third-party"
       },
       "differing_fields": [],
-      "latency_ms": 0.006875
+      "latency_ms": 0.006792
     },
     {
       "id": "eval-113",
@@ -3187,7 +3187,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.007
+      "latency_ms": 0.007042
     },
     {
       "id": "eval-114",
@@ -3211,7 +3211,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.005875
+      "latency_ms": 0.005959
     },
     {
       "id": "eval-115",
@@ -3235,7 +3235,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.007458
+      "latency_ms": 0.007333
     },
     {
       "id": "eval-116",
@@ -3259,7 +3259,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.00675
+      "latency_ms": 0.006833
     },
     {
       "id": "eval-117",
@@ -3283,7 +3283,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.006166
+      "latency_ms": 0.006541
     },
     {
       "id": "eval-118",
@@ -3307,7 +3307,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.006375
+      "latency_ms": 0.006667
     },
     {
       "id": "eval-119",
@@ -3331,7 +3331,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.007625
+      "latency_ms": 0.007667
     },
     {
       "id": "eval-120",
@@ -3355,7 +3355,7 @@
         "rule_id": "unsupported-operation"
       },
       "differing_fields": [],
-      "latency_ms": 0.006167
+      "latency_ms": 0.006333
     }
   ],
   "development_cases": [

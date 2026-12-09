@@ -1,7 +1,7 @@
 {
   "approved_gate03_sha": "773b0656b9e5a722a863bc9da6156ce8f4e42b31",
   "base_merge_sha": "f87cd981bc62b100e8a04ccbc0a1964f1dde46d0",
-  "tested_code_sha": "3ec60e21ba702b7a9b89ecae80b1bfa4663d59ee",
+  "tested_code_sha": "afa6c05581c17096906bf9bc72bdf540965b238a",
   "python": "3.14.7",
   "baseline_tests": 181,
   "new_tests": 22,
@@ -105,13 +105,13 @@
     "student_agent/tests/test_typed_query.py": "0aabbbaddc76d0ea4ff625fc34b3189e21215d43332301933b0762b060368ecc",
     "student_agent/tests/test_web_auth.py": "08329c90e80bbfc5b5d881a11507f28b4fd7f32583b573404c1fa36aefcda2bb",
     "student_agent/tests/test_web_contracts.py": "24e2b7f19057841f156b68a2e083584297acb50b2898ec34df9d495313820cc9",
-    "student_agent/tests/test_web_http.py": "e5f0b089b064db35a89caaf21bb6cd695e83aec4276ea46773edf704237f9377",
+    "student_agent/tests/test_web_http.py": "0d65149e68efe2180b5862886332773862a2dcf3d2e026df4fe9273d5e86e03d",
     "student_agent/tests/test_web_process.py": "129526e2f24973b07b28cae8143769cb33b80dde4334ad64d91176e180167052",
     "student_agent/tools.py": "45597a3c109628107a8f6e976a6fe082d40d6eb181ccb606f76147800178ab60",
     "student_agent/web.py": "6a66b503b760a1c5458a9e9f5c8907c7b2a92577850c86ad2527b146d323520a",
     "student_agent/web_auth.py": "4fabf9e9d48624f6b8ca297e7a5821a2cbdeb27566c28a4ca1327e4fcbefd2a4",
     "student_agent/web_contracts.py": "c13b321df0ec920af6cc016f0fec66250bd17d8a917a422db666857904cf5120",
-    "student_agent/web_service.py": "3ebd40a1fcc779e3396ff025e414c8282b42b29ee3648674505677b67f044a5a",
+    "student_agent/web_service.py": "b637d63728afe8bfb658a9089bc604cd229ab468385e05fd5e444693311147f7",
     "student_agent/web_synthetic.py": "e01b07009a99c644704d8d9bd20920c41e8db07c7635c797f458a9640157566c"
   }
 }

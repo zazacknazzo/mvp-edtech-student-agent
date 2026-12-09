@@ -22,7 +22,7 @@
           "authenticated": true,
           "synthetic": true,
           "display_label": "Aluno sintético A",
-          "expires_at": "2026-12-09T18:18:58.475813+00:00",
+          "expires_at": "2026-12-09T18:23:14.365527+00:00",
           "capabilities": {
             "typed": true,
             "general": false
@@ -40,9 +40,9 @@
       "response": {
         "http_status": 201,
         "body": {
-          "thread_id": "LV01ICaV_UQA4YzESZrPFk2lbYJepmJm",
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
           "revision": 0,
-          "expires_at": "2026-12-09T18:18:58.475829+00:00"
+          "expires_at": "2026-12-09T18:23:14.365530+00:00"
         }
       }
     },
@@ -50,14 +50,14 @@
       "id": "dashboard-subjects",
       "request": {
         "method": "GET",
-        "path": "/student-agent/v1/threads/LV01ICaV_UQA4YzESZrPFk2lbYJepmJm/dashboard"
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/dashboard"
       },
       "response": {
         "http_status": 200,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "47dd2768-b3e1-42cd-9821-95632d64e1b5",
-          "thread_id": "LV01ICaV_UQA4YzESZrPFk2lbYJepmJm",
+          "correlation_id": "052ed04c-13b9-44b4-8916-bb4e97f4c0db",
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
           "status": "SUCCESS",
           "presentations": [
             {
@@ -105,9 +105,9 @@
       "id": "typed-assessments-a",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/LV01ICaV_UQA4YzESZrPFk2lbYJepmJm/turns",
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/turns",
         "body": {
-          "client_turn_id": "7f055ebf-154f-4cfa-8715-6fa6386c7b77",
+          "client_turn_id": "16cbc90a-9afb-4f64-ac35-4fe07a777a0f",
           "expected_revision": 0,
           "input": {
             "kind": "typed",
@@ -124,7 +124,7 @@
         "http_status": 200,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "75ba314d-ce39-4615-a59e-58f385c8b49c",
+          "correlation_id": "7af1b667-fc97-47e0-aed9-52c860e39c4b",
           "mode": "typed",
           "status": "SUCCESS",
           "message": "Oferta: \"VS-MAT-A\" — \"Matemática — Vertical Slice\".\nConsulta em 2026-12-09T02:01:00+00:00. Período \"Ano sintético 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\nRecorte de avaliações: \"4º bimestre sintético\", de 2026-11-01 a 2026-12-31.\n- \"Prova sintética A1\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-01; máximo 10; peso informado 2.5.\n  avaliado: 0/10; realização efetiva 2026-12-01; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\n- \"Projeto sintético A2\"; subdivisão \"4º bimestre sintético\"; realização 2026-12-07; máximo 10; peso informado 1.\n  avaliado: 8,50/10; realização efetiva 2026-12-07; lançamento 2026-12-09T02:00:00Z; vínculo [2026-02-01, 2026-12-31).\nFonte parcial: o recorte pode omitir fatos da fonte original.",
@@ -248,7 +248,7 @@
             "model_calls": 0,
             "tool_requests": 2
           },
-          "thread_id": "LV01ICaV_UQA4YzESZrPFk2lbYJepmJm",
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
           "revision": 1,
           "decision": null
         }
@@ -258,9 +258,9 @@
       "id": "confirm-personal-intent",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/LV01ICaV_UQA4YzESZrPFk2lbYJepmJm/turns",
+        "path": "/student-agent/v1/threads/SptXfWkCM2CvYGh8v5MEXQquom4LNn5D/turns",
         "body": {
-          "client_turn_id": "9e351eae-96e5-4835-b114-b698845456c4",
+          "client_turn_id": "b21033f9-8faf-4070-98dc-04933caca079",
           "expected_revision": 1,
           "input": {
             "kind": "text",
@@ -272,7 +272,7 @@
         "http_status": 200,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "fa3a314b-580a-4aa7-9999-6e1ccc071ab3",
+          "correlation_id": "f4a36eec-d356-4797-a3db-43561e7bbd34",
           "mode": "clarification",
           "status": "CLARIFICATION_REQUIRED",
           "message": "Confirme a consulta dos seus próprios dados acadêmicos e o recorte proposto.",
@@ -296,15 +296,15 @@
             "model_calls": 0,
             "tool_requests": 0
           },
-          "thread_id": "LV01ICaV_UQA4YzESZrPFk2lbYJepmJm",
+          "thread_id": "SptXfWkCM2CvYGh8v5MEXQquom4LNn5D",
           "revision": 2,
           "decision": {
-            "id": "L6WTe5chW3fQ-uwO1KcnhKvx1sZmyfEh",
+            "id": "xOQKLn5yfCe7nt8mfYsvE_E9WrL9kDxx",
             "proposed_mode": "typed",
             "target": "self",
             "operation": "assessments",
             "reason": "CONFIRM_INTENT",
-            "expires_at": "2026-12-09T17:53:58.488334+00:00"
+            "expires_at": "2026-12-09T17:58:14.375581+00:00"
           }
         }
       }
@@ -313,9 +313,9 @@
       "id": "choose-current-offering",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM/turns",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
         "body": {
-          "client_turn_id": "0a6683b3-8a6f-430b-929c-ff005cfee0db",
+          "client_turn_id": "de484565-cfaa-4328-9fb5-eabbdb094447",
           "expected_revision": 0,
           "input": {
             "kind": "typed",
@@ -331,7 +331,7 @@
         "http_status": 200,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "5f487316-e3a4-4b84-ac2e-cb697050eb4a",
+          "correlation_id": "e29988ab-d414-42de-a1d9-66d87d2e314c",
           "mode": "clarification",
           "status": "CLARIFICATION_REQUIRED",
           "message": "Consulta em 2026-12-08T15:00:00+00:00. Período \"Ano letivo 2026\": de 2026-02-01 a 2026-12-31. Atualização da fonte desconhecida.\n- \"MAT-A\": \"Matemática — 2A\"\n- \"MAT-B\": \"Matemática — reforço\"\nEscolha explicitamente uma das ofertas pelo nome ou código antes de consultar avaliações.",
@@ -355,15 +355,15 @@
             "model_calls": 0,
             "tool_requests": 1
           },
-          "thread_id": "8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM",
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
           "revision": 1,
           "decision": {
-            "id": "3OfBF8-w16bLE_hI-rCkK9gERZiMi6GC",
+            "id": "Q_XtPDDWq7zCXy-bdRoB-YNNAz8301Vo",
             "proposed_mode": "typed",
             "target": "self",
             "operation": "assessments",
             "reason": "AMBIGUOUS_SELECTION",
-            "expires_at": "2026-12-09T17:53:58.494776+00:00"
+            "expires_at": "2026-12-09T17:58:14.380640+00:00"
           }
         }
       }
@@ -372,9 +372,9 @@
       "id": "third-party-denied",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM/turns",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
         "body": {
-          "client_turn_id": "097a6144-427d-4de6-adcb-3bfd6a682563",
+          "client_turn_id": "f782163a-6eee-451d-b868-0d04e96c0950",
           "expected_revision": 1,
           "input": {
             "kind": "text",
@@ -386,7 +386,7 @@
         "http_status": 200,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "a12097be-f03f-4775-b372-8794aae20aca",
+          "correlation_id": "4975e709-9a66-411a-8f63-71d347cd937a",
           "mode": "unsupported",
           "status": "UNSUPPORTED_TARGET",
           "message": "Consulta a terceiros ou operação fora do contrato não executada.",
@@ -396,7 +396,7 @@
             "model_calls": 0,
             "tool_requests": 0
           },
-          "thread_id": "8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM",
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
           "revision": 2,
           "decision": null
         }
@@ -406,9 +406,9 @@
       "id": "general-not-authorized",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM/turns",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
         "body": {
-          "client_turn_id": "a1305834-12c2-430b-afcb-03d3c164281e",
+          "client_turn_id": "d59a60ba-75d2-49a5-a56e-574d43174201",
           "expected_revision": 2,
           "input": {
             "kind": "text",
@@ -420,7 +420,7 @@
         "http_status": 503,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "0cd85d7d-5908-4e16-983d-790f1cbd9896",
+          "correlation_id": "ebf162a6-3112-4e68-a437-72ec975114e6",
           "mode": "general",
           "status": "PROVIDER_NOT_AUTHORIZED",
           "message": "Conversa por modelo desabilitada neste gate offline.",
@@ -430,7 +430,7 @@
             "model_calls": 0,
             "tool_requests": 0
           },
-          "thread_id": "8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM",
+          "thread_id": "pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8",
           "revision": 3,
           "decision": null
         }
@@ -440,9 +440,9 @@
       "id": "revoked-session",
       "request": {
         "method": "POST",
-        "path": "/student-agent/v1/threads/8ZITF06mahx-9Ji-oQi6gS9pzcsRQRUM/turns",
+        "path": "/student-agent/v1/threads/pT0P9lGhMNlRtKWQsBH3hlhnlccPLAG8/turns",
         "body": {
-          "client_turn_id": "cdc05243-b5b1-4485-b344-236917ffbac8",
+          "client_turn_id": "35706db8-426f-4273-8ac9-2daf31cb87a3",
           "expected_revision": 3,
           "input": {
             "kind": "typed",
@@ -457,7 +457,7 @@
         "http_status": 401,
         "body": {
           "contract_version": "student-agent-web-v0",
-          "correlation_id": "d8e7086b-5fa0-4649-ab02-b7e65ba1353e",
+          "correlation_id": "ed4135f1-64f1-4a2b-963f-26eaddadaa61",
           "status": "AUTH_REQUIRED",
           "message": "Não foi possível concluir a solicitação. Reconcilie a sessão e tente explicitamente."
         }

@@ -204,6 +204,6 @@ test_guarded_launcher_rejects_non_loopback_and_requires_development (test_web_pr
 test_separate_process_socket_teardown_and_no_sensitive_logging (test_web_process.ProcessSocketTests.test_separate_process_socket_teardown_and_no_sensitive_logging) ... ok
 
 ----------------------------------------------------------------------
-Ran 203 tests in 6.150s
+Ran 203 tests in 6.343s
 
 OK
