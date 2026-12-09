@@ -1,0 +1,11 @@
+test_deadline_after_remote_logout_preserves_local_revocation (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation) ... Executing <Task pending name='Task-2' coro=<IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation() running at <CHECKOUT>/student_agent/tests/test_web_integration.py:102> wait_for=<Future pending cb=[Task.task_wakeup()] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.180 seconds
+ok
+test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) ... ok
+test_deadline_at_response_start_cannot_deliver_login_cookie (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_response_start_cannot_deliver_login_cookie) ... ok
+test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate) ... ok
+test_personal_card_displays_effective_scope_without_reading (student_agent.tests.test_web_integration.IntegrationEdges.test_personal_card_displays_effective_scope_without_reading) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.515s
+
+OK
