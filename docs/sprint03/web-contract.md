@@ -220,7 +220,8 @@ de admissão, sem transcript acadêmico ou respostas para replay; expires_at nã
 `Thread` pertence ao nonce de sessão/contexto; logout/troca de contexto invalida
 threads, seleção, decisões e buffers. ID de thread alheio/desconhecido → mesmo 404.
 
-Uma operação mutável em voo por thread, incluindo pending decision. Lock por
+Uma operação em voo por thread, incluindo dashboard e resolução de decisão.
+Dashboard conflita com turno em voo sem consumir revisão. Controle por
 thread, expected_revision e registro de client_turn_id: concorrente/revisão
 obsoleta → 409, sem execução; duplicata → 409 DUPLICATE_TURN, sem replay de notas,
 sem nova inferência. Não enfileirar ou retry silencioso. Quando um turno é admitido,

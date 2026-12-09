@@ -70,7 +70,8 @@ executar o backend. Shapes e falta de TTL/ano na resposta estão no contrato.
    id/revision/contexto. São pendências distintas. Operação/subdivisão não oferecida
    é 422. A opção escolhida é revalidada na fonte antes de retornar avaliações.
 7. `GET /threads/{id}/dashboard?selection=section:10` faz leituras transitórias;
-   não modifica revisão/seleção do chat nem usa dados antigos. A ausência de
+   não modifica revisão/seleção do chat nem usa dados antigos. Disputa a mesma
+   admissão exclusiva por thread; concorrência retorna 409 THREAD_BUSY. A ausência de
    selection lista somente ofertas. Sem selection, subdivision é inválida.
 8. DELETE session invalida localmente antes de tentar logout remoto. Em 401/403,
    descartar todo estado da UI e autenticar novamente. Não fazer retry oculto.

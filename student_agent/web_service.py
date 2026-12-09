@@ -381,6 +381,10 @@ class WebService:
             thread.busy = False
 
     async def dashboard(self, session, thread, query):
+        self.alive(session, thread)
+        if thread.busy:
+            raise WebFailure('THREAD_BUSY')
+        thread.busy = True
         async def read():
             context = session.auth.context
             runtime = self.runtime(session)
@@ -410,6 +414,8 @@ class WebService:
         except asyncio.CancelledError:
             self.alive(session, thread)
             raise WebFailure('UNAVAILABLE') from None
+        finally:
+            thread.busy = False
         self.alive(session, thread)
         return result
 

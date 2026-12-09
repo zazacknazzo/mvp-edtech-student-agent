@@ -271,6 +271,8 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.wait_for(entered.wait(), 3)
                 concurrent = await turn(client, tid)
                 self.assertEqual(concurrent.json()['status'], 'THREAD_BUSY')
+                dashboard = await client.get(f'{BASE}/threads/{tid}/dashboard')
+                self.assertEqual(dashboard.json()['status'], 'THREAD_BUSY')
                 # Registry lock is not held across the upstream I/O barrier.
                 independent = await turn(client, other)
                 self.assertEqual(independent.status_code, 200)
