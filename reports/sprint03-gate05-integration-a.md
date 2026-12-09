@@ -14,7 +14,7 @@ com expected_head_sha, resultou em **`7410b4122a1247c468f02ed8380e0d656bf00e14`*
 Nova branch `feat/sprint03-integration-handoff` criada dessa main consolidada.
 
 **Código testado: `338da19c581192da852718e93aaa6470f29e0506`, árvore limpa durante
-os testes.** O commit posterior publica somente este relatório/evidências.
+os testes.** Os commits posteriores publicam somente este relatório/evidências.
 [Hashes dos 54 arquivos Python/requirements e preservação de 111 arquivos](../evidence/sprint03-integration-a/verification.json).
 Nenhum arquivo da origem foi alterado ou mergeado. Corpus, DTOs, mocks e provas
 anteriores permanecem iguais à base. As nove raízes de schema geradas são
@@ -144,7 +144,7 @@ Browser/contexto fechados, ambos servidores e sockets efêmeros encerrados;
 probe do proxy confirma porta fechada e nenhuma sessão/token sintético ativo.
 O processo separado anterior também passa teardown. Não criamos DB, volume,
 container, conta externa ou serviço persistente; nenhuma infraestrutura existente
-foi reutilizada/resetada. Logs publicados substituem caminhos locais por marcadores.
+foi reutilizada/resetada. Logs publicados substituem caminhos locais por marcadores e removem whitespace final.
 
 Origem reconferida por leitura em 09/12/2026: main
 `2982e2efd5c7a0b2f49760e45fd60e116aa21e53`; PR #33 OPEN, head
