@@ -1,19 +1,22 @@
-# Student Agent HTTP v0 — contrato proposto para Kaique
+# Student Agent HTTP v0 — adaptador local para Kaique
 
-Status: **não implementado**, sujeito à revisão na #7. Rotas abaixo pertencem à
-futura camada Student Agent, não à [Academic API v1](../academic-api-v1.md).
-[Mocks estáticos](web-mocks.json) têm dados fictícios e não autenticam ninguém.
-Não há servidor, login ou dashboard novos neste PR.
+Status: **Gate 04 implementado para revisão do orquestrador**. Sete rotas
+locais, factory FastAPI e launcher Uvicorn single worker; somente fixtures e
+contas sintéticas controladas. Nenhuma conexão à origem real, UI, PostgreSQL ou
+autenticação de produção neste gate. [Startup/consumo](web-local.md),
+[schemas completos](../../evidence/sprint03-http/schemas.json),
+[exemplos por socket](../../evidence/sprint03-http/examples.json) e
+[relatório](../../reports/sprint03-gate04-http.md).
 
-## Precisões para o gate web posterior
+## Precisões do Gate 04
 
 A [revisão do Gate 01](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/8#issuecomment-7557992031)
-aprovou este contrato como proposta para Kaique. O Gate 02 implementa só o fluxo
-offline; os DTOs abaixo ainda não existem em servidor.
+aprovou a proposta para Kaique. A [ordem do Gate 04](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/10#issuecomment-7559877660)
+autorizou esta implementação local. DTOs: `student_agent/web_contracts.py`.
 
-| Versão/discriminador | Significado proposto |
+| Versão/discriminador | Significado |
 | --- | --- |
-| `/student-agent/v1` | Namespace HTTP proposto; não anuncia API estável ou implantada |
+| `/student-agent/v1` | Namespace HTTP local; não anuncia API estável ou implantada |
 | `contract_version="student-agent-web-v0"` | Revisão preliminar do schema de payload; o consumidor exige igualdade exata e rejeita versão desconhecida, sem parse heurístico |
 | `input.kind` | União exclusiva `typed` / `text` / `confirm`; proibir campos de outra variante |
 | `TurnResponse.mode` | `typed` / `general` / `clarification` / `unsupported`, distinto de kind interno do runtime |
@@ -26,13 +29,17 @@ payload a contrato estável automaticamente. Não há migração de API agora.
 Erros **pré-admissão** têm exatamente `contract_version`, `correlation_id`,
 `status`, `message`; sem thread/revision/decision/presentation. Após admissão de
 turno, inclusive falha segura, usa-se exatamente `TurnResponse` da tabela abaixo,
-com revision incrementada, presentation null e choices vazias no erro. Os enums
-HTTP/status serão validados nos DTOs futuros, não serializados de exceções.
+com revision incrementada, presentation null e choices vazias no erro. Enums
+HTTP/status são validados nos DTOs, sem serializar detalhes de exceções.
+Revogação/expiração durante execução descarta o turno e devolve ErrorEnvelope
+401/403; thread expirada/removida devolve 404. A geração revogada não publica
+IDs/cards/fatos. TurnResponse de falha admitida aplica-se enquanto o contexto
+local continua válido.
 `STALE_DECISION`, `DUPLICATE_TURN`, `THREAD_BUSY` e `STALE_REVISION` anteriores à
 admissão não consomem revisão. Não confundir esses envelopes com a API Python
 `TurnResult`, que permanece inalterada no Gate 02.
 
-Na futura entrada web typed de nova consulta, `query` e `selection` são
+Na entrada web typed de nova consulta, `query` e `selection` são
 mutuamente exclusivos; seguir seleção por ref com query ausente. A confirmação
 envia apenas decision_id/opção permitida, nunca ambos os seletores livres.
 `TurnIntent` interno continua permitindo query+selection para resolução já
@@ -41,25 +48,25 @@ e acrescentar uma escolha validada. Isso preserva os consumidores Python atuais.
 
 Decisão é consumida uma vez antes de execução/cancelamento, vinculada a contexto,
 thread e estado/revisão; nova entrada ou alteração de seleção invalida a anterior.
-Limite offline atual: uma pendência por `OfflineConversation`, TTL de 300 s,
-sem sessão HTTP ou armazenamento de deduplicação. Para o futuro servidor:
+O fluxo offline mantém seu padrão; o adaptador tem uma pendência por thread,
+TTL de até 300 s e limite global de 256 pendências. Deduplicação:
 até 256 client_turn_ids por thread, TTL máximo 30 min limitado à sessão/thread;
 sem evicção de registro ainda válido para abrir espaço. Ao atingir o limite,
 recusar admissão com 429 DEDUPLICATION_LIMIT sem execução. Guardar somente id,
 hash do envelope e status de admissão, nunca resposta acadêmica para replay.
 Id repetido, com payload igual ou diferente, retorna 409 DUPLICATE_TURN.
 Expiração/logout remove o registro junto da thread; não restabelece um ID em
-outra sessão como autorização. Corridas, contratos e limites exigem testes no
-gate web; os mocks estáticos não são prova de implementação desses controles.
+outra sessão como autorização. Corridas e limites têm testes de socket com barreiras determinísticas.
+Os mocks continuam exemplos estáticos, sem provar efeitos de autenticação.
 
 ## Sessão local e rotas mínimas
 
-Base proposta `/student-agent/v1`, mesmo origin da UI por proxy local; bind
+Base local `/student-agent/v1`, mesmo origin da UI por proxy local; bind
 exclusivo em loopback. JSON UTF-8, `Cache-Control: no-store`. CORS desabilitado;
-não adicionar `*`. Framework/servidor será confirmado no PR web posterior;
-nenhuma dependência é acrescentada neste gate.
+não adicionar `*`. FastAPI 0.166.0 e Uvicorn 0.56.0 estão fixados em
+`student_agent/requirements-web.txt`; requirements de SDKs não mudam.
 
-| Método/rota proposta | Request | Response |
+| Método/rota | Request | Response |
 | --- | --- | --- |
 | POST /dev/session | `DevLogin` | 200 `SessionView`; cookie opaco, sem bearer no body |
 | GET /session | Nenhum | 200 `SessionView`; 401 se sessão inválida |
@@ -88,7 +95,7 @@ conferidos por `/dev-auth/me`, ano por configuração confiável do cenário.
 Criar `AccessContext(owner=<nonce server-side da sessão/contexto>,
 academic_term_ref=<ano configurado>)`; guardar a identidade confirmada e token
 somente no `HttpAcademicGateway`/registro server-side. Cookie aleatório HttpOnly,
-SameSite=Strict, Path=/student-agent/v1, validade máxima proposta 30 min limitada
+SameSite=Strict, Path=/student-agent/v1, validade máxima 30 min limitada
 pela sessão backend; Secure em HTTPS, exceção explícita só HTTP loopback de dev.
 Não usar localStorage/sessionStorage para credenciais. Senha somente no request
 de login, descartada após troca; corpo e headers sensíveis sem logging.
@@ -190,12 +197,12 @@ configuração confiável/proveniência do cenário; `partial` na fixture VS01,
 `unknown` sem tal evidência. Nunca declarar fonte complete com base na API.
 `retrieved_at` não é atualização da fonte. UI mostra essa limitação junto às notas.
 
-`TurnResult` atual não oferece payload/cards. Na implementação futura, acrescentar
-campos opcionais à saída do runtime e exportação estruturada em `TurnEvidence`,
-gerados da **mesma evidência usada por render()**, antes da verificação final.
+`TurnResult` oferece payload/cards opt-in desde o Gate 03. O Gate 04 propaga
+`include_presentation=True` por execute/submit/confirm, inclusive comandos.
+A apresentação é gerada da **mesma evidência usada por render()**, antes da verificação final.
 Consumir as mesmas projeções, sem reimplementar resolução/extremos, parsear
-`message` ou fazer outra leitura para “completar” o DTO. Tests existentes do
-runtime devem continuar passando. Essa mudança precisa do próximo gate.
+`message` ou fazer outra leitura para “completar” o DTO. Testes existentes do
+runtime permanecem passando; o padrão da CLI/Python continua sem apresentação.
 
 `DashboardView={contract_version,correlation_id,thread_id,status,presentations:[],choices:[]}`:
 usa `query_typed` em `Thread` transitório do mesmo contexto, sem modificar seleção,
@@ -207,8 +214,9 @@ paginação completa, não oferece escolha definitiva/extremos; mostra PARTIAL.
 ## Concorrência, revogação e erros
 
 Registro local em memória, sem ORM/SQL no agente, sem persistência de transcript.
-Máximo proposto: 4 threads/sessão, TTL 30 min, último estado/5 turns conforme
-budget do runtime; expires_at não ultrapassa a sessão. Reinício invalida tudo.
+Máximo: 64 sessões globais (inclusive logins em criação), 4 threads/sessão,
+TTL 30 min. O adaptador guarda somente seletores/pendências e IDs/hash/status
+de admissão, sem transcript acadêmico ou respostas para replay; expires_at não ultrapassa a sessão. Reinício invalida tudo.
 `Thread` pertence ao nonce de sessão/contexto; logout/troca de contexto invalida
 threads, seleção, decisões e buffers. ID de thread alheio/desconhecido → mesmo 404.
 
@@ -234,17 +242,17 @@ código seguro e descartar token; não declarar prova de logout remoto bem-suced
 | --- | --- |
 | 200 | SUCCESS/PARTIAL/CLARIFICATION_REQUIRED/UNSUPPORTED_TARGET/UNSUPPORTED_OPERATION; modos sem execução com presentation null |
 | 401 | AUTH_REQUIRED; limpar threads/seletores/cards, nenhuma nota antiga |
-| 403 | ACCESS_DENIED ou ORIGIN_DENIED; sem detalhe de identidade |
+| 403 | ACCESS_DENIED, ORIGIN_DENIED ou HOST_DENIED; sem detalhe de identidade |
 | 404 | NOT_FOUND; thread alheio e desconhecido indistinguíveis; seleção desconhecida não amplia leitura |
 | 409 | THREAD_BUSY, STALE_REVISION, DUPLICATE_TURN, STALE_DECISION, SESSION_CONTEXT_REQUIRED, THREAD_LIMIT |
 | 413 / 422 | PAYLOAD_TOO_LARGE (proposta 16 KiB) / INVALID_INPUT, sem eco do valor |
-| 429 | RATE_LIMITED; sem retry automático ou troca de conta/provedor |
+| 429 | RATE_LIMITED, SESSION_LIMIT ou DEDUPLICATION_LIMIT; sem retry automático ou troca de conta/provedor |
 | 502 | INVALID_MODEL_RESPONSE / UPSTREAM_FAILURE, sem resposta bruta |
 | 503 / 504 | PROVIDER_NOT_AUTHORIZED ou UNAVAILABLE / TIMEOUT, sem fatos em cache |
 
 Após admissão, falhas usam TurnResponse com presentation null e choices vazias.
 Antes de existir thread admitida, erro usa `{contract_version,correlation_id,status,message}`,
-sem thread/identidade. Budgets do runtime permanecem; transporte proposto 50 s,
+sem thread/identidade. Budgets do runtime permanecem; transporte 50 s,
 runtime 45 s, sem retries ocultos. Casos ainda não mapeados → UPSTREAM_FAILURE,
 sem expor exceção. `general` indisponível pode ser classificado corretamente e
 responder 503 PROVIDER_NOT_AUTHORIZED sem modelo, não SUCCESS simulado.
@@ -257,5 +265,41 @@ confirmação de intenção, escolha de oferta, revogação e general bloqueado.
 Fixtures de domínio: `student_agent/fixtures/vertical-slice/journey-a.json` e
 `journey-b.json`; ambiguidade: `journey-two-subdivisions.json`. IDs são ilustrativos
 e não copiados para o backend real. Mocks não são servidor ou evidência de auth.
-O contrato final deverá ter validação DTO compartilhada/JSON Schema derivado de
-Pydantic e testes bidirecionais dos mesmos mocks, antes de integrar a UI.
+Os nove mocks agora validam requests e envelopes completos pelos DTOs geradores
+de JSON Schema, com round-trip e rejeição de extras. São cenários independentes;
+textos, IDs e horários não são snapshots exatos do servidor. [Diferenças e uso](web-local.md).
+
+
+## Limites concretos e divergências verificadas
+
+Corpo limitado a 16.384 bytes antes do parsing, inclusive chunked; recepção do
+corpo tem deadline de até 5 s, limitada ao prazo de transporte de 50 s desde a
+entrada. Runtime 45 s; apresentação 64.000 bytes; envelope 128.000 bytes. Limites
+podem ser reduzidos por configuração confiável, nunca ampliados por request.
+Erros HTTP de aplicação usam JSON/no-store (DELETE bem-sucedido é 204 sem body).
+O launcher só aceita literal 127.0.0.1/::1, sem proxy headers, workers/reload ou
+opções de provider/backend. Factory exige `development=True`; docs/OpenAPI de
+runtime não ficam expostos. Schemas são arquivos para integração.
+
+Limpeza explícita na entrada das consultas ao registro e a cada 30 s no lifespan.
+TTL de thread/sessão é absoluto; consulta não o renova. Expiração, logout e troca
+de login invalidam as threads. Pendência/ID expiram no menor prazo aplicável.
+Cancelamento aceito usa CLARIFICATION_REQUIRED, sem leitura/modelo e sem novo card;
+CANCELLED é sinal interno offline, não enum adicional do contrato HTTP.
+
+No upstream fixado, login retorna somente access_token/token_type, me retorna
+role/school_id/student_id/teacher_id, contexts é paginado e context recebe grant_id.
+Não há expires_at ou ano em me. O prazo upstream configurado no código é 8 h;
+este adaptador usa no máximo 30 min locais desde emissão e revalida me antes de
+cada operação e publicação. Ano e pares unidade/aluno vêm de configuração de
+fixtures server-side. Não inventa campos upstream. Paginação de contexts não
+examinada falha fechada com SESSION_CONTEXT_REQUIRED, sem escolher um grant de
+um subconjunto. O código do contrato foi inspecionado; nenhum backend foi iniciado.
+Prova com backend consolidado/PostgreSQL descartável permanece no Gate 05.
+
+Publicação e revogação locais partilham transições síncronas no mesmo event loop,
+sem lock global durante I/O. Candidatos executam em Thread descartável e não
+podem alterar seletores publicados após timeout/logout. Isso não garante
+atomicidade distribuída, nem remove dados já entregues antes de uma revogação.
+Logout invalida localmente primeiro; sucesso/falha remota têm códigos de log
+separados, sem token/identidade/payload. Falha remota não desfaz logout local.

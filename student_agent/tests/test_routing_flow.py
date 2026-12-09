@@ -68,3 +68,18 @@ class ConfirmationTests(unittest.IsolatedAsyncioTestCase):
         result = await self.flow.confirm(proposal.decision_id, accept=True)
         self.assertEqual(result.result.status, "STALE_DECISION")
         self.assertEqual(self.gateway.calls, 0)
+
+    async def test_presentation_opt_in_survives_controls_commands_and_confirmation(self):
+        for variant in ('typed', 'command', 'confirm'):
+            with self.subTest(variant=variant):
+                if variant == 'typed':
+                    routed = await self.flow.execute(TurnIntent(operation='assessments', target='self', query='Física'), include_presentation=True)
+                elif variant == 'command':
+                    routed = await self.flow.submit('/notas Física', include_presentation=True)
+                else:
+                    proposed = await self.flow.submit('Minhas notas em Física', include_presentation=True)
+                    routed = await self.flow.confirm(proposed.decision_id, accept=True, include_presentation=True)
+                self.assertEqual(routed.result.presentation.kind, 'assessments')
+                self.assertEqual(self.thread.turns, [])
+        default = await self.flow.execute(TurnIntent(operation='subjects', target='self'))
+        self.assertIsNone(default.result.presentation)
