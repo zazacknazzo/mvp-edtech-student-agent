@@ -1,0 +1,538 @@
+{
+  "base_merge": "7410b4122a1247c468f02ed8380e0d656bf00e14",
+  "tested_code_sha": "338da19c581192da852718e93aaa6470f29e0506",
+  "tested_tree_clean": true,
+  "protected_files_unchanged": [
+    {
+      "path": "docs/provenance.json",
+      "sha256": "bd75de687e2f594ff12425749b3157bd7ba16e494ced5b3f9fdf6a21a2292639"
+    },
+    {
+      "path": "docs/sprint03/web-mocks.json",
+      "sha256": "3033e78e720a06c90e45262eacb410a804019c9e88b8727a8a4be62ac0812939"
+    },
+    {
+      "path": "evidence/sprint03-http/01-dispatch-green.log",
+      "sha256": "fd3b5c43ca8804bbc466e654575b34eb62466e162ac7e802eec838f242b6304b"
+    },
+    {
+      "path": "evidence/sprint03-http/01-dispatch-red.log",
+      "sha256": "70b29d7014118fa6087cef48c149bb87719bda4df488c69dd0abc876bb968f8c"
+    },
+    {
+      "path": "evidence/sprint03-http/02-contract-green.log",
+      "sha256": "2179e455967a8caa9dadd55c9a58f3ef3d2a8c3ea9852c609f6fe117920dad17"
+    },
+    {
+      "path": "evidence/sprint03-http/02-contract-red.log",
+      "sha256": "0dbb8e032c4b206746313767c58b1d45f1afe3f71f0e8556742ba418edbc72d4"
+    },
+    {
+      "path": "evidence/sprint03-http/03-auth-green.log",
+      "sha256": "ad2b1347885b0ee56f3cd558d20d2fd96bd0c321319353002a6747e032d197e5"
+    },
+    {
+      "path": "evidence/sprint03-http/03-auth-red.log",
+      "sha256": "7b8eef7ba53bbfaa0ec1755c3dc2c931d72e771492a8404bc9921929ffd9ca93"
+    },
+    {
+      "path": "evidence/sprint03-http/04-socket-green.log",
+      "sha256": "487dee91be04e41d0de4e1830224b6518d1acd13cbce81a5d4985e79654fcd10"
+    },
+    {
+      "path": "evidence/sprint03-http/04-socket-red.log",
+      "sha256": "9f3e22d01705251144f0ab315577139e3d0ddccb73f56c891f203bb0cb625f21"
+    },
+    {
+      "path": "evidence/sprint03-http/05-flow-red.log",
+      "sha256": "c19281e7095d07e4906f6577090c40a42fc614a0cb374f1bcc7df3b285aa0664"
+    },
+    {
+      "path": "evidence/sprint03-http/06-concurrency-first-pass.log",
+      "sha256": "a15dd61c78d51cab628b0b7be37c5a4cbbfdb324726fb5960dc7cda14957759c"
+    },
+    {
+      "path": "evidence/sprint03-http/07-budgets-before.log",
+      "sha256": "cadcb43369625be6959e130d42632e125dba9615a3701c5e60af593693ef492f"
+    },
+    {
+      "path": "evidence/sprint03-http/08-login-deadline-green.log",
+      "sha256": "acad282df5a8806674791cb2efa8cf49875c1efe13ee646b09a07752b566997c"
+    },
+    {
+      "path": "evidence/sprint03-http/08-login-deadline-red.log",
+      "sha256": "7a032244e6614da78290541ad18e03034efbca1b880093529e63502cb56a02e2"
+    },
+    {
+      "path": "evidence/sprint03-http/09-process.log",
+      "sha256": "a19c047824db89c406df62d2303095269b8f3181bce953dfaa7cbaf383d6d430"
+    },
+    {
+      "path": "evidence/sprint03-http/10-dashboard-admission-green.log",
+      "sha256": "7c59ad704a90007875a707144301726a2fb89110c6ea9733aa69d84c9834b3b3"
+    },
+    {
+      "path": "evidence/sprint03-http/10-dashboard-admission-red.log",
+      "sha256": "b4a3f725b6b429e5b921a652ba9bd3cf371bc2b7f57ea105c31a3917f3392276"
+    },
+    {
+      "path": "evidence/sprint03-http/dependencies.txt",
+      "sha256": "5381c8b390b84a5b032ca5199ab301115ee5a18ac8faf5f4f2648364575c4d67"
+    },
+    {
+      "path": "evidence/sprint03-http/examples.json",
+      "sha256": "4d4c02c73c69a1ed4567542b2333bb3f09e5a65851588f319d498738fda59e57"
+    },
+    {
+      "path": "evidence/sprint03-http/final-eval-offline.log",
+      "sha256": "5f651c8ad53f708197e9ffb65c7e766e3b76fad3bdced57c26dec3a5dfe4d926"
+    },
+    {
+      "path": "evidence/sprint03-http/final-eval-presentation.log",
+      "sha256": "8d2fba00114b325ef12a88a43d6a8c7a1471f410b4321e837b98bcb7a775a7ff"
+    },
+    {
+      "path": "evidence/sprint03-http/final-eval-router.log",
+      "sha256": "161975c5dfed1a25eb64516d944e088c64f1550be47f369ff7aa5b9ac270c6f6"
+    },
+    {
+      "path": "evidence/sprint03-http/final-eval-typed.log",
+      "sha256": "966dbccc017c70f77df78873935e5cbdb86fbf7f20c81d6a6784a24a2c50ce87"
+    },
+    {
+      "path": "evidence/sprint03-http/final-eval-web.log",
+      "sha256": "02bfa3e79d568ac250e24cdab6cca07c0bcf5c13dfe6ce4fcc40108f66d5af41"
+    },
+    {
+      "path": "evidence/sprint03-http/final-pip-check.log",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "evidence/sprint03-http/final-unittest.log",
+      "sha256": "dff4f0107165ec73b4757733725abd6e89473f9610e14733ab9e95b56dabfd51"
+    },
+    {
+      "path": "evidence/sprint03-http/mock-validation.json",
+      "sha256": "d38a73223fca61bd94340fa1b8b3bb21ab1ff72b5011ebc4d488300960b46fee"
+    },
+    {
+      "path": "evidence/sprint03-http/package-metadata.json",
+      "sha256": "2c980efac8ca44e76ac367241704222bacdbd07075b08a12f8446336d87c8f2e"
+    },
+    {
+      "path": "evidence/sprint03-http/pip-check.log",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "evidence/sprint03-http/router-eval.json",
+      "sha256": "46e5bfa219914a76a278645ca2ca8c776de33877bf99d6abb0503ae1fbbe6fbe"
+    },
+    {
+      "path": "evidence/sprint03-http/schemas.json",
+      "sha256": "6fd20e2c0b2072c07ea40b3c33b85336767fb8bffa8a38ac4142d3a8f3d98257"
+    },
+    {
+      "path": "evidence/sprint03-http/verification.json",
+      "sha256": "9785bce0a96d7c9837345be668f6a18fef8d271b2c905d87063cbbb3d4fecb30"
+    },
+    {
+      "path": "evidence/sprint03-presentation/examples.json",
+      "sha256": "d548a59d81bd5198f5ed4b8a84406610c79242b0383430f78746ff3991e3c737"
+    },
+    {
+      "path": "evidence/sprint03-presentation/fixture-expectation-failure.txt",
+      "sha256": "1391e6033adb6541caffde15d7582d296dd7d5af4eee6a969fe6c8eea9eea127"
+    },
+    {
+      "path": "evidence/sprint03-presentation/fixture-index-failure.txt",
+      "sha256": "9f3c00e6edddcd02b246fc4fc6ff5470e36f090fac401b75bdad87862f184b71"
+    },
+    {
+      "path": "evidence/sprint03-presentation/merge-checkpoint.json",
+      "sha256": "07fb34aa55ecd335fafa2d650eb800a5b28ee03a3edd22d51f0389731ed54542"
+    },
+    {
+      "path": "evidence/sprint03-presentation/mock_validation.json",
+      "sha256": "20070fbe92025619be237420f3bbfa9191153fc9f1517b3baa7d270f645e575c"
+    },
+    {
+      "path": "evidence/sprint03-presentation/offline-harness.txt",
+      "sha256": "5f651c8ad53f708197e9ffb65c7e766e3b76fad3bdced57c26dec3a5dfe4d926"
+    },
+    {
+      "path": "evidence/sprint03-presentation/pip-check.txt",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "evidence/sprint03-presentation/presentation-harness.txt",
+      "sha256": "8d2fba00114b325ef12a88a43d6a8c7a1471f410b4321e837b98bcb7a775a7ff"
+    },
+    {
+      "path": "evidence/sprint03-presentation/router-eval.json",
+      "sha256": "818aaea19e6f27040e9f1a763768f5e6159e4f66c9dfdba018a5e72738b899c0"
+    },
+    {
+      "path": "evidence/sprint03-presentation/router-harness.txt",
+      "sha256": "161975c5dfed1a25eb64516d944e088c64f1550be47f369ff7aa5b9ac270c6f6"
+    },
+    {
+      "path": "evidence/sprint03-presentation/schemas.json",
+      "sha256": "893a08b93ed4956d8b671bc0ccaf0013b1f0cfaa3abf6487150e998df27058c0"
+    },
+    {
+      "path": "evidence/sprint03-presentation/structured-tests.txt",
+      "sha256": "246afe7a6c62c10ee5a26b684ce013176d16224b758590c556fc507e17a1a7f8"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-01-green.txt",
+      "sha256": "65a493f20330ed0356fd8098a2f37e72e9a74a5519bb643724404053e0a3a8cc"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-01-red.txt",
+      "sha256": "31fdca9709b3d4fca6eba13ed589b11f44df7fb24e889cb12bc07bd9c63639d1"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-01-timestamp-failure.txt",
+      "sha256": "d29b5d8293a8057e45462619a7458a15d4108bc7e8d35d9648d61afa7981f16f"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-02-green.txt",
+      "sha256": "3f61839ba8829d385d66bf7315384b200641339a2d1f560493e1724a705e8ca9"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-02-red.txt",
+      "sha256": "933c35882df9662f6ce6749b2f82fe74f26f0f2284108c2e6676e344b603bef3"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-03-green.txt",
+      "sha256": "ba91d5d9a1c08d7db8df21939a27581492eafe501233057e2b5d7c6f664ae1e1"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-03-red.txt",
+      "sha256": "493bbbeb336443397d5b6867f2bbc11d2154346fe377c87b761ce7f83ebb14ad"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-04-green.txt",
+      "sha256": "b1c6afb82da3814805e9bf9b7e5e31ea6d105c3bedabd209dc5475272d70df46"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tdd-04-red.txt",
+      "sha256": "ab666189d6c431b1a9cd5ced25d03f563ec6ee4531a48aeff0a946f0d128ebbf"
+    },
+    {
+      "path": "evidence/sprint03-presentation/tests.txt",
+      "sha256": "8959560b3411c4088403f73fd3c05104d641ac0d8524d54a515bd2621d1e4b99"
+    },
+    {
+      "path": "evidence/sprint03-presentation/typed-harness.txt",
+      "sha256": "966dbccc017c70f77df78873935e5cbdb86fbf7f20c81d6a6784a24a2c50ce87"
+    },
+    {
+      "path": "evidence/sprint03-presentation/verification.json",
+      "sha256": "a46c821fd6cac9b932baa898245d49e1cd4252735cb4f0b37c9051aadb5f513f"
+    },
+    {
+      "path": "evidence/sprint03-router/baseline-compatibility-failure.txt",
+      "sha256": "5c0982f6c17eb7953c3e60db4aae9246d652fd50aee5aac47d67505d1371c776"
+    },
+    {
+      "path": "evidence/sprint03-router/baseline-evals.txt",
+      "sha256": "d7b5c4a2907ff1ebc2f00d3ffeb627e645242e9e2538a539fd1d723e40cd0632"
+    },
+    {
+      "path": "evidence/sprint03-router/first-eval-summary.json",
+      "sha256": "161975c5dfed1a25eb64516d944e088c64f1550be47f369ff7aa5b9ac270c6f6"
+    },
+    {
+      "path": "evidence/sprint03-router/router-eval.json",
+      "sha256": "d45a93d6218014f299a8f764c0db00238b147242c2db369d34b8892fae725e79"
+    },
+    {
+      "path": "evidence/sprint03-router/tdd.txt",
+      "sha256": "f4251f01609288a537f9c7a976a92e5e252ecbeb74c25091eefe31cbe86165fc"
+    },
+    {
+      "path": "evidence/sprint03-router/tests.txt",
+      "sha256": "e3f7e61b0dcbb1a30c127a5d2ed1f1722366f92272d3703b4ab81e4ab0dff842"
+    },
+    {
+      "path": "evidence/sprint03-router/verification.json",
+      "sha256": "3e3c172d880ab6784205f01114046a4a5fef05a28e4d5b49a85ace7f17283633"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/container-events.txt",
+      "sha256": "d95867794ecf996939d65d10047708e22d0278647a8e32061d333513da6ad22c"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/database-observations.json",
+      "sha256": "7147788e3f4162f69dbaec43156161e1d9e28c00f3a677a5f646834bb9ab554e"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/execution.json",
+      "sha256": "0f0e66e1186dc4f79419a62015abc10a87c81231796af712a1afe83c3c4eb360"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/integration.json",
+      "sha256": "e8f67d9f6ddf45a355845fed082b2c1cb2bb324651de7aae2ee1506f0f215bc1"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/merge-and-checks.json",
+      "sha256": "1642a7d666fd736b361fecb40371acbea6fd5fef83e6a77a7a4fcf573d488424"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/pip-check.txt",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/pytest.txt",
+      "sha256": "3e7f7c40683fd735abec5e76bc3c462b4890b887156ac4399547d1d90eb7f4e6"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/requirements-resolved.txt",
+      "sha256": "f64684328867b8fb85bc0db2f60692348c7c495462d6837cf5d691c641efc2f0"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/run_reproduction.py",
+      "sha256": "01d092e4228f5f655f26267f69ce68798084184008c19114be77a6b035cf8963"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/verification.json",
+      "sha256": "7f61ff944916aeb16e200541464af1aa42b77fe66d048de70f4bf5965d22ba10"
+    },
+    {
+      "path": "evidence/vertical-slice/2026-12-09-independent/vs_observer.py",
+      "sha256": "8c6b57d53997a97ea1022f6f00558e0fbccfebc9a1f3f0d5ff636c9d871e3f85"
+    },
+    {
+      "path": "evidence/vertical-slice/baseline-tests.txt",
+      "sha256": "01e830b1f52eae7a64c3f6d7196950ca120d18bc1b0cc22b83a7dd7cf05a670a"
+    },
+    {
+      "path": "evidence/vertical-slice/environment.txt",
+      "sha256": "655d431eced42c1579e375c4ff2340bd824cfc5c1ad4cbab8cfe70e41e9f51c3"
+    },
+    {
+      "path": "evidence/vertical-slice/experimental-harness.txt",
+      "sha256": "5f651c8ad53f708197e9ffb65c7e766e3b76fad3bdced57c26dec3a5dfe4d926"
+    },
+    {
+      "path": "evidence/vertical-slice/extraction-v1.schema.json",
+      "sha256": "742d697e5ebaccec1f771dd5234a770e1d78d0b8d9fb9d44318cae95b7ed610d"
+    },
+    {
+      "path": "evidence/vertical-slice/merge-checkpoint.json",
+      "sha256": "4579326cab944f0a34121480fcc46d7c29c758a1eecb4b42387eebf1e4ac51c2"
+    },
+    {
+      "path": "evidence/vertical-slice/pip-check.txt",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "evidence/vertical-slice/schema-validation.json",
+      "sha256": "edb0c492be4bd75cc44eafc9550f6129cad7a57eb9b9fd77e83fa8a6d592efde"
+    },
+    {
+      "path": "evidence/vertical-slice/tdd-green.txt",
+      "sha256": "f84e22a65ad6ccda9129766e25779514d8a09a13e389aead31af45fcc44a02d8"
+    },
+    {
+      "path": "evidence/vertical-slice/tdd-red.txt",
+      "sha256": "5d25c15e46872f6bfd3a1e4ea16d9e8aa43f8916fc2428fee06fd5d8ba2b0e23"
+    },
+    {
+      "path": "evidence/vertical-slice/test-fixture-correction.txt",
+      "sha256": "8643fcd0a2e2ff25cdfcd6fa48d30536735a3b93cf108fb25636a0638710c184"
+    },
+    {
+      "path": "evidence/vertical-slice/tests.txt",
+      "sha256": "a8b05f919412d396d715c2ee8a68e0b6370360859b4abb283dbf42f1d67e8563"
+    },
+    {
+      "path": "evidence/vertical-slice/typed-harness.txt",
+      "sha256": "966dbccc017c70f77df78873935e5cbdb86fbf7f20c81d6a6784a24a2c50ce87"
+    },
+    {
+      "path": "evidence/vertical-slice/typed-offline.json",
+      "sha256": "3cadcd1c89f83e5e294e6d4831511066c3af6c8b9a8ea4c5917e99a98ff91d74"
+    },
+    {
+      "path": "evidence/vertical-slice/verification.json",
+      "sha256": "92255401b175c87c0bbf310315c9b1b3654d50d6bec07f1c7d2db6a7a3114149"
+    },
+    {
+      "path": "student_agent/dispatch.py",
+      "sha256": "55e8fdb64418a87d772606a727612828f4b7a62adb3882357cb459b8efb04149"
+    },
+    {
+      "path": "student_agent/fixtures/journey-two-subdivisions.json",
+      "sha256": "39c919b7ab5839e1e4e3acc6c4a932a76eab4cd59a4ce02c924a95d068641440"
+    },
+    {
+      "path": "student_agent/fixtures/journey.json",
+      "sha256": "5b3d7df54e3d8f57f4295a7ae807434cb4d7f6db0fa7c7bc839b968baed98f99"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/controls.json",
+      "sha256": "a6b0aa9e320e32c1d386ce1b3e8628fbe1e24d093bfb5dc17962777ec956107d"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/dev.json",
+      "sha256": "087324ec70e96b9af2602a67a6ac3f85b4c0053bc618fa624b7cbfea8e922963"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/expected.jsonl",
+      "sha256": "257137cc1452da81bdaaa7bd315ae6928a5ff87d98f402bad69ef024dd808164"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/inputs.jsonl",
+      "sha256": "9665a5ae8f49190151b2622e13d8747be13b5cbf0775581defd99218f18bae3b"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/manifest.json",
+      "sha256": "aa72b2b7fe9499017f0e9e2f7110ca1bae4bafe23d743c1f3e594636fc532422"
+    },
+    {
+      "path": "student_agent/fixtures/router-v1/sequences.json",
+      "sha256": "68c528f5109d1582b860fa68fda3eb72ebd387a2155ee7b3d1b145034409aa41"
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/export-a.json",
+      "sha256": "5baca9593e941b5f8df92f2fa2f6b67a16a5bf1e01052cc7b5da2b2d9df5f203"
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/export-b.json",
+      "sha256": "ea32172051119a3eb8966a2efc7d650944e19cde853832a67fe9d5117b8cd559"
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/journey-a.json",
+      "sha256": "914d87425b3a7823d002c95f6bc2451b4db89349573187570e0016b67f1b7db8"
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/journey-b.json",
+      "sha256": "16f873d7746d576851b977337f0e0daaafdff99f0d5df66e82ce2b60b0543f5d"
+    },
+    {
+      "path": "student_agent/fixtures/vertical-slice/manifest.json",
+      "sha256": "45b6109daec8c0b5d52971b2d6065e3f25ecca890d786899d917f5cbb2604fa9"
+    },
+    {
+      "path": "student_agent/gateway.py",
+      "sha256": "65176af6582b023d74abb0638201e41b7436604038650c01242ef0ed672dba66"
+    },
+    {
+      "path": "student_agent/grounding.py",
+      "sha256": "2d0992f2242edc498f49ef12ff187d6a714253a2d636de94b9fc33cb0abaaa06"
+    },
+    {
+      "path": "student_agent/requirements-web.txt",
+      "sha256": "388c3632135803796410b4950806020ed2dd4ec6d0ef52713d9825d3cc7ee211"
+    },
+    {
+      "path": "student_agent/requirements.txt",
+      "sha256": "9e258b8b4840311c45135d9e24c868aa38ee01f46171fa561b6d38c063146bfe"
+    },
+    {
+      "path": "student_agent/router.py",
+      "sha256": "892c7c70eafe2fc0ce49f8db5b7abf4a797938ccfa06956e28c83a7919506658"
+    },
+    {
+      "path": "student_agent/runtime.py",
+      "sha256": "eea19964a4869131aeffe10ea1922a7a99930114664871b03ad395d857b8d5f6"
+    },
+    {
+      "path": "student_agent/tools.py",
+      "sha256": "45597a3c109628107a8f6e976a6fe082d40d6eb181ccb606f76147800178ab60"
+    },
+    {
+      "path": "student_agent/web_contracts.py",
+      "sha256": "c13b321df0ec920af6cc016f0fec66250bd17d8a917a422db666857904cf5120"
+    }
+  ],
+  "source_hashes": {
+    "evidence/vertical-slice/2026-12-09-independent/requirements-resolved.txt": "f64684328867b8fb85bc0db2f60692348c7c495462d6837cf5d691c641efc2f0",
+    "evidence/vertical-slice/2026-12-09-independent/run_reproduction.py": "01d092e4228f5f655f26267f69ce68798084184008c19114be77a6b035cf8963",
+    "evidence/vertical-slice/2026-12-09-independent/vs_observer.py": "8c6b57d53997a97ea1022f6f00558e0fbccfebc9a1f3f0d5ff636c9d871e3f85",
+    "scripts/__init__.py": "2e678f9cdaaac2459d13304799b091fe9c6e3ce5919552a7519c3ce0fa6f77ce",
+    "scripts/demo_gemini.py": "0a6346fc671bb45d014cc973ec5610b4bc76db76398cbaba483604117f84d1e1",
+    "scripts/demo_groq.py": "84cff80ec20b4fc77615ed1f7f97296381cd5a5f16d2425fb14c721c612145a7",
+    "scripts/eval_integration.py": "cf29efb43164ea6b98efe3c7cac8193d940786e94d2c270555861ec1721bdf6d",
+    "scripts/eval_offline.py": "da064745e0865d0359a42bca5feebaa03240c926ac20b5663c75119344d68aa1",
+    "scripts/eval_presentation.py": "8db405679751addac3f8a92db1dc5f1e645c8e2e799dcb547db5daa4d338a41f",
+    "scripts/eval_router.py": "052b5c2186f2bdb6b0c0d2f533e24ac1f5bd27902c557456a7542854ae0054d5",
+    "scripts/eval_typed_offline.py": "79ed63aafa841bf9b60b59260fad1a0afb6c9c91ad82e5610bc17ffc5cbdf3d7",
+    "scripts/eval_web.py": "0d25dc15cbe017a4ecac75a1f634ba37f5e8ea1ea466c1787244f724542c366a",
+    "scripts/serve_proxy.py": "838cabe130dc7419cfbd1cf7de73bbe50944c2c7233aa0e0ebce8a15a0c24c57",
+    "scripts/serve_web.py": "dd3fab9df37bd27bd46823732d0d2f67c76f8763947f0bb12042f54c75d5e80a",
+    "student_agent/__init__.py": "cf49bc4acece68ce6fe67a6dcbbbdddda95abb9ca18e90f0c98f0f7142bb82ea",
+    "student_agent/contracts.py": "29a54a05e173dbb2c92b1ad74c0fdc928f1ee6ada8d6a7f92cf0daa5dfb9ef19",
+    "student_agent/dispatch.py": "55e8fdb64418a87d772606a727612828f4b7a62adb3882357cb459b8efb04149",
+    "student_agent/gateway.py": "65176af6582b023d74abb0638201e41b7436604038650c01242ef0ed672dba66",
+    "student_agent/gemini.py": "b52947fb61c5c8c1bd2e9e1093a18e9f6c74bb760ffbc43899a8f8b4a625183b",
+    "student_agent/groq.py": "1535ad9261ec7c4ce12c8d247a2ce950ef5c46a5953be059044de30cf89b2df3",
+    "student_agent/grounding.py": "2d0992f2242edc498f49ef12ff187d6a714253a2d636de94b9fc33cb0abaaa06",
+    "student_agent/main.py": "97f531234f0763c275b052fad4f8fc8179fa7c5aeeada97115219ffa5d3ba554",
+    "student_agent/presentation.py": "e19dc55ebf844546c7de6eae9e89a95f653da05f0ae1027ce6ddb120690e6198",
+    "student_agent/requirements-browser.txt": "3d3efd22dcb09fe568c6808f50c287b27e2d4e8cc7c9433fbbad716b821816e4",
+    "student_agent/requirements-web.txt": "388c3632135803796410b4950806020ed2dd4ec6d0ef52713d9825d3cc7ee211",
+    "student_agent/requirements.txt": "9e258b8b4840311c45135d9e24c868aa38ee01f46171fa561b6d38c063146bfe",
+    "student_agent/router.py": "892c7c70eafe2fc0ce49f8db5b7abf4a797938ccfa06956e28c83a7919506658",
+    "student_agent/runtime.py": "eea19964a4869131aeffe10ea1922a7a99930114664871b03ad395d857b8d5f6",
+    "student_agent/tests/test_agent.py": "d73ce812ef2eec865190175b3f49b4a2424798b13de19efc02b256e4332f050d",
+    "student_agent/tests/test_gemini.py": "f0cde45490569ce311fd8d24389883dde00c3103268892d48a1d4ace72044a48",
+    "student_agent/tests/test_groq.py": "b13bde76b483b74392ade4d39c71ae9879c1ba27a075f699ec9019ef15cb3605",
+    "student_agent/tests/test_grounding_gate.py": "7eaa8a49cd8400f6052fa51e1583f588037b1563bab5d973edbda45096727c8e",
+    "student_agent/tests/test_offline_cli.py": "51abe5303085de15fdeef5a6ebf0ee2fc59d412c21b68f8e7eecf3980784823d",
+    "student_agent/tests/test_offline_eval.py": "ef18b23db5819da7821652413b2afa61fdec3f00b918b133270a6e7bb8cf065d",
+    "student_agent/tests/test_presentation.py": "bdec21f9c2b1ec4b556436541385417e9fcb5589c6f855a2caa73bdce77e1e4d",
+    "student_agent/tests/test_regressions.py": "647c3dd52138cc0e4f28b2507b719538da008916d46708cbdc0ebfed8743315e",
+    "student_agent/tests/test_review_delta.py": "f66cc30f384c53bfd2e2e0b698a57e05dc715c45c54619ab8698921bb1293ae7",
+    "student_agent/tests/test_router.py": "3483f43ff2d636c869b161ec413ba919fc7a4a787379762c8d6a92286e0b81e3",
+    "student_agent/tests/test_router_transitions.py": "2c950c4065b69cd0676dad432c19e9dffe70e60421391c9a150a6de42962fb1c",
+    "student_agent/tests/test_routing_flow.py": "3a4f9a45ad4c049eba341da1a815ae8ce4e319dbfc82a2ddf951ca567db0c58c",
+    "student_agent/tests/test_typed_http_offline.py": "25cbbdf788116c5bccde86379a4de28f4c8c306aa85ec628dfdfbdab162a86af",
+    "student_agent/tests/test_typed_query.py": "0aabbbaddc76d0ea4ff625fc34b3189e21215d43332301933b0762b060368ecc",
+    "student_agent/tests/test_web_auth.py": "08329c90e80bbfc5b5d881a11507f28b4fd7f32583b573404c1fa36aefcda2bb",
+    "student_agent/tests/test_web_contracts.py": "24e2b7f19057841f156b68a2e083584297acb50b2898ec34df9d495313820cc9",
+    "student_agent/tests/test_web_http.py": "9762d5e635d742e73ff5f21d64ae963509569276a5dcab4a30be7ac72417cf17",
+    "student_agent/tests/test_web_integration.py": "4bf658a614687dc5fc56b547e70c45a6ca1028c5363baa37e0925d399656caa7",
+    "student_agent/tests/test_web_process.py": "812d15b1b8697bfe66f65b9f060e48ff9b5d1c4cecb2ec293a8fdd48808a0590",
+    "student_agent/tests/test_web_proxy.py": "3719314c9b42d33d39273f34f20b72ed2900e42d238260dda5830337a0dd4801",
+    "student_agent/tools.py": "45597a3c109628107a8f6e976a6fe082d40d6eb181ccb606f76147800178ab60",
+    "student_agent/web.py": "dcc7139ccaab096c484086dea726dbf2df8c98d462e4e2ec7ef106a9676ba8f4",
+    "student_agent/web_auth.py": "4fabf9e9d48624f6b8ca297e7a5821a2cbdeb27566c28a4ca1327e4fcbefd2a4",
+    "student_agent/web_contracts.py": "c13b321df0ec920af6cc016f0fec66250bd17d8a917a422db666857904cf5120",
+    "student_agent/web_service.py": "0d1bd1e5c5f91b959bc42122cf30cee6012b413c5b2b7e9d305de89a6517e394",
+    "student_agent/web_synthetic.py": "e01b07009a99c644704d8d9bd20920c41e8db07c7635c797f458a9640157566c"
+  },
+  "web_schema_count": 9,
+  "web_schemas_equal_gate04": true,
+  "contract_version": "student-agent-web-v0",
+  "confirmed_with_owners": false,
+  "gate05b": {
+    "status": [
+      "BLOCKED_UPSTREAM",
+      "BLOCKED_FRONTEND"
+    ],
+    "backend_executed": false,
+    "postgresql_executed": false,
+    "kaique_frontend_executed": false
+  },
+  "evidence_hashes": {
+    "proxy-cookie-red.log": "8898fe1555d0de69a6893ef8340b444017e5b7fdef1ca98aea3aa5157af7bdc8",
+    "router-eval.json": "9deb8a58359140ca360fe13dddcefeeef0c60c685af3d4709c5c8c7486770b55",
+    "final-eval-offline.log": "5f651c8ad53f708197e9ffb65c7e766e3b76fad3bdced57c26dec3a5dfe4d926",
+    "final-eval-typed.log": "966dbccc017c70f77df78873935e5cbdb86fbf7f20c81d6a6784a24a2c50ce87",
+    "browser-proxy.json": "c61f8e76949e856f8f0e47c899bf7b96414bf640f45925be01b739340811311d",
+    "final-pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "final-eval-router.log": "161975c5dfed1a25eb64516d944e088c64f1550be47f369ff7aa5b9ac270c6f6",
+    "mock-validation.json": "d38a73223fca61bd94340fa1b8b3bb21ab1ff72b5011ebc4d488300960b46fee",
+    "final-unittest.log": "be8b5ccf1c7c9ba91a766bfeed0bb40ee5614297c716b77607349f598f200fb7",
+    "final-browser-proxy.log": "798890bd8f3325ae5dae6a8fe5f8908ee6ce09f9d0a12b48567265a552758a89",
+    "final-eval-web.log": "07fce334e42d9f69e91c4e643beba465e948e7f337be631a0901393ff889f330",
+    "gate05-red.log": "ccf62e0c3df98096dc5319613b166ebe4f8429fa90a1e1f47b5e6d9420a4b2a3",
+    "gate05-green.log": "6f7f85427ba1d5d1718131788088729b64bd7d1c5c387f277eaf154a634abbc6",
+    "web-examples.json": "a69daa32713b9eb08243a3a793cd2c69290c141ddea5979588bc564a93ddffcc",
+    "final-eval-presentation.log": "8d2fba00114b325ef12a88a43d6a8c7a1471f410b4321e837b98bcb7a775a7ff",
+    "environment.json": "47e61b7bed2aa4a59021f5d957d8ce7319aa65fb34421d2157d30a0d38155a96"
+  }
+}

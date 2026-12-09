@@ -1,0 +1,21 @@
+test_proxy_authority_cookie_json_statuses_and_session_replacement (student_agent.tests.test_web_proxy.ProxyConsumerTests.test_proxy_authority_cookie_json_statuses_and_session_replacement) ... FAIL
+
+======================================================================
+FAIL: test_proxy_authority_cookie_json_statuses_and_session_replacement (student_agent.tests.test_web_proxy.ProxyConsumerTests.test_proxy_authority_cookie_json_statuses_and_session_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_proxy.py", line 54, in test_proxy_authority_cookie_json_statuses_and_session_replacement
+    self.assertEqual((await stranger.get(BASE+'/session')).status_code, 401)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 401
+
+----------------------------------------------------------------------
+Ran 1 test in 0.473s
+
+FAILED (failures=1)

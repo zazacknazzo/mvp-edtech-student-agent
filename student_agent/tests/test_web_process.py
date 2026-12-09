@@ -99,6 +99,8 @@ class ProcessSocketTests(unittest.TestCase):
     def test_guarded_launcher_rejects_non_loopback_and_requires_development(self):
         import subprocess
         import sys
-        for args in (['--development','--host','0.0.0.0'], []):
+        for args in (['--development','--host','0.0.0.0'], [],
+                ['--development','--origin','http://example.com'],
+                ['--development','--origin','https://127.0.0.1:5173']):
             result = subprocess.run([sys.executable, '-m', 'scripts.serve_web', *args], capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)

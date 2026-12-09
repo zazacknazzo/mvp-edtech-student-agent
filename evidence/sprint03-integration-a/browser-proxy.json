@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "path": "/session",
+      "http_status": 401,
+      "status": "AUTH_REQUIRED",
+      "model_calls": null
+    },
+    {
+      "path": "/dev/session",
+      "http_status": 200,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads",
+      "http_status": 201,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/turns",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "model_calls": 0
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/turns",
+      "http_status": 200,
+      "status": "CLARIFICATION_REQUIRED",
+      "model_calls": 0
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/turns",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "model_calls": 0
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/turns",
+      "http_status": 409,
+      "status": "STALE_DECISION",
+      "model_calls": null
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/dashboard?selection=section:10",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "model_calls": null
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t/turns",
+      "http_status": 503,
+      "status": "PROVIDER_NOT_AUTHORIZED",
+      "model_calls": 0
+    },
+    {
+      "path": "/dev/session",
+      "http_status": 200,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads/jAhz3llPw7wbMKD8ypT8JB0_Vodqjq4t",
+      "http_status": 404,
+      "status": "NOT_FOUND",
+      "model_calls": null
+    },
+    {
+      "path": "/threads",
+      "http_status": 201,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads/dEpXj4rZgStRT7ng8bsKDfcM82SQINOk/turns",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "model_calls": 0
+    },
+    {
+      "path": "/session",
+      "http_status": 204,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/session",
+      "http_status": 401,
+      "status": "AUTH_REQUIRED",
+      "model_calls": null
+    },
+    {
+      "path": "/dev/session",
+      "http_status": 200,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads",
+      "http_status": 201,
+      "status": null,
+      "model_calls": null
+    },
+    {
+      "path": "/threads/KaWOELY0RYMnf6eBaded_tcLeqgt6xfl/turns",
+      "http_status": 200,
+      "status": "CLARIFICATION_REQUIRED",
+      "model_calls": 0
+    },
+    {
+      "path": "/threads/KaWOELY0RYMnf6eBaded_tcLeqgt6xfl/turns",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "model_calls": 0
+    },
+    {
+      "path": "/session",
+      "http_status": 204,
+      "status": null,
+      "model_calls": null
+    }
+  ],
+  "confirmation_label": "Menor pontuação; dados próprios; oferta: section:10; período: subdivision:40 (herdado)",
+  "http_only": true,
+  "automatic_retries": 0,
+  "frontend_executed": false,
+  "probe_only": true,
+  "browser_version": "158.0.8127.108",
+  "active_tokens_after_logout": 0,
+  "academic_reads": 12,
+  "gate": "05-A",
+  "upstream": "MockTransport synthetic",
+  "model_calls": 0,
+  "postgresql_executed": false,
+  "backend_executed": false,
+  "teardown": "browser closed; both socket servers stopped; proxy port closed; no active synthetic token"
+}

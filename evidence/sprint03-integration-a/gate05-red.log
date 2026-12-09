@@ -1,0 +1,92 @@
+test_deadline_after_remote_logout_preserves_local_revocation (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation) ... Executing <Task pending name='Task-2' coro=<IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation() running at <CHECKOUT>/student_agent/tests/test_web_integration.py:98> wait_for=<Future pending cb=[Task.task_wakeup()] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.185 seconds
+Executing <Task pending name='Task-3' coro=<Server.serve() running at <HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/uvicorn/server.py:90> wait_for=<Future pending cb=[Task.task_wakeup()] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:460> created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/tasks.py:395> took 0.116 seconds
+FAIL
+test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) ...
+  test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) (dto='DashboardView') ... FAIL
+  test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) (dto='SessionView') ... FAIL
+test_deadline_at_response_start_cannot_deliver_login_cookie (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_response_start_cannot_deliver_login_cookie) ... FAIL
+test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate) ... FAIL
+test_personal_card_displays_effective_scope_without_reading (student_agent.tests.test_web_integration.IntegrationEdges.test_personal_card_displays_effective_scope_without_reading) ... FAIL
+
+======================================================================
+FAIL: test_deadline_after_remote_logout_preserves_local_revocation (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 107, in test_deadline_after_remote_logout_preserves_local_revocation
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 204 != 504
+
+======================================================================
+FAIL: test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) (dto='DashboardView')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 89, in test_deadline_at_dashboard_and_login_serialization
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 504
+
+======================================================================
+FAIL: test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) (dto='SessionView')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 89, in test_deadline_at_dashboard_and_login_serialization
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 504
+
+======================================================================
+FAIL: test_deadline_at_response_start_cannot_deliver_login_cookie (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_response_start_cannot_deliver_login_cookie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 124, in test_deadline_at_response_start_cannot_deliver_login_cookie
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 504
+
+======================================================================
+FAIL: test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 60, in test_deadline_at_turn_publication_does_not_commit_candidate
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 504
+
+======================================================================
+FAIL: test_personal_card_displays_effective_scope_without_reading (student_agent.tests.test_web_integration.IntegrationEdges.test_personal_card_displays_effective_scope_without_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 21, in test_personal_card_displays_effective_scope_without_reading
+    self.assertIn(text, label)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'Menor' not found in 'Consultar meus dados'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.618s
+
+FAILED (failures=6)

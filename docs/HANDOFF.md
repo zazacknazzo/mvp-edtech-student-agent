@@ -3,6 +3,17 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 09/12/2026. Escopo: frente do Isaac, Student Agent.
 
+## Sprint 03 — Gate 05-A, integração local para revisão
+
+PR #11 integrado exclusivamente em `7410b4122a1247c468f02ed8380e0d656bf00e14`,
+com head/base e checks 3.12/3.14 reconfirmados. [Handoff executável](sprint03/integration-local.md),
+proxy loopback que preserva Host/Origin, confirmação com operação/recorte no label
+existente (DTO v0 preservado), revalidação de prazo na publicação/entrega/login/logout.
+Prova de consumidor em Chrome via duas conexões TCP locais, upstream MockTransport;
+não executa o frontend de Kaique ou backend/PostgreSQL. **05-B BLOCKED_UPSTREAM /
+BLOCKED_FRONTEND**, confirmações solicitadas na #4/#7, `confirmed_with_owners=false`.
+Novo PR aguarda revisão do orquestrador, sem merge automático ou aceite Gate 05.
+
 ## Sprint 03 — Gate 04 HTTP local para revisão
 
 PR #10 aprovado no head `773b0656` e integrado exclusivamente em

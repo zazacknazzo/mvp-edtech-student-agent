@@ -26,7 +26,7 @@ async def running_server(**kwargs):
             await super().startup(sockets=sockets)
             ready.set()
     auth = kwargs.pop('auth', None) or make_synthetic_auth()
-    app = create_app(auth=auth, origin=origin, development=True, **kwargs)
+    app = create_app(auth=auth, origin=kwargs.pop('origin', origin), development=True, **kwargs)
     server = Server(uvicorn.Config(app, host='127.0.0.1', port=port,
         log_config=None, access_log=False, proxy_headers=False, lifespan='on'))
     task = asyncio.create_task(server.serve(sockets=[sock]))

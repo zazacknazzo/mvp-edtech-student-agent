@@ -1,0 +1,176 @@
+test_deadline_after_remote_logout_preserves_local_revocation (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation) ... Executing <Task pending name='Task-2' coro=<IntegrationEdges.test_deadline_after_remote_logout_preserves_local_revocation() running at <CHECKOUT>/student_agent/tests/test_web_integration.py:121> wait_for=<Future pending cb=[Task.task_wakeup()] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:460> cb=[_run_until_complete_cb() at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:181] created at /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:110> took 0.217 seconds
+ok
+test_deadline_at_dashboard_and_login_serialization (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_dashboard_and_login_serialization) ... ok
+test_deadline_at_response_start_cannot_deliver_login_cookie (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_response_start_cannot_deliver_login_cookie) ... ok
+test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate) ... FAIL
+test_login_result_finishing_after_deadline_is_revoked (student_agent.tests.test_web_integration.IntegrationEdges.test_login_result_finishing_after_deadline_is_revoked) ... ok
+test_personal_card_displays_effective_scope_without_reading (student_agent.tests.test_web_integration.IntegrationEdges.test_personal_card_displays_effective_scope_without_reading) ... ok
+test_scope_label_null_omission_new_offer_and_indeterminate_offer (student_agent.tests.test_web_integration.IntegrationEdges.test_scope_label_null_omission_new_offer_and_indeterminate_offer) ... ok
+test_timeout_admitted_confirmation_stays_consumed_without_replay (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_confirmation_stays_consumed_without_replay) ... FAIL
+test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal) ... FAIL
+test_timeout_after_commit_before_response_start_does_not_finalize_twice (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_after_commit_before_response_start_does_not_finalize_twice) ... Exception in ASGI application
+Traceback (most recent call last):
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/routing.py", line 822, in app
+    raise validation_error
+fastapi.exceptions.RequestValidationError: 1 validation error:
+  {'type': 'int_type', 'loc': ('body', 'expected_revision'), 'msg': 'Input should be a valid integer', 'input': {'kind': 'typed', 'intent': {'operation': 'assessments', 'target': 'self', 'selection': 'section:10'}}}
+
+  File "<CHECKOUT>/student_agent/web.py", line 243, in turn
+    POST /student-agent/v1/threads/{thread_id}/turns
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<CHECKOUT>/student_agent/web.py", line 109, in __call__
+    await self.app(scope, replay, no_store)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 63, in wrapped_app
+    await response(scope, receive, sender)
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 289, in cross_deadline
+    self.assertEqual(state.revision, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 918, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 0 != 1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "<CHECKOUT>/student_agent/web.py", line 112, in __call__
+    await failure('UPSTREAM_FAILURE')(scope, receive, no_store)
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 289, in cross_deadline
+    self.assertEqual(state.revision, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 918, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 0 != 1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 415, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/fastapi/applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "<HOME>/Documents/Codex/2026-12-09/a-revis-o-do-pr-11/work/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 181, in __call__
+    await response(scope, receive, send)
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 289, in cross_deadline
+    self.assertEqual(state.revision, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 918, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 0 != 1
+FAIL
+test_timeout_before_admission_does_not_consume_revision_id_or_decision (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_before_admission_does_not_consume_revision_id_or_decision) ... ok
+
+======================================================================
+FAIL: test_deadline_at_turn_publication_does_not_commit_candidate (student_agent.tests.test_web_integration.IntegrationEdges.test_deadline_at_turn_publication_does_not_commit_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 83, in test_deadline_at_turn_publication_does_not_commit_candidate
+    self.assertEqual(state.revision, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_timeout_admitted_confirmation_stays_consumed_without_replay (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_confirmation_stays_consumed_without_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 265, in test_timeout_admitted_confirmation_stays_consumed_without_replay
+    self.assertEqual(revision, 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 228, in test_timeout_admitted_offer_change_clears_old_scope_and_is_terminal
+    self.assertEqual(revision, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_timeout_after_commit_before_response_start_does_not_finalize_twice (student_agent.tests.test_web_integration.TimeoutBookkeeping.test_timeout_after_commit_before_response_start_does_not_finalize_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 297, in test_timeout_after_commit_before_response_start_does_not_finalize_twice
+    self.assert_safe_timeout(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<CHECKOUT>/student_agent/tests/test_web_integration.py", line 174, in assert_safe_timeout
+    self.assertEqual(response.status_code, 504)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 500 != 504
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.640s
+
+FAILED (failures=4)

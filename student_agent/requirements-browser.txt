@@ -1,0 +1,3 @@
+# Optional consumer evidence only; no browser binary is downloaded by our script.
+-r requirements-web.txt
+playwright==1.57.0
