@@ -14,6 +14,7 @@ from pydantic import Field, StrictStr
 
 from .contracts import AccessContext, TermRef, Wire
 from .gateway import HttpAcademicGateway
+from .presentation import SourceCoverage
 
 logger = logging.getLogger('student_agent.web')
 Positive = Annotated[int, Field(strict=True, gt=0)]
@@ -52,6 +53,7 @@ class SyntheticAccount:
     student_id: int
     academic_term_ref: TermRef
     display_label: str
+    source_coverage: SourceCoverage = 'unknown'
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,7 @@ class Authenticated:
     gateway: HttpAcademicGateway = field(repr=False)
     token: str = field(repr=False)
     display_label: str
+    source_coverage: SourceCoverage = 'unknown'
 
 
 class DevAuth:
@@ -131,7 +134,7 @@ class DevAuth:
                 gateway = HttpAcademicGateway(self.client, token, context,
                     identity=(account.school_id, account.student_id))
                 await gateway.verify(context)
-                return Authenticated(context, gateway, token, account.display_label)
+                return Authenticated(context, gateway, token, account.display_label, account.source_coverage)
         except BaseException as error:
             if token:
                 await self.revoke_token(token)

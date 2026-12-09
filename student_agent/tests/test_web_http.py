@@ -413,6 +413,7 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status_code, 200, response.text)
                 self.assertEqual(response.json()['presentation']['kind'], 'subjects' if operation == 'subjects' else 'assessments')
                 self.assertEqual(response.json()['telemetry']['model_calls'], 0)
+                self.assertEqual(response.json()['presentation']['source_coverage'], 'unknown')
             command = await turn(client, tid, 5, {'kind':'text','text':'/notas Física'})
             self.assertEqual(command.status_code, 200)
             self.assertEqual(command.json()['presentation']['payload']['section']['ref'], 'section:2')

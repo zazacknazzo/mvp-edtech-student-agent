@@ -53,6 +53,9 @@ class Limits:
     def __post_init__(self):
         if any(type(v) not in {int, float} or v <= 0 for v in vars(self).values()):
             raise ValueError('positive limits required')
+        if any(type(getattr(self, key)) is not int for key in
+                ('sessions', 'threads', 'pending', 'dedup', 'presentation_bytes', 'envelope_bytes')):
+            raise ValueError('integer capacity limits required')
         if (self.sessions > 64 or self.threads > 4 or self.dedup > 256 or self.pending > 256
                 or self.session_ttl > 1800 or self.thread_ttl > 1800
                 or self.pending_ttl > 300 or self.dedup_ttl > 1800
@@ -245,7 +248,7 @@ class WebService:
     def runtime(self, session):
         return Runtime(DisabledModel(), ToolExecutor(session.auth.gateway),
             turn_timeout=self.limits.runtime_deadline,
-            presentation_bytes=self.limits.presentation_bytes, source_coverage='partial')
+            presentation_bytes=self.limits.presentation_bytes, source_coverage=session.auth.source_coverage)
 
     def confirmation(self, session, thread, value):
         pending = thread.decision

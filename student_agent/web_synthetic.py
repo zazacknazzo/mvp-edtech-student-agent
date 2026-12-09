@@ -11,8 +11,8 @@ from .web_auth import DevAuth, SyntheticAccount
 
 ROOT = Path(__file__).parent / 'fixtures'
 ACCOUNTS = {
-    'synthetic-a': SyntheticAccount(10, 101, 'term:10', 'Aluno sintético A'),
-    'synthetic-b': SyntheticAccount(10, 102, 'term:10', 'Aluno sintético B'),
+    'synthetic-a': SyntheticAccount(10, 101, 'term:10', 'Aluno sintético A', 'partial'),
+    'synthetic-b': SyntheticAccount(10, 102, 'term:10', 'Aluno sintético B', 'partial'),
     'synthetic-ambiguous': SyntheticAccount(1, 1, 'term:1', 'Aluno sintético ambíguo'),
 }
 
