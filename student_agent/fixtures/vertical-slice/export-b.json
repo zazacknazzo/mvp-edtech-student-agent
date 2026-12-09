@@ -1,0 +1,38 @@
+{
+  "version": "1",
+  "school_ref": "vs-school",
+  "source": "vs-synthetic",
+  "academic_year": 2026,
+  "captured_at": "2026-12-08T12:00:00Z",
+  "coverage": "partial",
+  "offerings": [
+    {
+      "diary_ref": "VS-900001",
+      "subject": "Matemática sintética",
+      "assessments": [
+        {
+          "reference": "A1",
+          "stage": "Etapa sintética 4",
+          "kind": "Prova",
+          "description": "Prova sintética A1",
+          "performed_on": "2026-12-01",
+          "score": "9.50",
+          "max_points": "10",
+          "weight": "2.5",
+          "state": "graded"
+        },
+        {
+          "reference": "A2",
+          "stage": "Etapa sintética 4",
+          "kind": "Projeto",
+          "description": "Projeto sintético A2",
+          "performed_on": "2026-12-07",
+          "score": "2.25",
+          "max_points": "10",
+          "weight": "1",
+          "state": "graded"
+        }
+      ]
+    }
+  ]
+}

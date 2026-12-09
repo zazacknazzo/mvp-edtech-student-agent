@@ -1,0 +1,90 @@
+{
+  "sections": [
+    {
+      "ref": "section:10",
+      "code": "VS-MAT-A",
+      "name": "Matemática — Vertical Slice",
+      "subject": {
+        "ref": "subject:10",
+        "code": "VS-MAT",
+        "name": "Matemática sintética"
+      },
+      "academic_term": {
+        "ref": "term:10",
+        "name": "Ano sintético 2026",
+        "starts_on": "2026-02-01",
+        "ends_on": "2026-12-31"
+      }
+    }
+  ],
+  "enrollments": [
+    {
+      "ref": "enrollment:102",
+      "class_section_ref": "section:10",
+      "starts_on": "2026-02-01",
+      "ends_on": null,
+      "effective_ends_on": "2026-12-31",
+      "student": null
+    }
+  ],
+  "assessments": [
+    {
+      "ref": "assessment:101",
+      "class_section_ref": "section:10",
+      "name": "Prova sintética A1",
+      "subdivision": {
+        "ref": "subdivision:40",
+        "name": "4º bimestre sintético",
+        "starts_on": "2026-11-01",
+        "ends_on": "2026-12-31"
+      },
+      "max_points": "10",
+      "weight": "2.5",
+      "performed_on": "2026-12-01",
+      "original_assessment_ref": null
+    },
+    {
+      "ref": "assessment:102",
+      "class_section_ref": "section:10",
+      "name": "Projeto sintético A2",
+      "subdivision": {
+        "ref": "subdivision:40",
+        "name": "4º bimestre sintético",
+        "starts_on": "2026-11-01",
+        "ends_on": "2026-12-31"
+      },
+      "max_points": "10",
+      "weight": "1",
+      "performed_on": "2026-12-07",
+      "original_assessment_ref": null
+    }
+  ],
+  "results": [
+    {
+      "assessment_ref": "assessment:101",
+      "enrollment_ref": "enrollment:102",
+      "state": "graded",
+      "score": "9.50",
+      "performed_on": "2026-12-01",
+      "individual_performed_on": null,
+      "recorded_at": "2026-12-09T02:00:00Z"
+    },
+    {
+      "assessment_ref": "assessment:102",
+      "enrollment_ref": "enrollment:102",
+      "state": "graded",
+      "score": "2.25",
+      "performed_on": "2026-12-07",
+      "individual_performed_on": null,
+      "recorded_at": "2026-12-09T02:00:00Z"
+    }
+  ],
+  "next_cursors": {
+    "sections": null,
+    "enrollments": null,
+    "assessments": null,
+    "results": null
+  },
+  "coverage": "complete",
+  "retrieved_at": "2026-12-09T02:01:00Z"
+}

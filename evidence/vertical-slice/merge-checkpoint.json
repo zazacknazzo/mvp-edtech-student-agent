@@ -1,0 +1,47 @@
+{
+  "authorization": "https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562",
+  "head": "586f5d3d0bed6b79a185fe30791f795da8665890",
+  "base": "843cfc44d1b86ee3bb884847fa2ba309d47f6e7a",
+  "local_status_before": "clean; main at approved base",
+  "unreviewed_delta": false,
+  "checks": [
+    {
+      "head_sha": "586f5d3d0bed6b79a185fe30791f795da8665890",
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48202753641/job/147958970904"
+    },
+    {
+      "head_sha": "586f5d3d0bed6b79a185fe30791f795da8665890",
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48202753641/job/147958970525"
+    },
+    {
+      "head_sha": "586f5d3d0bed6b79a185fe30791f795da8665890",
+      "name": "tests (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48202745544/job/147958944129"
+    },
+    {
+      "head_sha": "586f5d3d0bed6b79a185fe30791f795da8665890",
+      "name": "tests (3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/zazacknazzo/mvp-edtech-student-agent/actions/runs/48202745544/job/147958943514"
+    }
+  ],
+  "merge": {
+    "sha": "eacb73a47542cbad2c9a0541f03e6592466c0939",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "actual_merge_parents": [
+    "843cfc44d1b86ee3bb884847fa2ba309d47f6e7a",
+    "586f5d3d0bed6b79a185fe30791f795da8665890"
+  ],
+  "checkpoint": "https://github.com/zazacknazzo/mvp-edtech-student-agent/issues/2#issuecomment-7537691130"
+}

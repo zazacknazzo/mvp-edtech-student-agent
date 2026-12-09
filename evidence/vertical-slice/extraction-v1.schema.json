@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "ImportedAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "stage": {
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "performed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Performed On"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "max_points": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Points"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        },
+        "state": {
+          "default": "unknown",
+          "enum": [
+            "graded",
+            "absent",
+            "excused",
+            "pending",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "stage"
+      ],
+      "title": "ImportedAssessment",
+      "type": "object"
+    },
+    "ImportedOffering": {
+      "additionalProperties": false,
+      "properties": {
+        "diary_ref": {
+          "minLength": 1,
+          "title": "Diary Ref",
+          "type": "string"
+        },
+        "subject": {
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "assessments": {
+          "items": {
+            "$ref": "#/$defs/ImportedAssessment"
+          },
+          "title": "Assessments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "diary_ref",
+        "subject",
+        "assessments"
+      ],
+      "title": "ImportedOffering",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1",
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "school_ref": {
+      "minLength": 1,
+      "title": "School Ref",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "academic_year": {
+      "maximum": 9999,
+      "minimum": 1900,
+      "title": "Academic Year",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "coverage": {
+      "const": "partial",
+      "default": "partial",
+      "title": "Coverage",
+      "type": "string"
+    },
+    "offerings": {
+      "items": {
+        "$ref": "#/$defs/ImportedOffering"
+      },
+      "title": "Offerings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "school_ref",
+    "source",
+    "academic_year",
+    "captured_at",
+    "offerings"
+  ],
+  "title": "AcademicImport",
+  "type": "object"
+}

@@ -4,6 +4,7 @@ import json
 import re
 
 from .contracts import TurnIntent
+from .gateway import GatewayError
 from .tools import normalize
 
 RENDER_VERSION = "academic-render-v2"
@@ -147,6 +148,15 @@ class TurnEvidence:
     def snapshot(self):
         return Selection(self.query, self.choice, self.intent.operation, self.subdivision_ref,
                          self.selected["ref"] if self.selected else self.previous_ref)
+
+    def accept_assessments(self, data):
+        """Reject a different offer/period between independent gateway reads."""
+        if (self.selected is None or any(data["section"][k] != self.selected[k]
+                for k in ("ref", "code", "name", "subject", "academic_term"))
+                or (self.subdivision_ref is not None and any(
+                    a["subdivision"]["ref"] != self.subdivision_ref for a in data["assessments"]))):
+            raise GatewayError("INCONSISTENT_DATA")
+        self.assessments = data
 
     def render(self):
         if self.intent.operation == "subjects" and self.subjects is not None:

@@ -309,13 +309,7 @@ class Runtime:
                                             args["subdivision_ref"] = evidence.subdivision_ref
                                         result = await invoke(call.name, args)
                                         if result["status"] == "SUCCESS":
-                                            if any(result["section"][k] != evidence.selected[k]
-                                                   for k in ("ref", "code", "name", "subject", "academic_term")):
-                                                raise TurnStopped("INCONSISTENT_DATA")
-                                            if evidence.subdivision_ref is not None and any(
-                                                    a["subdivision"]["ref"] != evidence.subdivision_ref for a in result["assessments"]):
-                                                raise TurnStopped("INCONSISTENT_DATA")
-                                            evidence.assessments = result
+                                            evidence.accept_assessments(result)
                             else:
                                 result = await reject(call.name, "INVALID_TOOL")
                         except ValidationError:
@@ -344,6 +338,95 @@ class Runtime:
             return finish("TIMEOUT")
         except Exception:
             # Never print SDK errors or payloads, which may contain private data.
+            return finish("UNAVAILABLE")
+
+    async def query_typed(self, thread: Thread, context: AccessContext, *,
+                          intent: TurnIntent | None = None) -> TurnResult:
+        """Execute confirmed personal selectors without inference or fact history.
+
+        The application supplies the intent; this is not natural-language parsing.
+        Only selector state is retained. The experimental respond loop is separate.
+        """
+        start = time.monotonic()
+        deadline = start + self.turn_timeout
+        events = [{"event": "start", "correlation": uuid4().hex, "path": "typed-v1"}]
+        requests = 0
+
+        def finish(status, text=SAFE_ERROR, kind="error"):
+            events.append({"event": "finish", "status": status, "path": "typed-v1",
+                "duration_ms": round((time.monotonic()-start)*1000),
+                "model_calls": 0, "tool_requests": requests, "token_usage": _usage_summary([]),
+                "inference_cost": 0, "estimated_cost": "UNKNOWN",
+                "termination_reason": status, "render_version": RENDER_VERSION})
+            return TurnResult(status, text, tuple(events), kind)
+
+        if thread.owner != context:
+            return finish("ACCESS_DENIED")
+        if intent is None:
+            return finish("INTENT_REQUIRED", "Indique a consulta acadêmica desejada.", "clarification")
+        if not isinstance(intent, TurnIntent) or intent.operation == "general":
+            return finish("INVALID_INTENT")
+        if intent.target != "self":
+            thread.selection = None
+            if intent.target == "third_party":
+                return finish("UNSUPPORTED_TARGET", "Este agente consulta somente seus próprios dados acadêmicos.")
+            return finish("CLARIFICATION_REQUIRED", "Confirme que a consulta é sobre seus próprios dados acadêmicos.", "clarification")
+        evidence = TurnEvidence(intent, thread.selection)
+        thread.selection = None  # failed refresh must not resurrect stale selectors
+
+        async def invoke(name, args):
+            nonlocal requests
+            if requests >= self.max_calls:
+                raise TurnStopped("TOOL_BUDGET")
+            requests += 1
+            before = time.monotonic()
+            result = await self.executor.execute(name, args, context)
+            if time.monotonic() >= deadline:
+                raise TimeoutError
+            events.append({"event": "tool", "name": name, "status": result["status"],
+                "origin": "typed", "partial": result.get("coverage") == "partial",
+                "duration_ms": round((time.monotonic()-before)*1000)})
+            if result["status"] != "SUCCESS":
+                raise TurnStopped(result["status"])
+            return result
+
+        try:
+            async with asyncio.timeout(self.turn_timeout):
+                await self.executor.gateway.verify(context)
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
+                if evidence.missing_scope:
+                    return finish("CLARIFICATION_REQUIRED", "Qual disciplina ou oferta você quer consultar?", "clarification")
+                data = await invoke("get_my_subjects", evidence.subject_args())
+                resolution = evidence.resolve(data)
+                if resolution:
+                    status, text = resolution
+                    kind = "clarification" if status == "CLARIFICATION_REQUIRED" else "academic"
+                else:
+                    if intent.operation != "subjects":
+                        args = {"class_section_ref": evidence.selected["ref"]}
+                        if evidence.subdivision_ref is not None:
+                            args["subdivision_ref"] = evidence.subdivision_ref
+                        evidence.accept_assessments(await invoke("get_my_assessments", args))
+                    status, text = evidence.render()
+                    kind = "academic"
+                # Facts are published only after the same final context check as
+                # the experimental loop; independent HTTP reads are not atomic.
+                await self.executor.gateway.verify(context)
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
+                if _size(text) > self.history_bytes:
+                    return finish("HISTORY_BUDGET")
+                thread.selection = evidence.snapshot()
+                return finish(status, text, kind)
+        except (GatewayError, TurnStopped) as error:
+            if error.status in {"AUTH_REQUIRED", "ACCESS_DENIED"}:
+                thread.turns.clear()
+                thread.turn_kinds.clear()
+            return finish(error.status)
+        except TimeoutError:
+            return finish("TIMEOUT")
+        except Exception:
             return finish("UNAVAILABLE")
 
 def _safe_usage(usage):

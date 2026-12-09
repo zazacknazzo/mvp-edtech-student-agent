@@ -3,7 +3,28 @@
 Responsável pela coordenação e proprietário do repositório: **@zazacknazzo**.
 Data do snapshot: 08/12/2026. Escopo: frente do Isaac, Student Agent.
 
-## Ordem vigente — Gate 02
+## Ordem vigente — preparação da Vertical Slice
+
+A [ordem aprovada](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7537200562)
+autorizou o merge exclusivo de `586f5d3` sobre `843cfc4`, efetivado em
+`eacb73a47542cbad2c9a0541f03e6592466c0939`, e a via tipada mínima sem inferência.
+Checkpoint publicado na issue #2. O objetivo prioritário agora é preparar JSON →
+importador → PostgreSQL → API autenticada → resposta tipada correta.
+
+Disponíveis `Runtime.query_typed`, regressões, duas exportações sintéticas de
+alunos na mesma avaliação e eval do consumidor HTTP com respostas fixas.
+[Contrato e roteiro](vertical-slice.md); [relatório](../reports/vertical-slice.md).
+Kleber publicou a candidata [PR #33](https://github.com/FaellEmiliano/MVP-Projeto/pull/33),
+SHA `991ad5ab7a8ea93264a16c66764017b433d0ad1b`, que inclui importador/API e
+pré-requisitos ainda fora da main original. Não foi executada por este agente.
+Confirmar o contrato com Kleber/Rafael e autorizar a base descartável antes da
+integração efetiva. Sem merge do novo PR até revisão do orquestrador.
+Via tipada não substitui conversa livre, Gemini ou o gate P0/live.
+
+As seções seguintes preservam o histórico e a sequência anterior, substituída
+pela ordem acima. Não modificamos o repositório original nem suas issues.
+
+## Histórico — Gate 02
 
 A [revisão específica do PR #3](https://github.com/zazacknazzo/mvp-edtech-student-agent/pull/3#issuecomment-7535210643)
 solicitou correções de subdivisão/alvo e design sem implementação da próxima via.

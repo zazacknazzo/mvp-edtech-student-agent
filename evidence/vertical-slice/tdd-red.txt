@@ -1,0 +1,38 @@
+EXCERPT: first 22 and last 10 lines of the expected missing-public-method run.
+Original raw log sha256: 2ba3e345e98e18503735ef3c1d8de522fe4d4f0070f9698aebac14916b90a0b0
+
+test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) ...
+  test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) (operation='subjects') ... ERROR
+  test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) (operation='assessments') ... ERROR
+  test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) (operation='minimum') ... ERROR
+  test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) (operation='maximum') ... ERROR
+  test_all_existing_personal_operations_without_model (student_agent.tests.test_typed_query.TypedQueryTests.test_all_existing_personal_operations_without_model) (operation='recovery') ... ERROR
+test_ambiguity_retains_bimestre_until_explicit_choice (student_agent.tests.test_typed_query.TypedQueryTests.test_ambiguity_retains_bimestre_until_explicit_choice) ... ERROR
+test_deadline_and_tool_budget_prevent_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_deadline_and_tool_budget_prevent_facts) ... ERROR
+test_failed_refresh_forgets_selection_without_old_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_failed_refresh_forgets_selection_without_old_facts) ... ERROR
+test_followup_refreshes_grade_and_preserves_replaces_clears_period (student_agent.tests.test_typed_query.TypedQueryTests.test_followup_refreshes_grade_and_preserves_replaces_clears_period) ... ERROR
+test_general_conversation_receives_no_typed_facts (student_agent.tests.test_typed_query.TypedQueryTests.test_general_conversation_receives_no_typed_facts) ... ERROR
+test_incomparable_scales_and_ties_use_existing_projection (student_agent.tests.test_typed_query.TypedQueryTests.test_incomparable_scales_and_ties_use_existing_projection) ... ERROR
+test_malicious_academic_name_remains_quoted_data (student_agent.tests.test_typed_query.TypedQueryTests.test_malicious_academic_name_remains_quoted_data) ... ERROR
+test_metadata_changed_between_reads_is_rejected (student_agent.tests.test_typed_query.TypedQueryTests.test_metadata_changed_between_reads_is_rejected) ... ERROR
+test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) ...
+  test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) (request=None) ... ERROR
+  test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) (request={'operation': 'subjects'}) ... ERROR
+  test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) (request=TurnIntent(operation='general', target='unknown', query=None, selection=None, subdivision_ref=None)) ... ERROR
+  test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) (request=TurnIntent(operation='subjects', target='unknown', query=None, selection=None, subdivision_ref=None)) ... ERROR
+  test_missing_general_or_untrusted_intent_has_no_reads (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_general_or_untrusted_intent_has_no_reads) (request=TurnIntent(operation='subjects', target='third_party', query=None, selection=None, subdivision_ref=None)) ... ERROR
+test_missing_scope_and_unknown_selection_never_fall_back (student_agent.tests.test_typed_query.TypedQueryTests.test_missing_scope_and_unknown_selection_never_fall_back) ... ERROR
+test_new_offer_does_not_inherit_old_period (student_agent.tests.test_typed_query.TypedQueryTests.test_new_offer_does_not_inherit_old_period) ... ERROR
+
+[Repeated tracebacks omitted]
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/student_agent/tests/test_typed_query.py", line 37, in query
+    return await self.runtime.query_typed(self.thread, CONTEXT, intent=request)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Runtime' object has no attribute 'query_typed'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.021s
+
+FAILED (errors=25)
